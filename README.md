@@ -52,3 +52,7 @@ cd ../lexicon && python3 dict_tool.py check ../page/out/v713.html   # the Japane
 - **Sources**: nothing is in the registry that a source did not put there. The statements are quoted or paraphrased from the publications listed in [NOTICE.md](NOTICE.md), whose rights stay with their owners. ISO/IEC 27001, CIS Controls, PCI DSS and PCI KMO are paraphrased and traced by control or requirement number; no licensed text is reproduced.
 
 © 2026 Jacques Remi Francoeur · contact@usmai.app
+
+## Second door
+
+The same Navigator is served from this repository by GitHub Pages at https://innoonenothingwetrust.github.io/usmai-navigator/ (the `site/` folder, published by `.github/workflows/pages.yml` on every push). The front door is https://usmai.app.

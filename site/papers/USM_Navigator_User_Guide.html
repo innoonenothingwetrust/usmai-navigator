@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>USM<sup>AI</sup> Cybersecurity Navigator · User Guide</title>
+<title>USM<sup>AI</sup> Cybersecurity Navigator · User Guide (public edition)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
 <style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
@@ -61,7 +61,7 @@ window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!
 try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
 <article class="paper">
 <h1>USM<sup>AI</sup> Cybersecurity Navigator · User Guide</h1>
-<p>5 December 2026 · matches the Navigator as published on this date (v701) · step A2 of the BIA corrected on 8 December 2026 for v712</p>
+<p>Public edition · 21 December 2026 (v713) · abridged from the User Guide of the course edition (5 December 2026, v701; BIA step A2 corrected 8 December 2026)</p><p><strong>About this edition.</strong> The public edition of the Navigator has no Training mode, no teams, no trainer and no shared course storage: everything you build is saved in your own browser. This guide is the course guide with those chapters removed; where a remaining passage still says <em>team</em>, <em>trainer</em>, <em>TA</em> or <em>Day</em>, read <em>you</em>, and <em>step</em> for a day of the project. The pictures were taken on the course edition and may show a Training icon that the public edition does not have.</p>
 <p>The Navigator puts every canonical PAE of the USM registry in one place, drawn in USM icons. This guide takes you from opening it to building and defending your own PAE.</p>
 <h2 id="the-registry-behind-the-navigator">The registry behind the Navigator</h2>
 <p>Figures of 18 October 2026. The registry guide (<code>00_Guide.md</code>) is the reference for every number.</p>
@@ -110,9 +110,9 @@ try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObser
 <p>The 21 sources: (1) CRI Profile v2.0 · (2) NIST SP 800-53 Rev. 5 · (3) ISO/IEC 27001:2022 Annex A · (4) CIS Controls v8 · (5) NIST CSF 2.0 · (6) CISA CPG v1.0.1 · (7) NIST IR 8374 Ransomware Profile · (8) SEC Cyber Disclosure Rules · (9) NYDFS 23 NYCRR 500 · (10) JFSA Comprehensive Guidelines · (11) OCC Cybersecurity Supervision Work Program · (12) FFIEC AIO Examination Handbook · (13) FFIEC BCM Examination Handbook · (14) EBA Guidelines on ICT &amp; Security Risk · (15) MAS TRMG / Cyber Hygiene Notice · (16) ECB CROE · (17) FFIEC CAT · (18) MITRE ATT&amp;CK Enterprise v15.1 · (19) NIST SP 800-171 Rev. 3 · (20) PCI DSS v4.0.1 · (21) PCI Key Management Operations (KMO) v1.0, Domains 1–3.</p>
 <p>The Navigator carries these figures since 19 October 2026: its Threat map counts 3,092 PAEs, cited by 20 frameworks and MITRE ATT&amp;CK, with PCI DSS v4.0.1 (#20) and PCI KMO v1.0 (#21) in every framework list. NIST SP 800-171 Rev. 3 (#19) is matched to existing PAEs, not decomposed; the Graph shows it as <em>Confirms PAEs</em>.</p>
 <p>Since 25 October 2026 the Navigator also carries the registry's controller links and the Security-System re-siding of that day: keys, PKI, identity infrastructure, logs and evidence are security elements, so 211 PAEs moved to S*.</p>
-<h2 id="the-nine-modes">The nine modes</h2>
-<p>The nine icons at the top of the screen switch between the modes; each has its name written under it. The five working modes (Workbench, Expressions, Threat Registry, Graph, Build) sit together on the left; the four reading and training modes (Theory, Manual, Use cases, Training) sit together on the right. Each mode has several views; this guide walks through every one, with a labelled picture. The <strong>BIA</strong>, the Business Impact Analysis of the team's project, is not a mode: it is a view of the project in the Workbench, from Day 2 (see <em>BIA</em>, after the Workbench chapter).</p>
-<figure id="g1"><img src="guide/g-01.jpg" alt="The header with the nine mode icons, back/forward, undo, the status line and the key, numbered" loading="lazy" width="1600" height="322"><figcaption>(1) Workbench, a work table: an expert's notebook over the registry · (2) Expressions, the PAE chain icon · (3) Threat Registry, a grid of threat diamonds · (4) Graph, a node with links in the four USM colours · (5) Build, coloured blocks · (6) Theory, a light bulb · (7) Manual, an open book: this guide · (8) Use cases, a path through the four colours to an outcome · (9) Training, a trainer at a board; these four sit together on the right · (10) ‹ › back / forward, side by side · (11) ↶ ↷ Undo and Redo, side by side · (12) the status line — your team, your role and whether the work is shared — a button that opens the Team popover, where <strong>Language</strong> (日本語 / English) and <strong>Background</strong> (white / black) are also set · (13) the key, in the four USM colours: it opens the USM icon reference · (14) the small © after the title: the copyright and licence notice; the version of the page follows it (<em>v701</em>). The icon of the mode you are in is underlined and its name is darker.</figcaption></figure>
+<h2 id="the-nine-modes">The eight modes</h2>
+<p>The eight icons at the top of the screen switch between the modes; each has its name written under it. The five working modes (Workbench, Expressions, Threat Registry, Graph, Build) sit together on the left; the three reading modes (Theory, Manual, Use cases) sit together on the right. Each mode has several views; this guide walks through every one, with a labelled picture. The <strong>BIA</strong>, the Business Impact Analysis of the team's project, is not a mode: it is a view of the project in the Workbench, from Day 2 (see <em>BIA</em>, after the Workbench chapter).</p>
+<figure id="g1"><img src="guide/g-01.jpg" alt="The header with the mode icons, back/forward, undo, the status line and the key, numbered" loading="lazy" width="1600" height="322"><figcaption>(1) Workbench, a work table: an expert's notebook over the registry · (2) Expressions, the PAE chain icon · (3) Threat Registry, a grid of threat diamonds · (4) Graph, a node with links in the four USM colours · (5) Build, coloured blocks · (6) Theory, a light bulb · (7) Manual, an open book: this guide · (8) Use cases, a path through the four colours to an outcome · (9) Training, a trainer at a board; these four sit together on the right · (10) ‹ › back / forward, side by side · (11) ↶ ↷ Undo and Redo, side by side · (12) the status line — your team, your role and whether the work is shared — a button that opens the Team popover, where <strong>Language</strong> (日本語 / English) and <strong>Background</strong> (white / black) are also set · (13) the key, in the four USM colours: it opens the USM icon reference · (14) the small © after the title: the copyright and licence notice; the version of the page follows it (<em>v701</em>). The icon of the mode you are in is underlined and its name is darker.</figcaption></figure>
 <p><strong>Post to Workbench</strong>, with the small telephone post in the USM colours, sits on the thing it posts, in each view's own row of actions: on the PAE page beside Open in graph, Build this PAE and Add to plan; on the PAE read in the Matrix and in a cell of the Threat map; in the header of a target, a threat class or a target × threat view; on a Graph node page beside Connections map and Network (a PAE, a target, a threat class, a security domain or a framework); in Build beside Copy as text (your canvas as text, with its target and threat as a list); in the BIA beside Copy as text (the analysis as text); in the Theory and Manual reading bars (the passage or page as a note citing it); and on the game page. It puts what you are looking at into a notebook, a new one named after it by default or one you pick from the list; <strong>Open the Workbench</strong> in the message that follows takes you there. It replaces the former <em>Pin to workbench</em> links. Every such action carries a small icon in front of its words, the icon of the mode it opens or of the protection plan it adds to: the PAE chain for a PAE page or an Expressions view, the Graph's node, Build's four blocks, the Threat Registry's grid, the protection plan's pennant in the four USM colours, and the telephone post for Post to Workbench, wherever the action appears. In the Workbench itself, the reading panel's ＋ Add to notes and ＋ Add to plan do the same job.</p>
 <p>Rest the pointer on a mode icon for a second and a half and a card explains what you can do in that mode; it closes as soon as the pointer moves away. Click <strong>Manual</strong> from anywhere and this guide opens at the page that explains the view you are in: the PAE page, the threat map or a target, the Graph's network or Route, Build's Compose, the Workbench's project, its BIA, its Compliance view or Ask, the game you are running, and so on; ← Back returns you there.</p>
 <p><strong>Words (7 November 2026).</strong> The blue element of a PAE is a <em>security act</em> — a security process, asset or policy act — never a &quot;control&quot;, which is reserved for the USM relationships 1.3 and 3.5 (<em>controls</em>); the items of a framework are <em>statements</em>, and their ids <em>statement IDs</em>. The sources' own wording is quoted as written.</p>
@@ -435,251 +435,6 @@ try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObser
 <p><strong>Post to Workbench</strong> on the toolbar, in Build and in the project, adds a <strong>Build block</strong> to the open notebook, and it keeps its full USM fidelity (10 November 2026): the model drawn with its icons and coloured arrows — click the picture to open it on the canvas — then its readout grouped Structure · Value · Threat · Security · Assurance, with each relationship number and type code in its colour and the names in ink, the team's own descriptions, and the end-to-end check with ✓ and ✗.</p>
 <p>An example you amend, or a build of your own, is also <strong>saved automatically</strong> in the Workbench — there is nothing to press. The first change creates a notebook <strong>Builds</strong> (if there is none) and a build block in it, named after the example (&quot;L1 · Online banking service against denial of service (amended)&quot;) or after the target or first named icon (&quot;Payments platform — my build&quot;); every later change updates the same block, with the canvas and its reading in order. The message at the first save says so, and the example's line reads <em>(amended — saved in the Workbench)</em>. A pristine example is not saved. Clear canvas, or loading another example, starts a new build; removing the block from the notebook stops the saving for that build.</p>
 <figure id="g55"><img src="guide/g-55.jpg" alt="The Builds notebook in the Workbench, with a saved build, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) the Builds notebook · (2) a saved build: its name (click to rename it; the canvas build takes the new name), where it came from, icons and links counted, when it was saved · (3) Open on the canvas puts it back on the Build canvas, where it keeps saving to the same block; the project, if it was open, is left untouched · (4) the model drawn in USM icons and colours, then read in order.</figcaption></figure>
-<h2 id="training">Training</h2>
-<p>The USM training games, run by the TA: one 15-minute game after each module, E1 to E11, over Days 1 to 3, played by the whole team in the Navigator. Day 4, the <strong>Championships</strong>, is not a game: every team presents its project and its BIA, and the other teams score it.</p>
-<h3 id="how-the-games-work">How the games work</h3>
-<p>The first entry of the Training list, <strong>? · How the games work · Read this first</strong>, says what the games are, how every game runs (the clock and its phases), why correctness comes before speed, and every game in five steps. The games are played in the Navigator, on the team canvas; there is no physical board. <strong>E1 to E3 are timed Build races</strong> (Launch 1 · Build 7 · COMPLETE &amp; freeze 1 · Defend &amp; review 5 · Reset 1): the first team to call COMPLETE with every check green wins (see <em>Build races: E1, E2, E3</em>). E4 to E11 run Launch 1 · Query 2 · Build 5 · Freeze 1 · Defend &amp; review 5 · Reset 1. Under the first entry the games are listed by day, each with the module it follows: Digital System race, Security System race, Protect it, Risk State Placement, Missing Threat, Value-to-Exposure Challenge, Threat Registry Build, Choose the Protection, Component Protection, Evidence or Assertion?, Validation-to-Compliance; then <strong>Day 4 · Championships</strong> with its one entry, D4-P; then X1 to X3, the Navigator games. Every game page carries its <strong>deck slide map</strong> under the tool line: <em>In the Games Modules: slides 8–12</em>.</p>
-<figure id="g56"><img src="guide/g-56.jpg" alt="The Training list with How the games work first, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) How the games work, first; then the games by day with the module each follows; the tag says whether the tool is open during play, or closed for a Build race · (2) Scoreboard, for the trainer and the TAs · (3) what the team must do · (4) the tool rule for this game, and the deck slide map · (5) the scenario (TA): choose target and threat class, or Random scenario — learners see them but cannot change them · (6) the game's material, here the options to choose from.</figcaption></figure>
-<figure id="g57"><img src="guide/g-57.jpg" alt="The game clock with numbered callouts" loading="lazy" width="1515" height="600"><figcaption>(1) the phases of the 15 minutes (Launch, Query, Build, Freeze, Defend &amp; review, Reset) · (2) Start · Reset (resets the clock, the freeze, the reveal and the answer) · (3) Freeze (COMPLETE) when time is up · (4) Defence screen · (5) Team canvas · (6) ⛶ Full screen · (7) Reveal and (8) Answer, for the TA, only after the freeze (the Build races E1 to E3 have neither) · (9) Score (TA): the team's 0–5 at the freeze, for the running score.</figcaption></figure>
-<h3 id="full-screen-for-the-projector">Full screen for the projector</h3>
-<p><strong>⛶ Full screen</strong> in the clock row shows only the exercise, edge to edge, for the projector: the game, its slot and the module it follows at the top, then the clock, the controls and the game's material. <strong>Esc</strong> or <strong>⛶</strong> leaves.</p>
-<figure id="g58"><img src="guide/g-58.jpg" alt="A game in full screen, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) the game, its slot and the module it follows · (2) the clock and the controls stay on screen; ⛶ or Esc leaves.</figcaption></figure>
-<h3 id="what-each-game-shows">What each game shows</h3>
-<table>
-<thead>
-<tr>
-<th>Game</th>
-<th>Tool</th>
-<th>The panel shows</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>E1 Digital System race</td>
-<td>Build race</td>
-<td>How the race runs and its eight checks: one Digital System at the root; two or more Value Processes; a decomposed process has two or more sub-processes; every lowest process enabled by a Value Asset (1.1); every Value Asset has its Value Code, Value Data and Value Hardware; every lowest process operated by a person (1.2); every code, data and hardware controlled by a person (1.3); a person operates or controls, not both</td>
-</tr>
-<tr>
-<td>E2 Security System race</td>
-<td>Build race</td>
-<td>The same eight on the security side: one Security System, two or more Security Processes, sub-processes, enabled (3.3), Security Code, Security Data and Security Hardware for every Security Asset, operated (3.4), controlled (3.5), and a security person operates or controls, not both</td>
-</tr>
-<tr>
-<td>E3 Protect it</td>
-<td>Build race</td>
-<td>Both systems on one canvas, and one end-to-end PAE between them: the 8 checks of E1, the 8 of E2, and five more: a threat (2.1 or 2.2), the policy (3.1 / 3.2), securing or detecting (3.6 / 3.7 / 3.8), the verifier (4.1), the reporter (4.2). 21 checks</td>
-</tr>
-<tr>
-<td>E4 Risk State Placement</td>
-<td>Open</td>
-<td>Target and threat; the treatments (mitigate with the Navigator's security options, accept, avoid, transfer); who accepts the residual risk</td>
-</tr>
-<tr>
-<td>E5 Missing Threat</td>
-<td>Open</td>
-<td>A target and level; choose the threat that fits</td>
-</tr>
-<tr>
-<td>E6 Value-to-Exposure Challenge</td>
-<td>Open</td>
-<td>Three candidate targets with what the frameworks say about each; the team ranks them and explains rank 1</td>
-</tr>
-<tr>
-<td>E7 Threat Registry Build</td>
-<td>Open</td>
-<td>A target and its candidate threats, tagged benevolent or malicious; tick the smallest complete in-scope registry</td>
-</tr>
-<tr>
-<td>E8 Choose the Protection</td>
-<td>Open</td>
-<td>Target and threat; options that do or do not counter it; mechanism, coverage, remaining exposure</td>
-</tr>
-<tr>
-<td>E9 Component Protection</td>
-<td>Open</td>
-<td>The same at Level 3, for the exact component threatened</td>
-</tr>
-<tr>
-<td>E10 Evidence or Assertion?</td>
-<td>Open</td>
-<td>A PAE under test; evidence type, data captured, preservation, robustness tests, assertion</td>
-</tr>
-<tr>
-<td>E11 Validation-to-Compliance</td>
-<td>Open</td>
-<td>A drawn requirement; build the security domain requirement → implementation → verification → finding → reporting; tick the obligations the same evidence satisfies</td>
-</tr>
-<tr>
-<td>D4-P Project &amp; BIA presentation</td>
-<td>Open</td>
-<td>The five passes, the three criteria, how it is scored, and the button that opens the presentation; 25 minutes per team (4′ per pass, 5′ for questions), then 5′ to change over</td>
-</tr>
-<tr>
-<td>X1 Framework Rosetta</td>
-<td>Open</td>
-<td>A real framework statement to decompose into atomic PAEs</td>
-</tr>
-<tr>
-<td>X2 Gap Hunt</td>
-<td>Open</td>
-<td>A PAE whose assurance no framework states; design the evidence</td>
-</tr>
-<tr>
-<td>X3 Coverage Race</td>
-<td>Open</td>
-<td>An ATT&amp;CK technique to trace to targets, security acts and evidence</td>
-</tr>
-<tr>
-<td>X4 Projection on Demand</td>
-<td>Open</td>
-<td>A regulation named by the trainer, or drawn; each team opens Compliance on its own project, maps it and reports the statements addressed, the percentage evidenced, the statement to address next and one sentence. No single answer: Answer (TA) lists what to check on each team's screen</td>
-</tr>
-</tbody>
-</table>
-<figure id="g59"><img src="guide/g-59.jpg" alt="The page of the extra game X4 · Projection on Demand, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) Regulation (TA): the trainer names one of the twenty, or draws one · (2) Open our project · Compliance · (3) the five steps · (4) the four answers the team reports before it calls COMPLETE.</figcaption></figure>
-<h3 id="build-races-e1-e2-e3">Build races: E1, E2, E3</h3>
-<p>E1 <strong>Digital System race</strong>, E2 <strong>Security System race</strong> and E3 <strong>Protect it</strong> are timed Build races (26 November 2026). The tool is closed: no query. Each team builds on its <strong>team canvas</strong>, in its own industry, and the first team to call <strong>COMPLETE</strong> with every check green wins. The frame is Launch 1 · Build 7 · COMPLETE &amp; freeze 1 · Defend &amp; review 5 · Reset 1. These three games have no Reveal and no Answer: the checks are the answer.</p>
-<p><strong>On the team canvas</strong> (the game page › <em>Open the team canvas</em>) the <strong>race bar</strong> sits above the canvas: the game, the clock, the count (<em>5 of 8</em>) and the checks of that race, each with a green tick when it is met and a red ✗ when it is not. Before the trainer starts a race the bar reads <em>The race has not started: practice</em>, and the checks already follow the canvas. <strong>COMPLETE</strong> is accepted only when every check is green, and only on the <strong>lead machine</strong> of the team: it freezes the model and records the time. A team with no lead is told so: one machine takes the lead first, in the work period (Workbench › the project › <em>Take the lead</em>). Unfreezing the model during the race withdraws the COMPLETE.</p>
-<figure id="g60"><img src="guide/g-60.jpg" alt="The race bar on a team canvas during E1, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) the race and the shared clock · (2) the count of checks met · (3) COMPLETE, greyed until every check is green · (4) the checks of the race: a green tick when met, a red ✗ when not.</figcaption></figure>
-<p><strong>The canvas carries from one race to the next.</strong> Nothing is cleared: what the team built in E1 and E2 stays for E3, and a new race unfreezes the model frozen in the race before.</p>
-<p><strong>The race view</strong> is at the top of the <strong>Judge board</strong>, for the trainer and the TAs: for every team the count of checks, the time of COMPLETE, the finishing order and the game score. The trainer chooses the race and presses <strong>Start the race</strong>, then <strong>End the race</strong>; the clock on every screen counts from that start. The finishing times are taken from the trainer's clock. Since 30 November 2026 the trainer's page records them from any of its views, so the Judge board need not stay on screen; the page itself stays open. A team that had already finished when the trainer's page opened keeps the time of its own machine, and its line says <em>team clock</em>. When the race is ended its results stay on the board until a new race starts. <strong>Game score, entered by the TA:</strong> 1st 5 · 2nd 4 · 3rd and 4th 3 · any other team complete 2 · not complete 1.</p>
-<figure id="g61"><img src="guide/g-61.jpg" alt="The race view on the Judge board, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) the race, the clock and how many teams are complete · (2) for the trainer: the race, and Start the race or End the race · (3) the finishing order · (4) the checks of each team · (5) the time of COMPLETE · (6) the game score that the TA enters.</figcaption></figure>
-<h3 id="defence-screen">Defence screen</h3>
-<figure id="g62"><img src="guide/g-62.jpg" alt="The defence screen with numbered callouts" loading="lazy" width="1600" height="956"><figcaption>(1) the game and its rule · (2) the defence question, large enough for the room · (3) the clock. Esc or a click returns to the game.</figcaption></figure>
-<h3 id="reveal">Reveal</h3>
-<p>After <strong>Freeze (COMPLETE)</strong>, <strong>Reveal (TA)</strong> shows the answer; <strong>Hide reveal</strong> puts it away again.</p>
-<figure id="g63"><img src="guide/g-63.jpg" alt="Reveal for E8 with numbered callouts" loading="lazy" width="1600" height="956"><figcaption>E8: (1) right answers light up, with their relationship and PAE id · (2) wrong ones say which threat they counter instead.</figcaption></figure>
-<h3 id="answer-ta">Answer (TA)</h3>
-<p>After <strong>Freeze (COMPLETE)</strong>, <strong>Answer (TA)</strong> shows the end state for the scenario on screen: the PAE diagram drawn by the Navigator from the registry, its Value, Threat, Security and Assurance, and the model answer for the game. The team's own answers stay below for the judges to compare; <strong>Hide answer</strong> puts it away. When the cell holds several PAEs, <strong>Drawn PAE</strong> chooses which one is drawn; <strong>Open the PAE</strong> and <strong>Open on the Build canvas</strong> take it further.</p>
-<p>For E4 to E11, <strong>Slide end state</strong> loads the scenario and model answer shown on the module deck's end-state slide (it reads <strong>Slide end state ✓</strong> while that scenario is on screen). On E11, <strong>Requirement (TA)</strong> picks the requirement to trace; the answer follows it.</p>
-<figure id="g64"><img src="guide/g-64.jpg" alt="Answer for E8 with the slide end state, numbered" loading="lazy" width="1600" height="956"><figcaption>E8: (1) Slide end state: the scenario and model answer on the deck slide · (2) Drawn PAE: another PAE of the same cell · (3) the end state, drawn by the Navigator.</figcaption></figure>
-<figure id="g65"><img src="guide/g-65.jpg" alt="Answer for E11 with the requirement picker, numbered" loading="lazy" width="1600" height="956"><figcaption>E11: (1) Requirement (TA): the requirement to trace; the answer follows it · (2) Answer (TA), available after the freeze.</figcaption></figure>
-<h3 id="scoring">Scoring</h3>
-<p>Three scores run through the course, and they are kept apart. The <strong>team game score, Days 1–3</strong>: on each E1–E11 game page the TA enters the team's 0 to 5 at the freeze (<em>Score (TA)</em>, under the clock); the best total is the <strong>Best Game Team · Days 1–3</strong>. The <strong>Day 4 score</strong>: the other teams score the presentation of the performing team, and the trainer does not score; it alone decides the <strong>Top Protector Award</strong>, a tie for first place being settled by a showdown. <strong>Most Valuable Player (MVP)</strong> points go to a person, for acts a TA records over Days 1 to 3. One scale: 1 to 5 for what is measured (the BIA), 0 to 5 for what is judged. A game score counts only when it is a whole number from 0 to 5. For the Build races E1 to E3 the team game score follows the finishing order: 1st 5 · 2nd 4 · 3rd and 4th 3 · any other team complete 2 · not complete 1.</p>
-<h3 id="scoreboard">Scoreboard</h3>
-<p><strong>Scoreboard</strong> at the top of the Training list, for the trainer, the TAs and the judges, shows the three scores live from the shared storage, with ⛶ Full screen to project it. The <strong>awards strip</strong> at the top: the <strong>Top Protector Award</strong>, the Day 4 presentation only (the average of the evaluating teams' sheets, out of 75; after a showdown, its winner); <strong>Most Valuable Player (MVP)</strong>, the individual leader; and <strong>Best Game Team · Days 1–3</strong>. The <strong>Teams</strong> table: E1–E11 team game score, total and trend, the Day 4 average, sheets sent, Top Protector. <strong>Award points (TA)</strong>: team · player · one tap on an act chip —</p>
-<table>
-<thead>
-<tr>
-<th>Act</th>
-<th>Points</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Asked a sharp question</td>
-<td>+2</td>
-</tr>
-<tr>
-<td>Led the build</td>
-<td>+3</td>
-</tr>
-<tr>
-<td>Explained the model</td>
-<td>+2</td>
-</tr>
-<tr>
-<td>Defended under challenge</td>
-<td>+3</td>
-</tr>
-<tr>
-<td>Found a mistake</td>
-<td>+3</td>
-</tr>
-<tr>
-<td>Helped another team</td>
-<td>+2</td>
-</tr>
-</tbody>
-</table>
-<p>— with the last twelve awards listed and undoable.</p>
-<figure id="g66"><img src="guide/g-66.jpg" alt="The Scoreboard projected: the awards strip, the teams table and the Most Valuable Player (MVP) list, numbered" loading="lazy" width="1600" height="1111"><figcaption>(1) the awards strip: Top Protector (Day 4 only), Most Valuable Player (MVP), Best Game Team · Days 1–3, each with its leader · (2) the Teams table · (3) Most Valuable Player (MVP), with the acts · (4) Award points (TA).</figcaption></figure>
-<p><strong>Ties are shown as ties (30 November 2026).</strong> An equal first place is written as one, on each of the three awards: <em>Tie · Team 2 &amp; Team 5 · 14</em>, and every tied player carries the star. For the Top Protector Award the strip also says what comes next: <em>a tie: start the showdown</em>, <em>showdown in progress</em>, or <em>still equal after the vote: the trainer decides</em>. The Scoreboard follows the showdown at once.</p>
-<p><strong>The Day 4 board (2 December 2026).</strong> Once the Day 4 round has started, or a first sheet has arrived, the Scoreboard carries the <strong>Day 4 board · Project &amp; BIA presentation</strong> above the Teams table, for the trainer and the judges. It shows who is <strong>Presenting now</strong>, with the sheets received for that team and the teams still to send theirs (<em>Sheets received: 4 / 7 · waiting for Team 3, Team 4, Team 7</em>, then <em>all in</em>); the order, with a tick on each team that has presented; the clock of the room; and the teams ranked by their Day 4 score, with the average of each of the five passes. It shows no finding, no reason and no writer, and it has its own <strong>⛶ Full screen</strong> for the projector. On the page of D4-P the button <strong>Day 4 board</strong> goes there. Team machines are offered neither the Scoreboard nor the board.</p>
-<figure id="g67"><img src="guide/g-67.jpg" alt="The Day 4 board on the Scoreboard, numbered" loading="lazy" width="1600" height="1111"><figcaption>(1) the Day 4 board, with its own Full screen · (2) Presenting now: the team, the sheets received for it and the teams still to send · (3) the order, with a tick on each team that has presented · (4) the clock of the room · (5) the teams ranked by their Day 4 score, with the average of each pass.</figcaption></figure>
-<p><strong>Start again (3 December 2026).</strong> At the bottom of the Scoreboard, for the trainer only and closed until opened, <strong>Start again</strong> removes what a rehearsal left in the shared store, in three lines: <em>Game scores · Days 1–3</em>, <em>MVP points</em> and <em>Day 4 · sheets, votes, round</em>. Each line says what the store holds now (<em>8 scores</em>, <em>4 awards</em>, <em>25 sheets · the round has started</em>) and offers <strong>Remove them</strong>: click, then click again within six seconds. A removal reaches every machine. Afterwards the line says when and what was removed and offers <strong>Put them back</strong>, until new records of that kind arrive. Nothing is deleted: the records are marked, every machine leaves them out, and putting back is exact, so a rejected sheet stays rejected. The teams' projects are not touched. The block is not on the full screen, and a judge does not see it.</p>
-<figure id="g68"><img src="guide/g-68.jpg" alt="Start again, opened at the bottom of the Scoreboard, numbered" loading="lazy" width="1600" height="1111"><figcaption>(1) Start again, at the bottom of the Scoreboard, for the trainer · (2) the three lines, each with what the shared store holds now · (3) Remove them: click, then click again within six seconds; after a removal the line offers Put them back.</figcaption></figure>
-<h3 id="day-4-championships">Day 4 · Championships</h3>
-<p>On Day 4, from 10:15 to 16:00, each of the eight teams presents the most critical process of its project, and its BIA, from the tool: <strong>BIA › P · Present</strong>, five passes. <strong>The members of a colour present the pass of that colour</strong> (rule of 20 November 2026): gold presents Value, red Threat, blue Security, orange Validation; the team lead presents the close (rule of 21 November 2026). The clock names who is up — <em>Gold is up · Value 3:51 · next Red</em> — and the machine of that colour reads <em>your pass</em>. There is no physical model, no challenge game and no final: the score of this presentation alone decides the Top Protector Award. The Training entry <strong>D4-P · Project &amp; BIA presentation</strong> states the passes and the criteria, and opens the presentation.</p>
-<figure id="g69"><img src="guide/g-69.jpg" alt="The Day 4 page: the five passes, the criteria and the button to the presentation, numbered" loading="lazy" width="1600" height="1222"><figcaption>(1) Day 4 · Championships, one entry · (2) the stages: Value, Threat, Security, Validation, Close, Questions · (3) the five passes and the question each answers · (4) Open the presentation of our project · (5) how it is scored.</figcaption></figure>
-<p><strong>A slot is 30 minutes:</strong> five passes of 4 minutes, 5 minutes of questions, 5 minutes to change over.</p>
-<p><strong>What the trainer does.</strong> The trainer runs the day from <strong>Training › Team canvas › Scores</strong>, and does not score: the trainer watches, and observes.</p>
-<table>
-<thead>
-<tr>
-<th>Step</th>
-<th>On the Scores view</th>
-<th>What happens</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><strong>Draw the order</strong></td>
-<td>the order of the teams that have a lead machine (all eight when every team has one) is drawn at random and shown to everyone; <strong>Draw again</strong> draws anew until the first team is named, after which the order stays as drawn</td>
-</tr>
-<tr>
-<td>2</td>
-<td>click a team's name</td>
-<td>that team is <em>performing</em>: its clock starts on the Value pass, and the other teams can open its presentation</td>
-</tr>
-<tr>
-<td>3</td>
-<td><strong>Clock</strong>: Pause / Resume, Next stage, Reset</td>
-<td>one clock for the room, shown on every machine with the stage and the time left; the last 30 seconds are underlined</td>
-</tr>
-<tr>
-<td>4</td>
-<td>click the team's name again</td>
-<td>its presentation is over: the scores for that team are locked, it takes its ✓ in the order, and the clock runs the changeover</td>
-</tr>
-<tr>
-<td>5</td>
-<td><strong>Lock the round</strong></td>
-<td>after the last team: the competition is over, and each team sees what the others wrote about it</td>
-</tr>
-</tbody>
-</table>
-<figure id="g70"><img src="guide/g-70.jpg" alt="The trainer&#x27;s Scores view on Day 4: the order, the clock and the table, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) Scores, for the trainer · (2) the teams: click one to name it performing, click again to end it · (3) Draw the order, Lock the round · (4) the order, drawn at random; ✓ for a team that has presented · (5) the clock: the stage, the time left, Pause, Next stage, Reset · (6) the table: one column per pass, the total out of 75, the spread between sheets.</figcaption></figure>
-<p><strong>The sheets (2 December 2026).</strong> Every sheet counts as it arrives; there is no step to confirm it. In the table of the Scores view each team has one line, with the sheets about it: <em>6 from 6 teams · 1 rejected · 1 to check</em>. Click the team to open <strong>the sheets sent about it</strong>, one per sending team: the total of each pass in its colour (Value gold, Threat red, Security blue, Validation orange, Close in ink) with its three criteria under it, the sheet's total out of 75, then the reasons and the finding. The trainer may <strong>Reject this sheet</strong>, for any reason. A rejected sheet is counted nowhere: not on the Scoreboard, not on the Day 4 board, not in this table, not for the Top Protector Award or its tie, and not in what the reviewed team reads at the end; <strong>Count it again</strong> takes the rejection back. A sheet that its team sends again after a rejection stays rejected until then. The page marks a sheet <strong>To check</strong>, with the reason, when all its scores are 0, all are 5, every score is the same, scores are missing or no reason is written; the mark rejects nothing by itself. On the Review and Scores views of Day 4 the icon panel and the line of canvas steps are not shown: there is nothing to draw.</p>
-<figure id="g71"><img src="guide/g-71.jpg" alt="The trainer&#x27;s Scores view with the sheets about one team opened, numbered" loading="lazy" width="1600" height="1111"><figcaption>(1) click a team in the table to open the sheets sent about it; its line counts them · (2) one sheet per sending team: the total of each pass in its colour, its three criteria under it, and the sheet's total · (3) the reasons and the finding · (4) Reject this sheet · (5) a rejected sheet, greyed: not counted; Count it again takes the rejection back · (6) To check, with the reason: the mark rejects nothing by itself.</figcaption></figure>
-<p><strong>What the evaluating teams do.</strong> In <strong>Review</strong>, three steps: 1 · open the presenting team (their project and their BIA, read-only); 2 · follow their five passes, score each pass as it is presented, and write the reasons; 3 · send the sheet, on the Close pass, from the lead machine. <strong>Open their presentation &amp; our sheet</strong> opens the BIA on <em>their</em> saved project, read-only. Under the facts of each pass sits <strong>Our sheet</strong>: three criteria, each 0 to 5, and a <strong>reasons</strong> field for the pass.</p>
-<table>
-<thead>
-<tr>
-<th>Criterion</th>
-<th>What it asks</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Correctness</td>
-<td>the number of mistakes; does it meet the USM rules? On the Value pass the tool shows how many rule breaks it finds on that canvas</td>
-</tr>
-<tr>
-<td>Reasoned</td>
-<td>can they explain the why, in addition to the what?</td>
-</tr>
-<tr>
-<td>Completeness</td>
-<td>per pass: is every element the process rests on on the canvas; have all potential threats been identified; has each been treated; has each security act been verified; does a decision cover every line?</td>
-</tr>
-</tbody>
-</table>
-<p>Five passes × three criteria × 5 = 75. A line that is not touched is not scored, and the sheet cannot be sent until the 15 are. On the Close pass the team writes one finding and sends. There is <strong>one sheet per evaluating team, entered on its lead machine</strong>; the other members see it read-only. A sheet can be changed until the trainer ends that team's presentation.</p>
-<figure id="g72"><img src="guide/g-72.jpg" alt="Following another team&#x27;s presentation, with our sheet under the facts of the pass, numbered" loading="lazy" width="1600" height="1389"><figcaption>(1) the performing team's process, as they present it; a bar above says whom you are following · (2) their pass: the canvas and the facts, read-only · (3) Our sheet: Correctness, Reasoned, Completeness, 0 to 5, and the reasons for this pass · (4) the count of lines scored and the total out of 75. On the Close pass: one finding, and Send our sheet.</figcaption></figure>
-<p><strong>The feedback.</strong> Until the round is locked, Review says: <em>What the other teams wrote about your presentation opens here at the end of the competition, when the trainer locks the round.</em> After the lock each team sees, for its own presentation, the number of sheets, the average out of 75, the average of each pass out of 15, the reasons the other teams wrote and their findings. <strong>No name and no team is shown.</strong> A sheet the trainer rejected is left out of all of it.</p>
-<figure id="g73"><img src="guide/g-73.jpg" alt="After the round is locked: what the other teams wrote about our presentation, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) the number of sheets and the average out of 75 · (2) each pass: its average out of 15 and the reasons written · (3) the findings.</figcaption></figure>
-<p><strong>A tie for first place: the showdown.</strong> A tie is not a fault. When the round is locked and two or more teams are equal for first place, the trainer's view shows <em>Tie for first place</em> with <strong>Start the showdown</strong>. Each tied team has 5 minutes on the clock. Then every other team chooses the best, on its lead machine: <em>Which team was the best?</em> The tied teams do not vote. The trainer sees the votes come in and <strong>closes the vote</strong>; the winner takes the Top Protector Award. If the vote is equal too, the trainer decides between them.</p>
-<figure id="g74"><img src="guide/g-74.jpg" alt="The showdown on the trainer&#x27;s view: the two teams, the votes and Close the vote, numbered" loading="lazy" width="1600" height="1111"><figcaption>(1) Showdown: the teams equal for first place · (2) the votes, and how many of the other teams have voted · (3) Close the vote, or Cancel the showdown.</figcaption></figure>
-<p>The Scoreboard then shows the Top Protector Award; Most Valuable Player (MVP) and Best Game Team · Days 1–3 come from Days 1 to 3 and are not touched by Day 4.</p>
-<h3 id="team-canvas">Team canvas</h3>
-<p><strong>Team canvas</strong> opens a Build canvas inside Training, shared with the judges. During a Build race (E1 to E3) the race bar sits above the canvas.</p>
-<figure id="g75"><img src="guide/g-75.jpg" alt="The team canvas with numbered callouts" loading="lazy" width="1600" height="956"><figcaption>(1) Training › Team canvas · (2) Our canvas, the Judge board and, on Day 4, Review (for the trainer also Scores) · (3) the steps: 1 · Load the round's model · 2 · Build your answer · 3 · Freeze our model · 4 · Judges score; done steps tick · (4) choose your team; from then on the model saves for the judges · (5) Freeze our model when you are done. The team canvas is the compose canvas, never the team's project.</figcaption></figure>
-<h3 id="judge-board">Judge board</h3>
-<p>During a Build race the <strong>race view</strong> sits at the top of the Judge board (see <em>Build races: E1, E2, E3</em>).</p>
-<figure id="g76"><img src="guide/g-76.jpg" alt="The judge board with numbered callouts" loading="lazy" width="1600" height="778"><figcaption>Sample teams: (1) the Judge board shows every team, live · (2) a complete PAE, or how many checks are still open · (3) frozen by the team · (4) click a team for its full view.</figcaption></figure>
-<figure id="g77"><img src="guide/g-77.jpg" alt="A team&#x27;s read-only view with numbered callouts" loading="lazy" width="1600" height="1111"><figcaption>(1) back to all teams · (2) their model, updating live · (3) their checks and reading, to question them on.</figcaption></figure>
 <h2 id="workbench">Workbench</h2>
 <p>The Workbench is where the team's work for the course lives, all of it in one mode: the lens, the project built over the four days, the notebooks and the protection plans; the team itself is chosen in the header (see <em>Teams, roles and the trainer</em>). It has three columns with fixed jobs: <strong>your own work on the left</strong> (Lens, then under <em>Your work</em>: Project, Notebooks, Protection plans), <strong>the table in the middle</strong> (the notebook, protection plan or project you are working on), and <strong>the sources on the right</strong>, pinned (View Expressions through the lens, with the Reading under it). It is the same shape as Build: palette left, canvas middle, inspector right.</p>
 <h3 id="getting-started">Getting started</h3>
@@ -722,68 +477,6 @@ try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObser
 <p>The toggle before the question says what is asked — <strong>the lens</strong> (every PAE the industry and frameworks let through), <strong>this notebook</strong> (only the PAEs the notebook holds: its PAE cards, pinned lists, framework quotes and lens answers) or <strong>the plan</strong>. Asked of the notebook, a question is a question about your own working set: how many security acts are here, which threats they answer, which of them has no stated assurance. Coverage gaps stay a lens question. A notebook answer added to the notes is kept as it was answered; a lens answer re-runs when the lens changes.</p>
 <p>An answer that groups (which targets, which threats, which security acts, which frameworks …) draws its bars in the USM colour of what it counts: targets gold, threats red, security acts blue, frameworks and assurance orange; a question about assurance draws every bar orange. Click a bar and the reading shows just those PAEs, with ＋ Add to notes to keep them as a list. <strong>← Back to the answer</strong>, or the header's back arrow, returns you step by step.</p>
 <p>Notebooks and protection plans are kept in your browser and, once a team is chosen, in the course's shared storage; Export is the copy to keep.</p>
-<h3 id="teams-roles-and-the-trainer">Teams, roles and the trainer</h3>
-<p>The Navigator is one page for the whole course: eight teams, their TAs and the trainer. The <strong>Team popover</strong> opens from the <strong>Team</strong> button at the top right of the header, which carries the status (<em>Team | Choose your team ⌄</em>, then <em>Team | Team 3 · lead · shared ✓ ⌄</em>): <strong>1 · Our team</strong> is chosen once (Team 1 … Team 8), the team gives itself a <strong>2 · Team name</strong>, and chooses <strong>3 · Our industry</strong>, the industry it will concentrate on for the course. The industry sets the Workbench lens and the project's context for the whole team and is <strong>fixed for the course</strong> once chosen (a plain line <em>· fixed for the course</em>; the project's own Industry chooser is greyed as soon as the canvas has an icon); only the trainer changes it. The frameworks in scope stay free. The fixed industry holds only for the Workbench — lens and project; in Build's Compose, Expressions, the Threat Registry and the Graph the team explores any industry. From then on the team's project, notebooks and protection plans are kept in the course's shared storage under that team, so they follow the team from laptop to laptop and survive a cleared browser; the same choice drives the judge boards. Since 20 November 2026 the choice is no longer locked in the browser: the trainer fixes each account to its team (see <em>Accounts and colours</em> below), and until then a team can change it; a team sees its own work, and never the other teams' projects outside the judge boards.</p>
-<p><strong>Roles (9 November 2026).</strong> One machine per team holds the team project; the others work beside it.</p>
-<table>
-<thead>
-<tr>
-<th>Role</th>
-<th>How it is set</th>
-<th>What it writes</th>
-<th>What it sees</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Lead</strong></td>
-<td>the first machine to join the team; or <em>Take the lead</em> after the trainer releases it</td>
-<td>the team project, the team notebooks and protection plans</td>
-<td><em>Proposals</em> from the members; <em>From members</em> in the Team popover</td>
-</tr>
-<tr>
-<td><strong>Member</strong></td>
-<td>any later laptop that joins the same team</td>
-<td>its own sandbox, backed up for the team, never over the team's</td>
-<td>its sandbox; <em>Our project · read-only</em>; the lead's verdict on its proposal</td>
-</tr>
-<tr>
-<td><strong>TA</strong></td>
-<td>the trainer chooses <strong>TA</strong> on the line of that machine; or trainer code + team → <em>TA view</em>, in the Team popover</td>
-<td>nothing</td>
-<td>one team's project, notebooks and protection plans, read-only; all teams' projects</td>
-</tr>
-<tr>
-<td><strong>Trainer</strong></td>
-<td>the page's owner</td>
-<td>its own project; any team's when <em>Work as</em> that team</td>
-<td>everything: the teams' Workbenches, the list of judges, teams and accounts in the Team popover, the Scoreboard and the dashboards</td>
-</tr>
-<tr>
-<td><strong>Judge</strong></td>
-<td>the trainer chooses <strong>Judge</strong> on the line of an account (30 November 2026); or trainer code → <em>Judge view</em>, in the Team popover</td>
-<td>nothing</td>
-<td>every team's project, on all the machines of the account; the Scoreboard with the Day 4 board; it joins no team</td>
-</tr>
-</tbody>
-</table>
-<p>The status line says which you are: <em>Team 3 · lead · shared ✓</em>, <em>Team 3 · member · sandbox</em>, <em>TA · Team 3 · read-only</em>, <em>Trainer · shared ✓</em>; <em>Team 3 · no lead ⚠</em> when the trainer has released the lead and no machine has taken it; <em>Judge · all teams</em> on a machine of a Judge account.</p>
-<p><strong>Accounts and colours (20 November 2026).</strong> Nothing is fixed by the browser any more: the trainer controls who is where, from the Team popover of the trainer's page. Since 30 November 2026 that popover is <strong>one list</strong>: the judges, the eight teams, and the accounts with no team. A team is one line until it is opened (its number of machines, its lead or <em>✗ no lead</em>, when it was last seen) and opens to its lead, its account and its machines, all in the same columns; <strong>Open all</strong> and <strong>Close all</strong> do it for every group, the open groups are remembered in this browser, and <strong>Find a team, a machine, a name…</strong> looks inside closed groups. Above the list a line names the <strong>Judges</strong>, and a strip counts the teams that have a machine, the machines, the TAs and the leads, and names any team with a machine and no lead.</p>
-<ul>
-<li><strong>Accounts.</strong> Each team signs in with its own account, on up to nine machines (a TA and eight members). As soon as an account opens the Navigator it shows in the list with a four-letter mark (the same mark reads <em>Account #XXXX</em> in that account's own Team popover), the names typed on its machines and the time it opened: under <strong>Not assigned</strong> until the trainer chooses its team on its line (<em>Not assigned · chose Team 1</em> when the account chose a team itself), then under that team. Every machine signed in with an assigned account is on that team, in every browser, and cannot change it; an account the trainer has not assigned chooses its team itself and can change it. The same choice list offers <strong>Judge</strong> (see <em>Judges</em> below). The trainer can type a <strong>label</strong> for the account, for instance the address it signs in with, to know who is behind it.</li>
-<li><strong>What color are you?</strong> Every member answers this in the Team popover, once: <strong>Gold</strong>, <strong>Red</strong>, <strong>Blue</strong> or <strong>Orange</strong>, and gives a name. The colour is the member's role: gold is Value, red is Threat, blue is Security, orange is Assurance. From then on the page of that machine carries a <strong>frame in that colour</strong>, the Team button a ring of the same colour, and the Workbench list opens on that family (Targets, Threats, Security acts, Obligations). Two members hold each colour; a team of nine has three of one colour. <strong>The name is required</strong> (27 November 2026): the field reads <em>Please type your name here</em> and flashes until it is filled; on a machine that has its team and no name, the Team popover opens by itself and cannot be closed until the name is typed. The trainer, a TA view and a machine with no team are not held.</li>
-<li><strong>Machines.</strong> An opened team lists its machines, one per line: the machine's name (<em>Machine 2-1</em>, then <em>Gold 2-1</em> once it has a colour) with <strong>LEAD</strong> on the lead machine, the name typed on it, its machine code, the account mark, when it last opened the Navigator, and a choice list: <em>Not chosen</em>, Gold, Red, Blue, Orange or <strong>TA</strong>. What the trainer sets wins over the member's own answer. <strong>TA</strong> puts that machine in the read-only TA view of its team, with no code typed on it; only the trainer undoes it, by choosing a colour or <em>Not chosen</em>. <strong>Make lead</strong>, on the line of any machine that is not the lead, makes it the lead of its team (30 November 2026); by the course's rule the lead is a gold member. <strong>Forget</strong> removes a machine's line, and its TA setting with it; it removes no work, and a machine still in use comes back by itself. Labels are plain text in the machine's USM colour: no pills.</li>
-</ul>
-<p><strong>Machines by name (25 November 2026).</strong> In the trainer's Team popover every machine carries a name made of its colour, the number of its team and its number in that colour, in the order the machines joined: <em>Gold 8-1</em>, <em>Red 8-2</em>, <em>Machine 8-3</em> until a colour is chosen, <em>TA 8</em>; with the date and time it last opened the Navigator. <strong>Forget</strong> removes one machine from the list; <em>Forget the n machines with no name and no color</em> clears the test sessions and closed windows in two clicks. The lead of a team is never forgotten, and a machine still in use comes back by itself. <strong>Find a team, a machine, a name…</strong> at the top keeps what holds every word typed. Drag the left or the bottom edge of the popover to make it wider or taller; <strong>How this works</strong> unfolds the explanations. <strong>Same person · replace the old machine</strong> (27 November 2026) appears on a machine that has the same account and the same typed name as an older machine of its team, last seen at least two minutes earlier: one click moves the colour or the TA setting, and the lead if the old machine held it, to the new machine, and removes the old one. This is how a member who returns on another browser keeps their place; letter case and spaces in the name do not count.</p>
-<figure id="g89"><img src="guide/g-89.jpg" alt="The trainer&#x27;s Team popover: one list of judges, teams and accounts, numbered" loading="lazy" width="1600" height="1111"><figcaption>(1) the Team button on the trainer's page · (2) the Judges, and the strip: teams with a machine, machines, TAs, leads · (3) Open all · Close all; Find is at the top · (4) a team opened: the Lead line, with Release · (5) a machine: its name and LEAD, the name typed, the machine code, the account mark, last seen, colour or TA · (6) Make lead and Forget, on a machine that is not the lead · (7) the group Judges: an account set to Judge.</figcaption></figure>
-<p><strong>Judges (30 November 2026).</strong> On the line of an account the trainer chooses <strong>Judge</strong>. From then on every machine signed in with that account is in Judge view, with no code: it sees every team's project, read-only, and joins no team (it leaves the one it had). Its Team button reads <em>Judge · all teams</em> and its own popover says <em>Set by the trainer</em>. The judges stand first in the trainer's list, with their mark and the time they last opened the Navigator. A judge also sees the Scoreboard with its Day 4 board; the Scores view of Day 4 is the trainer's alone. The trainer code still gives the Judge view on a machine whose account the trainer has not set.</p>
-<p><strong>A change of lead (30 November 2026).</strong> One machine writes the team project. When another machine becomes the lead — <strong>Make lead</strong> by the trainer, <strong>Take the lead</strong> after a release, or <strong>Hand over the lead</strong> from the lead's own popover — it first reads the team's project, its game canvas and its notebooks from the shared storage and loads them, and it writes nothing until it has them: a change of lead never replaces the team's work with what was on the new machine. What that machine had drawn stays its own sandbox, under <em>Proposals</em>. A team with no lead writes sandboxes only, and an empty canvas never replaces a saved project.</p>
-<p><strong>Proposals.</strong> A member works in <em>My sandbox</em>, which is backed up on every change; <strong>Start from the team project</strong> copies the lead's canvas into it. When the work is good, <strong>Propose to team</strong> (a name, a one-line note) sends it to the lead, whose band reads <em>Proposals (1 new)</em>; the member's band then reads <em>Proposed · waiting for the lead</em>, then <em>seen</em> or <em>✓ adopted</em>; <em>Withdraw</em> takes it back. The lead opens the <strong>Proposals</strong> list — each sandbox with a thumbnail, its day progress and the note — opens one with its Check, structure and reading, and <strong>adopts it as the team project</strong> (click twice; the team canvas is replaced, Undo brings the old one back) or <strong>marks it seen</strong>. Members' notebooks and protection plans appear in the lead's Team popover under <strong>From members</strong>, each with <em>Copy to team notebooks / protection plans</em>.</p>
-<figure id="g90"><img src="guide/g-90.jpg" alt="The member&#x27;s band on the project: Member sandbox, Propose to team, numbered" loading="lazy" width="1600" height="689"><figcaption>(1) the status line: member · sandbox · (2) Member sandbox: the team project lives on the lead's machine; your work here is yours and is backed up for the team · (3) your name and the one-line note · (4) Propose to team · (5) My sandbox, and Our project · read-only.</figcaption></figure>
-<figure id="g91"><img src="guide/g-91.jpg" alt="The lead&#x27;s Proposals list, numbered" loading="lazy" width="1600" height="689"><figcaption>(1) Lead · this machine holds the team project · Proposals (1 new) · (2) a proposal: who, status, day progress, the thumbnail, the note · (3) opened: its Check, its structure, its reading · (4) Adopt as the team project, Mark seen.</figcaption></figure>
-<figure id="g92"><img src="guide/g-92.jpg" alt="The Team popover for a team, and for the trainer, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) the Team button with the status: Team 3 · lead · shared ✓ when the work is reaching the shared storage; Choose your team, or Team 3 · not shared ⚠ in red when it is not (rest the pointer on it for the reason); This browser only when the page has no shared storage · (2) the popover for a team: 1 · Our team · 2 · Team name · 3 · Our industry, fixed; <em>For TAs and judges only · needs the trainer code</em>: Judge view, every team's project, or TA view, one team, read-only · (3) What color are you? Gold, Red, Blue or Orange, and your name · (4) the frame in your colour, all round the page. The trainer's popover is the next picture but one.</figcaption></figure>
-<p>The trainer (the page's owner) sees the teams' tiles at the top of the popover: click one to open that team's Workbench read-only (<em>Viewing Team 3</em>; nothing can be edited or added); <strong>← back to my own Workbench</strong> returns to the trainer's own notebooks, kept apart. While viewing, <strong>Their industry</strong> changes the team's fixed industry (the team's laptop follows at once), and in the work period's team view <strong>Work as Team 3</strong> edits the team's project in its place, <strong>Clear their project</strong> empties a stale or mistaken save. The <strong>Lead</strong> line of each team says which machine holds the team's project, with its account mark, and carries <strong>Release</strong> for the spare laptop or a laptop that died (press it, then press again within six seconds to confirm); the next machine to press <strong>Take the lead</strong> holds it. For a team that no machine has joined yet, <strong>Hold</strong> keeps the first machine from becoming the lead by itself, and <strong>Nobody is lead until chosen · all teams</strong> does so for every team: the lead is then taken on purpose. At the foot of the popover, <strong>Settings · team names and trainer code</strong> holds a stand-in name for each team and the <strong>trainer code</strong>: with that code, on a laptop the trainer has not set, the <strong>Judge view</strong> shows every team's project and the <strong>TA view</strong> follows one team, read-only. A team's name shows everywhere the team is named. How to run the course — the seats, the rehearsal tests and the fallbacks — is in the operations report (<code>Navigator_deployment_8_teams_2026-11-02.md</code>) and the roles handoff (<code>Navigator_handoff_roles_lead_member_TA_2026-11-09.md</code>).</p>
-<p><strong>Backup · every team's work (1 December 2026).</strong> Near the foot of the trainer's popover. <strong>Download a backup of every team</strong> saves one file on the trainer's computer, <em>USM_course_backup_(date)_(time).json</em>, with every team's project, game canvas, notebooks, sandboxes, leads and scores as they are at that moment; it changes nothing in the shared storage. <strong>Restore a team from a backup file</strong> takes such a file, shows its date, and lets the trainer choose one team; the list says what the file holds for each. Confirmed with a second click, it replaces that team's project, game canvas and notebooks with those of the file, and the team's lead machine loads them by itself. The file holds the trainer code and the names typed by the members: it stays on the trainer's computer.</p>
 <h2 id="bia">BIA</h2>
 <p>The Business Impact Analysis of the team's project, done in the tool. It belongs to the Work period of the Workbench: there is <strong>no BIA icon in the header</strong>. On the project page, from <strong>Day 2</strong>, the bar at the top shows the <strong>BIA icon</strong> (the four-quadrant map), a button of its own beside the project pill; click the icon and the BIA of that project opens. Day 1 does not show it: the target of Day 1 is what the BIA analyses. In the BIA the project pill takes you back, and the path at the top is clickable: <strong>Workbench › Work period · our project › BIA</strong>. <strong>Copy as text</strong> and <strong>Post to Workbench</strong> put the analysis in a notebook.</p>
 <figure id="g93"><img src="guide/g-93.jpg" alt="The project page on Day 2, with the BIA icon in the bar, numbered" loading="lazy" width="1600" height="1000"><figcaption>(1) the bar: the project pill, and the BIA icon, shown from Day 2 · (2) the day strip: the BIA starts on Day 2 · (3) the checks of the day, two of which the BIA carries.</figcaption></figure>
@@ -883,8 +576,6 @@ try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObser
 </tbody>
 </table>
 <figure id="g99"><img src="guide/g-99.jpg" alt="P: the Security pass, with the canvas lit in gold, red and blue, numbered" loading="lazy" width="1600" height="1050"><figcaption>(1) the process presented · (2) the five passes · (3) the question of the pass · (4) the canvas: this process, lit up to the colour of the pass; the rest dimmed · (5) the facts of the pass · (6) full screen.</figcaption></figure>
-<h3 id="the-bia-and-the-days-of-the-project">The BIA and the days of the project</h3>
-<p>The BIA appears in the Work period from Day 2, and needs Day 1 all green. The checks of the Work period carry it: <strong>Day 2</strong>, <em>the most critical process has a threat on each of its lowest processes, or on something under them</em> and <em>BIA: the most critical process is scored and placed on the map</em>; <strong>Day 3</strong>, <em>BIA: the most critical process is out of Urgent, each of its threats secured and validated on the canvas, a decision on each line</em>, and <em>Compliance: the project is projected into two regulations, each chosen and mapped</em>.</p>
 <h3 id="third-parties-the-external-digital-system">Third parties: the External Digital System</h3>
 <p>A dependency on a provider outside the organisation is modelled as an <strong>External Digital System</strong>: a black box, drawn grey, tagged <em>external value</em> or <em>external security</em> with the provider's name. It is added from the palette (the number beside the Digital System icon, <em>＋ External Digital System</em>) or by ticking <em>External</em> on a Digital System. Nothing is modelled inside it. It connects in three ways only: it enables a process, a person of yours answers for it, and a threat can land on it. In the BIA the connection is a line of its own, <strong>Third-party connection</strong>, scored like a threat line; on the canvas it reads <em>black box</em>. Names that say third party, vendor, supplier, partner or outsourced are offered for the External Digital System only.</p>
 <h3 id="example-projects">Example projects</h3>
@@ -1063,15 +754,5 @@ try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObser
 <figure id="g111"><img src="guide/g-111.jpg" alt="A BIA use case: the question, what the example shows and the eight steps, numbered" loading="lazy" width="1600" height="956"><figcaption>(1) the group Business Impact Analysis: use cases 8, 9 and 10 · (2) the question · (3) what the example shows, computed from the example project · (4) the walk-through: eight steps, each with Show.</figcaption></figure>
 <p>A step that lands in the Workbench may set the lens for you (use case 5 sets it to Retail bank · payments; the others set it to every industry), and a step that opens a protection plan on the Matrix puts that plan in your Protection plans list, so you can mark its PAEs active or planned straight away. The address <code>#case-uc6</code> opens use case 6; <code>#case-uc6-2</code> opens it at its second step.</p>
 <h2 id="links-you-can-share">Links you can share</h2>
-<p>Add these to the end of the Navigator’s address: <code>#PAE-IA-0008</code> opens a PAE, <code>#g-V.attack</code> opens the ATT&amp;CK coverage (every Graph node shows its own link under the map), <code>#game-E8</code> opens a game, <code>#game-E8?preset=slide</code> opens it with the slide end state loaded, <code>#game-E11?pae=PAE-FP-0014</code> opens E11 on that requirement, <code>#build</code> opens Build, <code>#case-uc3</code> opens a use case and <code>#case-uc3-2</code> starts its walk-through at step 2.</p>
-<h2 id="access-and-sharing">Access and sharing</h2>
-<ul>
-<li>The Navigator is private until its owner shares it from the <strong>Share</strong> menu.</li>
-<li><strong>Trainees</strong> need <strong>Contributor</strong> access so their team canvas saves to the Judge board.</li>
-<li><strong>TAs and judges</strong>: on the course copy every account that takes part is a <strong>Contributor</strong>. The trainer sets a TA's machine to follow its team read-only (TA view) and sets an account to <strong>Judge</strong> (30 November 2026), both from the Team popover: a Judge account shows every team's project on all its machines, with no code, and joins no team. The trainer code still opens the TA view or the Judge view on a machine the trainer has not set.</li>
-<li>The team's <strong>project</strong>, notebooks and protection plans save to the course's shared storage under the team's name once the team is chosen (see <em>Teams, roles and the trainer</em>): the team's machine is the <strong>Lead</strong> and the only writer; a member's laptop is a <strong>sandbox</strong> that proposes; the trainer sees every team's. The status line at the top right says who you are and whether the writes are going through.</li>
-<li><strong>The browser.</strong> On a computer use <strong>Chrome</strong> or <strong>Microsoft Edge</strong>, and the same one for the whole course: not Safari, not Brave, not an iPhone or an iPad. The Navigator keeps in the browser which machine you are, with your name, your colour and the browser's copy of your sandbox. Safari and Brave do not keep that from one visit to the next, so you would arrive as a new machine every time (finding of 3 December 2026). Open the Navigator from its bookmark: a link in a mail or a chat may open another browser. Do not clear the browser's data during the course.</li>
-<li>Eight teams, one lead machine each, a spare laptop, a TA per team and the trainer: see the operations report of 2 November 2026 and the roles handoff of 9 November 2026.</li>
-<li>The Navigator reads in Japanese (日本語), and shows the white papers, the training modules and this guide in their Japanese editions (see <em>Conventions</em>).</li>
-</ul>
+<p>Add these to the end of the Navigator’s address: <code>#PAE-IA-0008</code> opens a PAE, <code>#g-V.attack</code> opens the ATT&amp;CK coverage (every Graph node shows its own link under the map), <code>#build</code> opens Build, <code>#case-uc3</code> opens a use case and <code>#case-uc3-2</code> starts its walk-through at step 2.</p>
 </article></body></html>

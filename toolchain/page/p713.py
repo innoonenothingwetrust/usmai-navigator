@@ -101,8 +101,47 @@ NEW = """      <h3 class="usm-legal__h">USM<sup>AI</sup> Cybersecurity Navigator
       <p><b>The Navigator software</b> is free software under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU Affero General Public License, version 3</a> (AGPL-3.0): run it, study it, change it and pass it on; if you run a changed copy for others, give them its source. It comes with no warranty.</p>
       <p><b>The sources.</b> Nothing is in the registry that a source did not put there. Each PAE names the statements it was lifted from; the statements are quoted or paraphrased from the following publications, whose rights stay with their owners:</p>
       <ul class="usm-legal__src">""" + SRC_HTML + """</ul>
-      <p>The d3-force modules are © Mike Bostock, ISC licence. Fonts are loaded from Google Fonts under their open licences.</p>`; /* v713: the notices of the public edition (Jacques, 19 Dec 2026: he is the owner; CC BY-SA 4.0 for the registry as for the papers; AGPL-3.0 for the code; the sources attributed) */"""
+      <p>The d3-force modules are © Mike Bostock, ISC licence. Fonts are loaded from Google Fonts under their open licences.</p>
+      <p><b>Source code, white papers and licences</b>: <a href="https://github.com/innoonenothingwetrust/usmai-navigator" target="_blank" rel="noopener">github.com/innoonenothingwetrust/usmai-navigator</a> · front door: <a href="https://usmai.app" target="_blank" rel="noopener">usmai.app</a> · contact@usmai.app</p>`; /* v713: the notices of the public edition (Jacques, 19 Dec 2026: he is the owner; CC BY-SA 4.0 for the registry as for the papers; AGPL-3.0 for the code; the sources attributed; 21 Dec: the repository and the front door named) */"""
 rep(OLD, NEW)
+
+# ---- 8b. the Manual of the public edition: the abridged User Guide (21 Dec 2026) — no Training chapter, no teams/trainer/access sections
+import json as _json
+def _prune_outline(name):
+    global s
+    i = s.index('const %s = ' % name); j = s.index(';', i)
+    o = _json.loads(s[i + len('const %s = ' % name):j])
+    drop = {'training', 'teams-roles-and-the-trainer', 'the-bia-and-the-days-of-the-project', 'access-and-sharing'}
+    keep = []; skip = 0
+    for lvl, hid, t in o:
+        if hid in drop: skip = lvl; continue
+        if skip and lvl > skip: continue
+        skip = 0; keep.append([lvl, hid, t])
+    for e in keep:
+        if e[1] == 'the-nine-modes': e[2] = 'The eight modes' if name == 'MN_OUTLINE' else '8つのモード'
+    s = s[:i] + 'const %s = ' % name + _json.dumps(keep, ensure_ascii=False) + s[j:]
+    return len(o), len(keep)
+print('outline EN', _prune_outline('MN_OUTLINE'), 'JA', _prune_outline('MN_OUTLINE_JA'))
+rep("s: '5 December 2026 · matches the Navigator as published on this date (v701)', url: 'papers/USM_Navigator_User_Guide.pdf'",
+    "s: 'public edition · 21 December 2026 (v713) · abridged from the course guide of 5 December 2026', url: 'papers/USM_Navigator_User_Guide.pdf'")
+rep("s: '2026年12月5日 · この日に公開されたナビゲーター（v701）に対応 · 英語版ユーザーガイドの翻訳', url: 'papers/USM_Navigator_User_Guide_JA.pdf'",
+    "s: '公開版 · 2026年12月21日（v713） · 2026年12月5日のコース版ガイドの抄録 · 英語版の翻訳', url: 'papers/USM_Navigator_User_Guide_JA.pdf'")
+
+# ---- 8c. saving a file for a visitor without an account (21 Dec 2026): the artifact's downloads capability is null for anonymous
+#          viewers and the sandbox refuses <a download>, so the six "save a file" paths go through pubSave: the anchor is still tried
+#          (it works on GitHub Pages or a local copy) and, in the public edition, the text is also copied to the clipboard with a toast.
+import re as _re
+_pat = _re.compile(r"const a = document\.createElement\('a'\); a\.href = URL\.createObjectURL\(new Blob\(\[body\], \{ type: ?([^}]+?) \}\)\); a\.download = filename; document\.body\.appendChild\(a\); a\.click\(\); a\.remove\(\); setTimeout\(\(\) => URL\.revokeObjectURL\(a\.href\), 2000\);")
+_n = len(_pat.findall(s)); assert _n == 6, _n
+s = _pat.sub(lambda m: "pubSave(filename, body, %s);" % m.group(1), s)
+rep("  const PUB = true; /* v713: the public edition. Off = the course edition (teams, trainer, games, shared store). */\n",
+    "  const PUB = true; /* v713: the public edition. Off = the course edition (teams, trainer, games, shared store). */\n"
+    "  function pubSave(filename, body, type){ /* v713 (21 Dec 2026): save a text file; in the public edition also copy it, since the hosted page cannot download for a visitor without an account */\n"
+    "    try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body], { type })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); } catch (e) { console.warn('download', e); }\n"
+    "    if (!PUB) return;\n"
+    "    const ja = window.USM_LANG === 'ja', say = (t) => { try { (typeof wbToast === 'function' ? wbToast : console.log)(t); } catch (e) {} };\n"
+    "    try { navigator.clipboard.writeText(body).then(() => say(ja ? `テキストをクリップボードにコピーしました。ダウンロードが始まらない場合は「${filename}」という名前のファイルに貼り付けてください。` : `Copied to the clipboard as text. If no download started, paste it into a file named “${filename}”.`), () => say(ja ? 'ダウンロードが始まらない場合は「テキストとしてコピー」をお使いください。' : 'If no download started, use “Copy as text” instead.')); } catch (e) {}\n"
+    "  }\n")
 
 # ---- 9. course wording in the parts that stay (Workbench, project, BIA, Build, example projects), with the Japanese to match
 #        The code lines are reworded; for every reworded sentence that had a Japanese entry, the new sentence gets one (the old entries stay).
@@ -111,7 +150,9 @@ lines = s.split('\n')
 ji = next(i for i, l in enumerate(lines) if l.startswith('  const J = {')); J = json.loads(lines[ji][len('  const J = '):].rstrip(';'))
 pi = next(i for i, l in enumerate(lines) if l.startswith('  const P = ['))
 mi = next(i for i, l in enumerate(lines) if 'const PUB = true;' in l)
-ADD = {}
+ADD = {'the four white papers': '4本のホワイトペーパー', 'v713 · public edition': 'v713 · 公開版', 'Search the white papers…': 'ホワイトペーパーを検索…',
+       'The eight modes': '8つのモード', 'user guide · public edition · 21 Dec 2026': 'ユーザーガイド · 公開版 · 2026年12月21日'}  # 21 Dec: labels of the public edition that had no Japanese
+rep('<span class="ctx">user guide · 5 Dec 2026</span>', '<span class="ctx">user guide · public edition · 21 Dec 2026</span>')
 def reword(old, new, ja=None, n=None):
     """replace old by new in every code line of the main script (not the dictionaries); ja = Japanese of the new sentence"""
     cnt = 0
