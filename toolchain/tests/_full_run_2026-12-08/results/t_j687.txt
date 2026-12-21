@@ -1,0 +1,16 @@
+PASS before: the unassigned account is asked to choose a team; the trainer sees the line Judges with none yet 
+PASS the Accounts list offers Judge; choosing it stores judge for that account in wb/_names._acct and writes nothing else 
+PASS the judge is listed at the top of the trainer’s Team window, above the teams and the leads, with the account mark 
+PASS the account row reads Judge, shows no machine count, and judges come first in the list 
+PASS the judge’s machine: Team button reads Judge · all teams, the Judge board is offered, with no code typed 
+PASS the judge’s Team window: no team to choose, no Turn off, no code field, Set by the trainer 
+PASS the judge’s Team window does not ask to choose a team 
+PASS a judge account cannot join a team even if the list is forced 
+PASS it holds after a reload, and a second machine of the same account is a judge too 
+PASS an account already on a team, set to Judge, leaves its team 
+PASS set back to a team, it is a team machine again 
+PASS the trainer sets it back to Not assigned: the machine is no judge any more and the line is empty again 
+PASS Japanese: the Team button and the line read 審査員 
+PASS no page error 
+14/14
+exit 0

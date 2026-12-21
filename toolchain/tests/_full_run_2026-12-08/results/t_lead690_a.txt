@@ -1,0 +1,34 @@
+PASS [Make lead] start: the team project has 9 elements (work period) and 22 (game canvas); the member has a sandbox of 2 
+PASS [Make lead] start: the team notebooks are the lead's; the member's own notebook is in its sandbox 
+PASS [Make lead] the member machine is now the lead 
+PASS [Make lead] THE TEAM PROJECT IS UNCHANGED: 9 elements, the same as before 
+PASS [Make lead] the new lead's canvas now shows the team project (9), not its sandbox 
+PASS [Make lead] its own sandbox is kept: under Proposals in the shared storage, and in its browser 
+PASS [Make lead] the team notebooks are unchanged and the new lead now holds them 
+PASS [Make lead] during the change nobody but the old lead (its last save, on hand over) and the new lead wrote the team project or notebooks 
+PASS [Make lead] the new lead sees its own old sandbox in its Proposals list 
+PASS [Make lead] game canvas: the team model is unchanged (22) and the new lead holds it 
+PASS [Make lead] the new lead works on: its edit (one element deleted) is saved as the team project, 9 -> 8 
+PASS [Make lead] the OLD lead machine can no longer change the team project: its edit goes to its sandbox 
+PASS [reload] the lead closes and reopens the page: still the lead, the project still 8, nothing reloaded over it 
+PASS [reload] and its next edit is saved: 8 -> 7 
+PASS [Make lead] no page error 
+PASS [Release, then Take the lead] start: the team project has 9 elements (work period) and 22 (game canvas); the member has a sandbox of 2 
+PASS [Release, then Take the lead] start: the team notebooks are the lead's; the member's own notebook is in its sandbox 
+PASS [Release, then Take the lead] with no lead, the old lead and the member say "no lead" 
+PASS [Release, then Take the lead] with no lead, an edit on the member machine goes to its sandbox only: the team project keeps 9 
+PASS [Release, then Take the lead] with no lead, an edit on the OLD lead machine goes to its sandbox only: the team project keeps 9 
+PASS [Release, then Take the lead] Take the lead is offered on the member machine 
+PASS [Release, then Take the lead] the member machine is now the lead 
+PASS [Release, then Take the lead] THE TEAM PROJECT IS UNCHANGED: 9 elements, the same as before 
+PASS [Release, then Take the lead] the new lead's canvas now shows the team project (9), not its sandbox 
+PASS [Release, then Take the lead] its own sandbox is kept: under Proposals in the shared storage, and in its browser 
+PASS [Release, then Take the lead] the team notebooks are unchanged and the new lead now holds them 
+PASS [Release, then Take the lead] during the change nobody but the old lead (its last save, on hand over) and the new lead wrote the team project or notebooks 
+PASS [Release, then Take the lead] the new lead sees its own old sandbox in its Proposals list 
+PASS [Release, then Take the lead] game canvas: the team model is unchanged (22) and the new lead holds it 
+PASS [Release, then Take the lead] the new lead works on: its edit (one element deleted) is saved as the team project, 9 -> 8 
+PASS [Release, then Take the lead] no page error 
+
+31 of 31 passed
+exit 0

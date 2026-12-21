@@ -1,0 +1,10 @@
+PASS the sample holds gold, red, blue and orange centre cards ['f-blue', 'f-gold', 'f-none', 'f-orange', 'f-red'] in 73 maps
+PASS white: same maps opened on both pages 
+PASS white: every centre box has the fill it had in v678 []
+PASS white: every centre lettering has the colour it had in v678 []
+PASS white: no centre lettering is white 
+PASS black: gold, red, blue and orange cards are solid in their colour []
+PASS black: black lettering on gold and orange, white on red and blue []
+PASS no page error []
+ 8/8
+exit 0

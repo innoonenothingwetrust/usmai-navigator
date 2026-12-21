@@ -1,0 +1,19 @@
+PASS the trainer’s Team window opens wide (1120 px on a 1440 px screen), anchored top right 
+PASS the pointer shows a resize arrow on the left edge 
+PASS dragging the left edge widens the window to the left; the right side does not move 
+PASS the window is still open after the drag (the click did not close it) 
+PASS wide: a machine and its selector share one row, so each machine takes less height 
+PASS dragging the bottom edge changes the height; the top does not move 
+PASS the content scrolls inside the window when it is shorter 
+PASS closed and opened again: the same size 
+PASS after a change in the list (the window is rebuilt) the size is kept 
+PASS controls inside still work after resizing (close button) 
+PASS a size larger than the screen is cut to the screen 
+PASS double-click on an edge: back to the usual size 
+PASS a member can resize its own Team window too 
+PASS no page error on trainer 
+PASS no page error on A 
+PASS no page error on B 
+PASS no page error on C 
+17 of 17 pass
+exit 0

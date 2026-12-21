@@ -1,0 +1,396 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 2 セキュリティドメイン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;--f-body:"IBM Plex Sans","Hiragino Sans","Yu Gothic UI","Meiryo UI",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m2/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m2/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">ホワイトペーパー 4 本中 2</p>
+<h1 class="title">USM 2 セキュリティドメイン</h1>
+<p class="slogan"><u>ひとつ</u>のモデルで、サイバーセキュリティの<u>すべて</u>を</p>
+<p class="by">ジャック・レミ・フランクール · 第2版　2026年11月</p>
+<p class="pdf"><a href="USM_2_Security_Domains_JA.pdf" target="_blank" rel="noopener">PDF版を開く</a></p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol><li class="h1"><a href="#from-atoms-to-programs">1 アトムからプログラムへ</a></li><li class="h1"><a href="#one-subject-five-pattern-steps">2 ひとつの主題、五つのパターンステップ</a></li><li class="h1"><a href="#four-rules">3 四つのルール</a></li><li class="h1"><a href="#how-a-security-domain-relates-to-a-pae">4 セキュリティドメインとPAEの関係</a></li><li class="h1"><a href="#the-twenty-two-security-domains">5 22のセキュリティドメイン</a></li><li class="h1"><a href="#using-the-security-domains">6 セキュリティドメインの使い方</a></li></ol></nav>
+</header>
+<h1 id="from-atoms-to-programs">1 アトムからプログラムへ</h1>
+<p>統一セキュリティモデル（USM）は、あらゆるサイバーセキュリティの記述を、四つの概念
+— 価値、リスク、セキュリティ、保証 —
+と、五つのアクター、三つのレベル、そして番号を付けた固定の関係の集合で表現する。その表現の単位が保護保証表現（PAE）であり、一つの対象、一つの脅威、一つのセキュリティ要素、一つの保証から成る。ポリシー、セキュリティシステム、保証プログラムの三者は保護システムを形成し、そのループ
+— 指示する、提供する、検証する、表明する —
+が保護を生み出す。本書はこのモデルとPAEを前提とし、モデルが述べていないこと、すなわち複数の表現が一つの主題に働きかける順序を補う。</p>
+<p>PAEはアトム（原子）であり、実務者はプログラムの単位で仕事をする。各フレームワークは自らの内部統制を独自のドメインに分類するが、そのドメインはフレームワークごとに異なり、重なり合い、三つの別のもの
+—
+主題（たとえば脆弱性）、特性（完全性、可用性）、スコープ（モバイル、クラウド）
+— を混在させている。</p>
+<p>四部作のホワイトペーパー。<em>USM 1
+統一セキュリティモデルとその保護保証表現（PAE）</em>はモデル —
+4つの概念、5つのアクター、3つのレベル、原則的な関係性 —
+とその表現の単位であるPAEを述べる。<em>USM 2
+セキュリティドメイン</em>（本書）はPAEをセキュリティドメインに編成する。セキュリティドメインとは原則的なセキュリティチェーンであり、それぞれが一つの主題を保護システムのループに沿って追う。<em>USM
+3
+セキュリティフレームワークの正規化</em>は、出典の記述がどのように原則的なPAEになるか、この方法がなぜニューロシンボリックであるか、完全性とは何を意味しうるかを説明する。<em>USM
+4
+フレームワークの断片からセキュリティドメインとPAEへ</em>は、フレームワークの断片から主題へ、セキュリティドメインへ、その中のPAEへと至る論証を全体として示し、ドメインがなぜ取り込まれたものによって限界づけられるかを示す。四つの論文は互いに依存する。セキュリティドメインはモデルから組み立てられ、この方法はあらゆる出典をセキュリティドメインに射影し、第四の論文はその射影が出典の入れたものしか保持できない理由を示す。各論文は単独でも読めるが、他の論文を参照として用いる。</p>
+<h1 id="one-subject-five-pattern-steps">2
+ひとつの主題、五つのパターンステップ</h1>
+<p>セキュリティドメインとは原則的なセキュリティチェーンである。それは一つの主題を、因果的に順序づけられたステージを通して追う。各ステージは五つのパターンステップのいずれかに対応し、各ステージが次のステージの条件となるため、ステージは互いに連結している。ドメインはプログラムの名前であり、チェーンはその形である。</p>
+<ul>
+<li><p>確立：能力が存在する —
+ポリシー、標準、役割、プログラム、ツール、資源。</p></li>
+<li><p>識別：主題が把握されている —
+台帳化、発見、範囲の定義、情報源の確保。</p></li>
+<li><p>評価：主題が理解されている —
+分析、格付け、優先順位付け、決定。</p></li>
+<li><p>実行：保護が主題に適用される。</p></li>
+<li><p>検証：成果が証明されている —
+監視、テスト、レビュー、報告、是正。</p></li>
+</ul>
+<p>五つのステップは、保護システムのループを一つの主題に適用したものである。確立はポリシーが指示すること、識別・評価・実行はセキュリティシステムが提供すること、検証は保証が検証することである。だからこそ、すべてのセキュリティドメインは同じ形をしている。ループが原則的であるがゆえに、チェーンも原則的なのである。</p>
+<h1 id="four-rules">3 四つのルール</h1>
+<p>四つのルールがセキュリティドメインを原則的に保つ。一つの主題を追うこと。すべてのPAEはちょうど一つのステージに属すること。選択肢はステージではないこと
+—
+パッチ適用、緩和、露出の低減、リスクの受容は、一つの脆弱性に対応する四つの方法である。そして、他のセキュリティドメインへの引き継ぎはステージではなく関係であること（図1）。</p>
+<figure id="_Toc400001"><img src="m2/media/fig_vmchain.png" alt="The seven stages of the Attack Surface and Vulnerability Management security domain with pattern steps and PAE counts." loading="lazy"><figcaption>図1：セキュリティドメイン：アタックサーフェスと脆弱性管理</figcaption></figure>
+<h1 id="how-a-security-domain-relates-to-a-pae">4
+セキュリティドメインとPAEの関係</h1>
+<p>PAEとセキュリティドメインは二つの軸の上にある。PAEは上向きに読む。対象
+← 脅威 ← セキュリティ ←
+保証。それ自体で完結した一つの保護である。セキュリティドメインは横向きに、時間に沿って、主題のライフサイクルを通して読む。したがってセキュリティドメインはグリッドである（図2）。横にステージ、縦にPAE、すべてのPAEはちょうど一つのセルにある。ステージとは、同じ主題に同じステップで働きかけるPAEの集合であり、セキュリティドメインとは、因果的順序に並んだそのステージである。</p>
+<figure id="_Toc400002"><img src="m2/media/fig_chaingrid.png" alt="Five pattern steps across and, under each, PAEs drawn as four linked icons: a security domain is a grid, stages across and PAEs down." loading="lazy"><figcaption>図2：セキュリティドメインはグリッドである：横にパターンステップ、縦にPAE</figcaption></figure>
+<p>セキュリティドメインの主題は、必ずしも対象ではない。アイデンティティとアクセスは価値要素を追い、アタックサーフェスと脆弱性管理は弱点、すなわち脅威を追い、インシデント対応は顕在化した脅威を追い、コンプライアンスと保証はセキュリティ要素を追う。どの場合にも成り立つのは、主題がそのセキュリティドメインに属するすべてのPAEの四つの概念のいずれかに現れることであり、それがPAEを配置する際のテストである。まずPAEの概念の中に主題を見つけ、次にそのPAEが主題に働きかけるステップを見つける。</p>
+<p>ステップと内部統制の種類は対になっている（表1）。確立はポリシーの働きであり、そのPAEはポリシー行為で、セキュリティポリシーをセキュリティ要素とし、3.1または3.2をエッジとする。実行はセキュリティプロセスが提供する場所であり、予防的統制が大半を占め、その傍らに是正的統制がある。検証は保証行為が集中する場所であり、残りは、コンプライアンスと保証のように、セキュリティドメインが早い段階で監査やテストを行うところに置かれる。ステップは保護システムのループであり、種類はそれがレジストリにどう現れるかである。脅威を検知する監視はセキュリティであって保証ではないため、監視だけを行うステージは実行のステージである。五つのセキュリティドメインには検証と名付けられたそのようなステージがあり、それぞれ検知のステージと検証のステージに分割された。</p>
+<table id="_Toc500001">
+<caption>表1：パターンステップと内部統制の種類：各種類のPAEが属する場所</caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 18%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ステップ</th>
+<th>ポリシー行為（3.1、3.2）</th>
+<th>予防的（3.6、3.7）</th>
+<th>検知的（3.8）</th>
+<th>是正的（3.9）</th>
+<th>保証行為（4.1）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>確立</td>
+<td>ステップそのもの</td>
+<td>まれ</td>
+<td>まれ</td>
+<td>まれ</td>
+<td>まれ</td>
+</tr>
+<tr class="even">
+<td>識別</td>
+<td>範囲の定義、台帳ポリシー</td>
+<td>一部</td>
+<td>発見、ログ</td>
+<td>一部</td>
+<td>まれ</td>
+</tr>
+<tr class="odd">
+<td>評価</td>
+<td>分類、計画</td>
+<td>一部</td>
+<td>分析</td>
+<td>まれ</td>
+<td>早期の監査とテスト</td>
+</tr>
+<tr class="even">
+<td>実行</td>
+<td>承認、資源配分</td>
+<td>ステップそのもの</td>
+<td>監視、検知</td>
+<td>封じ込め、復旧</td>
+<td>まれ</td>
+</tr>
+<tr class="odd">
+<td>検証</td>
+<td>レビュー、証明</td>
+<td>まれ</td>
+<td>一部</td>
+<td>再テスト、是正</td>
+<td>ステップそのもの</td>
+</tr>
+</tbody>
+</table>
+<p>セキュリティドメインは三つのレベルにまたがる。そのPAEは対象の求めに応じてL1、L2またはL3に置かれ、セキュリティドメインの中で関係番号によって集約されるため、セキュリティドメインはどのレベルでも報告できる。すべてのセキュリティドメインがすべてのステップを使うわけではない。三つのセキュリティドメインには識別のステージがない。その主題が別のセキュリティドメインで識別されるため（復旧準備の重要サービスはサービスのレジリエンスで、人的セキュリティの役割はその確立のステージで）、あるいはネットワークとプラットフォームの保護の場合、まだどの出典も述べていないためである。セキュリティドメイン間の引き継ぎはステージではなく関係であり、それが担う関係番号はモデルの未決事項である。</p>
+<h1 id="the-twenty-two-security-domains">5 22のセキュリティドメイン</h1>
+<p>セキュリティドメインはUSMに属するのであって、どのフレームワークにも属さない。すべてのフレームワークが、出典を示したうえでセキュリティドメインを満たすが、どのフレームワークもセキュリティドメインを定義しない。六つのレイヤーに置かれた22のセキュリティドメインが、あらゆる出典から正規化された原則的なPAEを保持する（表2）。機密性、完全性、可用性は各PAEの特性タグとして記録され、15のスコープタグがそれがどこに適用されるかを記録する。エンタープライズ、従業員、顧客、サプライヤー、施設、ネットワーク、エンドポイント、モバイル、サーバー、クラウド、IoT/OT、アプリケーション、データ、識別情報、通信である。セキュリティドメインは、USMトレーニング教材で使われていた24のセキュリティプログラムの一覧に置き換わる。一つの主題を追うプログラムはセキュリティドメインとなり、完全性と可用性は特性となり、モバイル、IoT、通信のプログラムはモバイル、IoT/OT、通信のスコープとなった。</p>
+<table id="_Toc500002">
+<caption>表2：六つのレイヤーに置かれた22のセキュリティドメイン</caption>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 24%" />
+<col style="width: 25%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>コード</th>
+<th>セキュリティドメイン</th>
+<th>主題</th>
+<th>ステージ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="4">統治</td>
+</tr>
+<tr class="even">
+<td><strong>RG</strong></td>
+<td>サイバーリスクガバナンス</td>
+<td><em>サイバーリスクと、それを所管するガバナンス</em></td>
+<td>ガバナンスの確立 · リスクの識別 · リスクの評価 · 対応と統合 ·
+監視とエスカレーション</td>
+</tr>
+<tr class="odd">
+<td><strong>CA</strong></td>
+<td>コンプライアンスと保証</td>
+<td><em>義務と、それを満たす内部統制</em></td>
+<td>確立 · 義務の整理 · 評価と監査 · 内部統制のテスト · 是正 ·
+証明と改善</td>
+</tr>
+<tr class="even">
+<td><strong>OC</strong></td>
+<td>組織的変更</td>
+<td><em>組織に対する変更</em></td>
+<td>確立 · 変更の計画 · サイバー影響の評価 · 承認と統合 · レビュー</td>
+</tr>
+<tr class="odd">
+<td colspan="4">把握と強化</td>
+</tr>
+<tr class="even">
+<td><strong>AM</strong></td>
+<td>資産管理</td>
+<td><em>資産（ハードウェア、ソフトウェア、システム、サービス）</em></td>
+<td>確立・体系化・依存関係の整理・重要度の分類・ライフサイクル管理・検証</td>
+</tr>
+<tr class="odd">
+<td><strong>VM</strong></td>
+<td>アタックサーフェスと脆弱性管理</td>
+<td><em>弱点または露出</em></td>
+<td>確立 · 識別 · 発見 · 評価 · 優先順位付け · 対応 · 検証</td>
+</tr>
+<tr class="even">
+<td><strong>CC</strong></td>
+<td>構成と変更</td>
+<td><em>システム構成またはその変更</em></td>
+<td>確立・ベースライン・変更の分類・分析とテスト・承認・実装・ドリフト検知・検証</td>
+</tr>
+<tr class="odd">
+<td><strong>SD</strong></td>
+<td>セキュアソフトウェアライフサイクル</td>
+<td><em>開発中または取得中のソフトウェアビルドまたはシステム</em></td>
+<td>確立 · 要件の定義 · セキュアな設計 · 構築 · テスト · 修正 ·
+完全性を保ったリリース</td>
+</tr>
+<tr class="even">
+<td><strong>NP</strong></td>
+<td>ネットワークプラットフォームの保護</td>
+<td><em>ネットワーク、エンドポイントまたはプラットフォーム</em></td>
+<td>確立・設計と分離・プラットフォームの強化・マルウェア対策・通信の制御・監視と点検・検証</td>
+</tr>
+<tr class="odd">
+<td><strong>PE</strong></td>
+<td>物理と環境</td>
+<td><em>施設、セキュアエリアまたは機器</em></td>
+<td>確立 · 境界の定義 · 脅威の評価 · 物理アクセスの制御 · 機器の保護 ·
+監視 · 検証</td>
+</tr>
+<tr class="even">
+<td colspan="4">アクセスと情報の保護</td>
+</tr>
+<tr class="odd">
+<td><strong>IA</strong></td>
+<td>アイデンティティとアクセス</td>
+<td><em>アイデンティティとそのアクセス権</em></td>
+<td>確立 · アイデンティティの付与 · アクセスの認可 · 認証 · 権限の統治 ·
+レビューと剥奪</td>
+</tr>
+<tr class="even">
+<td><strong>IL</strong></td>
+<td>情報ライフサイクル</td>
+<td><em>データセットまたは情報</em></td>
+<td>確立 · データの発見 · 分類 · 取扱いと保護 · 監視 · 保持と廃棄 ·
+検証</td>
+</tr>
+<tr class="odd">
+<td><strong>CK</strong></td>
+<td>暗号と鍵管理</td>
+<td><em>使用中の暗号鍵、証明書またはアルゴリズム</em></td>
+<td>確立 · 生成 · 配布 · 適用と保管 · ローテーションと更新 · 失効と廃棄
+· 暗号管理の検証</td>
+</tr>
+<tr class="even">
+<td><strong>FP</strong></td>
+<td>不正防止</td>
+<td><em>顧客の取引またはアカウント操作</em></td>
+<td>確立 · 顧客の認証 · 取引の監視 · 検知と遮断 · 調査 ·
+顧客への通知と啓発 · 不正管理の検証</td>
+</tr>
+<tr class="odd">
+<td colspan="4">検知と対応</td>
+</tr>
+<tr class="even">
+<td><strong>TI</strong></td>
+<td>脅威インテリジェンス</td>
+<td><em>脅威インテリジェンスの一片</em></td>
+<td>確立 · 収集 · 分析 · 配布 · 対応とレビュー</td>
+</tr>
+<tr class="odd">
+<td><strong>SA</strong></td>
+<td>状況認識</td>
+<td><em>セキュリティイベントまたはシグナル</em></td>
+<td>確立 · ログ · 監視 · 相関と分析 · 警報 · 調整 · 検証</td>
+</tr>
+<tr class="even">
+<td><strong>IR</strong></td>
+<td>インシデント対応</td>
+<td><em>セキュリティインシデント</em></td>
+<td>確立 · トリアージ · 宣言とエスカレーション · 封じ込めと根絶 ·
+通知と報告 · 教訓</td>
+</tr>
+<tr class="odd">
+<td><strong>FL</strong></td>
+<td>フォレンジックと法的証拠開示</td>
+<td><em>デジタル証跡</em></td>
+<td>確立 · 証拠の識別 · 収集 · 保全と管理 · 分析と提示 ·
+フォレンジック準備の検証</td>
+</tr>
+<tr class="even">
+<td colspan="4">維持</td>
+</tr>
+<tr class="odd">
+<td><strong>SR</strong></td>
+<td>サービスのレジリエンスとキャパシティ</td>
+<td><em>重要サービスの稼働継続能力</em></td>
+<td>確立 · 重要サービスの識別 · レジリエンス要件の設定 ·
+キャパシティと冗長性の構築 · 監視とレビュー</td>
+</tr>
+<tr class="even">
+<td><strong>RC</strong></td>
+<td>復旧準備</td>
+<td><em>サービスまたはデータセットの復旧能力</em></td>
+<td>確立 · 復旧目標の設定 · 継続計画 · 復旧資産の保護 · 復旧のテスト ·
+復元 · 検証と復帰</td>
+</tr>
+<tr class="odd">
+<td colspan="4">人とパートナー</td>
+</tr>
+<tr class="even">
+<td><strong>PS</strong></td>
+<td>人的セキュリティ</td>
+<td><em>従業員としての人</em></td>
+<td>確立 · スクリーニング · 契約 · 説明責任の履行 · 退職処理 ·
+人的セキュリティの検証</td>
+</tr>
+<tr class="odd">
+<td><strong>SE</strong></td>
+<td>セキュリティ教育と文化</td>
+<td><em>役割または対象者の学習ニーズ</em></td>
+<td>確立 · ニーズの評価 · 設計 · 実施 · 測定と更新</td>
+</tr>
+<tr class="even">
+<td><strong>TP</strong></td>
+<td>第三者とサプライチェーン</td>
+<td><em>サプライヤーまたはサービス提供者との関係</em></td>
+<td>確立 · 識別 · 格付けとリスク管理 · 契約 · 監視 · 対応と終了</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>22のセキュリティドメイン · 6つのレイヤー · 138のステージ</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>図3と図4は、この分類をもっとも単純な形で示したものである。22のセキュリティドメインを行に、五つのステップを列に置き、各ステージをその名前を記したシェブロンで表す。あらゆる出典のあらゆる要求事項は、この138のセルのちょうど一つに収まる。なじみのあるセキュリティプログラムの一覧も同じように読める。各プログラムが一つの行、その各活動が一つのセルである。</p>
+<figure id="_Toc400003"><img src="m2/media/fig_p2_chains_1.png" alt="Security domains 1 to 11 of the 22 as rows and the five steps Establish, Identify, Assess, Act and Verify as columns; each stage a white chevron with its name." loading="lazy"><figcaption>図3：五つのステップの下に並ぶセキュリティドメイン1〜11（22のうち）、各シェブロンが一つのステージ</figcaption></figure>
+<figure id="_Toc400004"><img src="m2/media/fig_p2_chains_2.png" alt="Security domains 12 to 22 of the 22 in the same layout: each stage a white chevron with its name." loading="lazy"><figcaption>図4：セキュリティドメイン12〜22（22のうち）：同じ見方で、暗号と鍵管理から第三者とサプライチェーンまで</figcaption></figure>
+<h1 id="using-the-security-domains">6
+セキュリティドメインの使い方</h1>
+<p>セキュリティドメインはそのステージの順に読み、PAEは二つの問いによって配置する。どの主題を追うのか、そしてどのステップ
+— 確立、識別、評価、実行、検証 —
+でその主題に働きかけるのか。両方の問いに一通りに答えられる要求事項は、一つのセキュリティドメインの一つのステージに属する。二つのセキュリティドメインに属するように見える要求事項は、たいてい引き継ぎを指している。脆弱性のセキュリティドメインがパッチ未適用のシステムを発見し、それを修正のために構成と変更に引き渡す。この引き継ぎは二つのセキュリティドメインの間の関係であって、どちらのステージでもない。</p>
+<p>報告も同じ構造に従う。セキュリティドメインの網羅性とは、検証済みの保証を持つ実際のPAEがあるステージの割合である。実行のステージはすべてカバーされているのに検証のステージが一つもカバーされていないセキュリティドメインは、内部統制はあるが証明がない。すべてのフレームワークが同じセキュリティドメインを満たすため、同じ報告がすべてのフレームワークに一度に答える。</p>
+<p>各ステージの背後には、PAEそのものが控えている。図5はシェブロンを一つ、セキュアソフトウェアライフサイクルのSD-4
+Testを開いたものである。ステージとは原則的なPAEの一覧であり、各PAEは識別子と名前を持ち、各PAEは四つの概念を一つの記述にまとめたものである。PAE-SD-0200「Perform
+vulnerability scanning in the software development
+lifecycle」であれば、価値はソフトウェア開発とコード、リスクは脆弱性の悪用、セキュリティ要素は脆弱性スキャン（3.8.1、検知的）、保証はスキャン結果（4.1）である。したがってステージはラベルではなく集合であり、セキュリティドメインはそれらの集合を順序づけた族である。</p>
+<figure id="_Toc400005"><img src="m2/media/fig_p2_popout.png" alt="The security domains view with the Secure Software Lifecycle Test chevron enlarged into a pop-out listing its canonical PAEs by identifier and name, each with the PAE icon; PAE-SD-0200 is ringed and a card beside it gives its value, risk, security and assurance." loading="lazy"><figcaption>図5：シェブロンを一つ開く：セキュアソフトウェアライフサイクルのSD-4
+Test、その原則的なPAEの識別子と名前、そしてそのうちの一つPAE-SD-0200と四つの概念</figcaption></figure>
+<p>組織が運営するプログラムとは、セキュリティドメインである。プログラムは、レジストリに対する問いとして定義される。すべてのセキュリティドメインにわたって、どのPAEを担うのか。たとえば品質管理は、脅威が「無効またはテスト未実施の内部統制」「設定ミスと管理されない変更」「ヒューマンエラーとスキル不足」であるPAEに、すべての保証行為を加えたものであり、603のPAEである。定義が一覧ではなく問いであるため、同じセキュリティドメインが、組織の運営するどのプログラム
+— 品質、インシデント対応準備、第三者 —
+も担うことができ、プログラムの空のセルは、ステージごとに、そのプログラムが届いていない場所を示す。組織自身のプログラム一覧は同じ問いに対する第二の答えであり、それはレジストリのものではなく組織のものである。レジストリは各PAEが何を要求するかを述べ、組織はどのプログラムがそれを担うかを述べる。</p>
+<p>いくつかのテーマは、一つのセキュリティドメインに沿ってではなく、セキュリティドメインを横断して走る。コントローラーの保護はそのようなテーマである。コントローラーとは、資産のコード、データ、ハードウェアを構成する管理者、運用者、所有者、保管者である（モデルの関係1.3と3.5）。コントローラーを通じて資産を保護するPAEは、そのコントローラーから資産へのコントロールのリンクを持つ。その大半は特権アクセスとしてアイデンティティとアクセスに置かれ、残りは人的セキュリティ、セキュリティ教育と文化、構成と変更、ネットワークとプラットフォームの保護、状況認識、暗号と鍵管理、脆弱性管理に置かれる。それらは権限の誤用、アカウント乗っ取り、内部者の不正、ソーシャルエンジニアリングに応える。コントローラーの侵害は資産に触れることなく資産を侵害するため、レジストリはそのようなPAEのそれぞれについて、コントローラーがコントロールする資産と、その資産が置かれたセルを記録する。コントローラーを保護するプログラムは、レジストリへのもう一つの問いであり、資産の露出は、コントローラーを通じてその資産に到達する脅威を数える。管理者、運用者、保管者が構成するシステムと本番環境、エンドポイントとサーバー、クラウド基盤、暗号鍵がそれである。</p>
+<p>次の論文。<em>USM 3
+セキュリティフレームワークの正規化</em>は、出典の記述がどのように原則的なPAEになるか、この方法がなぜニューロシンボリックであるか、完全性とは何を意味しうるかを説明する。</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

@@ -1,0 +1,31 @@
+PASS [Nobody is lead until chosen, then Take the lead] start: the team project has 9 elements (work period) and 22 (game canvas); the member has a sandbox of 2 
+PASS [Nobody is lead until chosen, then Take the lead] start: the team notebooks are the lead's; the member's own notebook is in its sandbox 
+PASS [Nobody is lead until chosen, then Take the lead] every machine says "no lead"; the project keeps 9 
+PASS [Nobody is lead until chosen, then Take the lead] Take the lead is offered on the member machine 
+PASS [Nobody is lead until chosen, then Take the lead] the member machine is now the lead 
+PASS [Nobody is lead until chosen, then Take the lead] THE TEAM PROJECT IS UNCHANGED: 9 elements, the same as before 
+PASS [Nobody is lead until chosen, then Take the lead] the new lead's canvas now shows the team project (9), not its sandbox 
+PASS [Nobody is lead until chosen, then Take the lead] its own sandbox is kept: under Proposals in the shared storage, and in its browser 
+PASS [Nobody is lead until chosen, then Take the lead] the team notebooks are unchanged and the new lead now holds them 
+PASS [Nobody is lead until chosen, then Take the lead] during the change nobody but the old lead (its last save, on hand over) and the new lead wrote the team project or notebooks 
+PASS [Nobody is lead until chosen, then Take the lead] the new lead sees its own old sandbox in its Proposals list 
+PASS [Nobody is lead until chosen, then Take the lead] game canvas: the team model is unchanged (22) and the new lead holds it 
+PASS [Nobody is lead until chosen, then Take the lead] the new lead works on: its edit (one element deleted) is saved as the team project, 9 -> 8 
+PASS [Nobody is lead until chosen, then Take the lead] the OLD lead machine can no longer change the team project: its edit goes to its sandbox 
+PASS [Nobody is lead until chosen, then Take the lead] no page error 
+PASS [Hand over to the member] start: the team project has 9 elements (work period) and 22 (game canvas); the member has a sandbox of 2 
+PASS [Hand over to the member] start: the team notebooks are the lead's; the member's own notebook is in its sandbox 
+PASS [Hand over to the member] the member machine is now the lead 
+PASS [Hand over to the member] THE TEAM PROJECT IS UNCHANGED: 9 elements, the same as before 
+PASS [Hand over to the member] the new lead's canvas now shows the team project (9), not its sandbox 
+PASS [Hand over to the member] its own sandbox is kept: under Proposals in the shared storage, and in its browser 
+PASS [Hand over to the member] the team notebooks are unchanged and the new lead now holds them 
+PASS [Hand over to the member] during the change nobody but the old lead (its last save, on hand over) and the new lead wrote the team project or notebooks 
+PASS [Hand over to the member] the new lead sees its own old sandbox in its Proposals list 
+PASS [Hand over to the member] game canvas: the team model is unchanged (22) and the new lead holds it 
+PASS [Hand over to the member] the new lead works on: its edit (one element deleted) is saved as the team project, 9 -> 8 
+PASS [Hand over to the member] the OLD lead machine can no longer change the team project: its edit goes to its sandbox 
+PASS [Hand over to the member] no page error 
+
+28 of 28 passed
+exit 0

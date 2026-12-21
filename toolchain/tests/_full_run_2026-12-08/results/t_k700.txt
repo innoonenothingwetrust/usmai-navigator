@@ -1,0 +1,51 @@
+PASS his case (three Value Assets with no component, a person on each): Day 1 is 6 of 8, with the two lines of his screenshot in red 
+PASS NEW · the Issues tab and the Issues button both read "✗ Issues · 3" (v699: "✓ Issues · 0") 
+PASS NEW · the list has the group "Three components · 3" and one line per asset: "VA (name) has no components: it needs its code, its data and its hardware" 
+PASS NEW · the rule under the group is the rule of 28 Nov, and the sentence "No issue in the value model" is not shown 
+PASS NEW · the canvas legend counts them: "Solid ring: an issue · 3 listed under Issues" 
+PASS none of the sentences of the old rule is in the panel 
+PASS NEW · "Next issue →" goes to the first asset and opens "Do: add the missing components; each then needs the person who controls it (1.3)." with the three buttons ＋ Add Value Code / Data / Hardware 
+PASS NEW · "＋ Add Value Code": a Value Code is on the canvas, linked to the asset by 1.1, selected to be named; the message says so 
+PASS … the asset's line now reads "is decomposed but has no Value Data and no Value Hardware"; its person on the asset is listed ("cannot control it at the asset"); the new Value Code is listed ("is a component with no person controlling it") 
+PASS Undo (the arrow at the top; Ctrl+Z once the name field is left) takes the component back: three lines "has no components" again, no Value Code on the canvas, the canvas back to its size 
+PASS NEW · the three buttons one after the other: the asset has one Value Code, one Value Data, one Value Hardware; its line "Three components" is gone 
+PASS NEW · the asset sat at the bottom edge of the canvas: the canvas got room below (720 to 960 high) and the three components stand in a row under the asset (0, 150 and 300 to the right, 170 below) 
+PASS … no icon sits on another 
+PASS … the list now asks for a controller of each of the three, and lists the person still on the asset: 2 + 1 + 3 = 6 
+PASS the line of the person on the asset offers "Move the control to the components" and "Only remove the arrow" 
+PASS "Move the control to the components": Tool administrators controls the three components, the arrow to the asset is gone, 2 issues left 
+PASS NEW · the same for the two other assets: Issues · 0 with the tick, and Day 1 is 8 of 8 
+PASS NEW · the sentence shown when there is no issue names the three components and the controller of each component 
+PASS … each asset has its three components below it, none more than 420 px away, no icon on another; the rows of the two assets away from the right edge are level 
+   rows (kind, right of the asset, below the asset): {6: [('VC', 0, 170), ('VD', 150, 170), ('VH', 300, 170)], 7: [('VC', 60, 274), ('VD', 210, 274), ('VH', 360, 274)], 8: [('VC', 0, 170), ('VD', 211, 205), ('VH', 198, 333)]}
+PASS NEW · three whole assets with nobody on them: three lines "has no components", and no line "has no person controlling it" (v699 listed that, and offered to link a person to the asset) 
+PASS complete: Issues · 0, Day 1 8/8, the tick 
+PASS one asset whole, its person on the asset: Issues · 1, Day 1 7/8, the line "…has no components: it needs its code, its data and its hardw" 
+PASS one asset whole, nobody controls it: Issues · 1, Day 1 7/8, the line "…has no components: it needs its code, its data and its hardw" 
+PASS every asset whole, a person on each: Issues · 2, Day 1 6/8, the line "…has no components: it needs its code, its data and its hardw" 
+PASS one component missing: Issues · 1, Day 1 7/8, the line "…is decomposed but has no Value Hardware" 
+PASS … one button only: ＋ Add Value Hardware 
+PASS … an asset that already has components: the new one is placed beside them (within 120 px of the place to their right) and the canvas keeps its size, as before 
+PASS two components of one kind: Issues · 1, Day 1 7/8, the line "…has 2 Value Code components: exactly one of each" 
+PASS a component nobody controls: Issues · 1, Day 1 7/8, the line "…is a component with no person controlling it" 
+PASS … the rule under "Controlled by a person (1.3)" is the rule of 28 Nov 
+PASS a person on an asset that has its components: Issues · 1, Day 1 7/8, the line "…cannot control it at the asset" 
+PASS a person who operates and controls: Issues · 1, Day 1 7/8, the line "…both operates a process and controls an asset" 
+PASS a lowest process nobody operates: Issues · 1, Day 1 7/8, the line "…is a lowest process with no person operating it" 
+PASS a lowest process no asset enables: Issues · 1, Day 1 7/8, the line "…is a lowest process with no Value Asset enabling it" 
+PASS a process with one sub-process: Issues · 1, Day 1 7/8, the line "…has only one sub-process" 
+PASS a Value Process outside the Digital System: Issues · 2, Day 1 7/8, the line "…is not composed in a Digital System" 
+PASS NEW · over the 13 models: Issues · 0 exactly when Day 1 is 8 of 8 
+PASS NEW · Japanese: the three lines read （name）にはコンポーネントがありません：コード・データ・ハードウェアが必要です, the rule under the group is in Japanese, no English left of the new sentences 
+PASS NEW · Japanese: the rule under 人がコントロールする（1.3） is the new one 
+PASS NEW · Japanese: no issue: 価値モデルに課題はありません：… すべての資産に3つのコンポーネント、すべてのコンポーネントにコントロールする人が揃っています。 
+PASS the example project (bank, Day 3): Day 1 8 of 8, Issues · 0, the new sentence 
+PASS free Build, his-case model (whole assets, a person on each): Issues · 0 and the sentence as it was ("… every asset its controller."): an asset may be drawn whole there 
+PASS free Build, whole assets with nobody on them: three lines "has no person controlling it", as before, and the rule sentence as before 
+PASS free Build, an asset with two of its three components: "is decomposed but has no Value Hardware", as before 
+PASS free Build, the default example (a Level 2 picture, its asset drawn whole): the asset is not asked for components 
+PASS NEW · the Day 4 sheet of a team that reviews his-case model reads "the tool finds 3 rule breaks on this canvas" (v699: 0) 
+PASS no page error on any machine 
+
+47 of 47 passed
+exit 0

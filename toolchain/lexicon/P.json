@@ -1,0 +1,1926 @@
+[
+[
+"^statements? of this regulation addressed by the project, of (\\d+)\\. The project is evaluated on these, not on the rest\\.$",
+"この規制のステートメントのうち、プロジェクトが対応しているもの（全 $1 件中）。プロジェクトはこれらについて評価され、残りについては評価されません。"
+],
+[
+"^No reviews yet for (\\S+)\\. Name the performing team above; the other teams' members then score it from Build › Team canvas › Review\\.$",
+"$1 のレビューはまだありません。上で発表チームを指定すると、ほかのチームのメンバーが ビルド › チームキャンバス › レビュー から採点します。"
+],
+[
+"^(.+) · lead · shared$",
+"$T1 · リード · 共有済み"
+],
+[
+"^(.+) · member · sandbox ⌄$",
+"$T1 · メンバー · サンドボックス ⌄"
+],
+[
+"^TA · (.+) · read-only ⌄$",
+"TA · $T1 · 読み取り専用 ⌄"
+],
+[
+"^Viewing (.+)’s Workbench, read-only$",
+"$T1 のワークベンチを表示中、読み取り専用"
+],
+[
+"^Viewing (.+)$",
+"$T1 を表示中"
+],
+[
+"^Lead of (.+): this machine holds the team project; members’ proposals appear in the work period$",
+"$T1 のリード：このマシンがチームのプロジェクトを保持します。メンバーの提案は作業時間に表示されます"
+],
+[
+"^Member of (.+): this laptop is a sandbox — your project, notebooks and protection plans are backed up for the team and reach the team project only when the lead adopts them$",
+"$T1 のメンバー：このラップトップはサンドボックスです — あなたのプロジェクト、ノートブック、保護計画はチームのためにバックアップされ、リードが採用したときだけチームのプロジェクトに反映されます"
+],
+[
+"^Performing now: (.+)$",
+"発表中：$1"
+],
+[
+"^(.+\\.) The icon at the top of each type is blank: place it and name it\\. The number beside it opens the names for this industry\\.$",
+"$T1 各タイプの一番上のアイコンは空です。配置してから名前を付けます。横の数字でこの業種の名前の一覧が開きます。"
+],
+[
+"^Account #([A-Z0-9]{4})$",
+"アカウント #$1"
+],
+[
+"^(D[0-9][AP]M[^ ]*) (.+), straight after (E[0-9]+)$",
+"$1 $T2（$3の直後）"
+],
+[
+"^lens: every industry · (.+)$",
+"レンズ：全業種 · $1"
+],
+[
+"^lens: (.+) · (\\\\d[\\\\d,]*) PAEs$",
+"レンズ：$1 · $2 PAE"
+],
+[
+"^(.+) is threatened \\(2\\.1\\) and secured \\(3\\.6\\), its threat detected \\(3\\.8\\.1\\), corrected \\(3\\.9\\.1\\), or protected \\(3\\.1\\)$",
+"$1 が脅かされ（2.1）、セキュリティが確保され（3.6）、その脅威が検知され（3.8.1）、是正され（3.9.1）、または保護される（3.1）"
+],
+[
+"^(.+) is threatened \\(2\\.2\\) and secured \\(3\\.7\\), its threat detected \\(3\\.8\\.2\\), corrected \\(3\\.9\\.2\\), or resourced by the policy \\(3\\.2\\)$",
+"$1 が脅かされ（2.2）、セキュリティが確保され（3.7）、その脅威が検知され（3.8.2）、是正され（3.9.2）、またはポリシーから資源を配分される（3.2）"
+],
+[
+"^(.+) enables (.+), which is decomposed: link it to the lowest sub-process$",
+"$1 が $2 を支えていますが、それは分離されています：最下層のサブプロセスにリンクしてください"
+],
+[
+"^Day (\\d) of (\\d)$",
+"$2日間の$1日目"
+],
+[
+"^(\\d+) of (\\d+) by the end of this work period$",
+"この作業時間の終わりまでに $2 項目中 $1 項目"
+],
+[
+"^One Digital System at the root · (\\d+) Value Process(?:es)? not yet composed in it$",
+"根にデジタルシステムが一つ · まだ構成されていない価値プロセスが $1"
+],
+[
+"^(\\d+) Digital Systems · the root is one$",
+"デジタルシステムが $1 · 根は一つです"
+],
+[
+"^Two or more Value Processes \\((\\d+) on the canvas\\)$",
+"二つ以上の価値プロセス（キャンバス上に $1）"
+],
+[
+"^Each Value Process decomposed into two or more sub-processes \\((\\d+) of (\\d+) are\\)$",
+"各価値プロセスが二つ以上のサブプロセスに分離されている（$2 のうち $1）"
+],
+[
+"^Every lowest sub-process enabled by a Value Asset \\(1\\.1\\) · (\\d+) of (\\d+)$",
+"最下層のサブプロセスすべてが価値資産によって支えられている（1.1）· $2 のうち $1"
+],
+[
+"^Every process operated by a person \\(1\\.2\\) · (\\d+) of (\\d+)$",
+"すべてのプロセスが人によって運用されている（1.2）· $2 のうち $1"
+],
+[
+"^Every Value Asset controlled by a person \\(1\\.3\\) · (\\d+) of (\\d+)$",
+"すべての価値資産が人によってコントロールされている（1.3）· $2 のうち $1"
+],
+[
+"^· composed of (\\d+) Value Process(?:es)?$",
+"· $1 の価値プロセスで構成"
+],
+[
+"^(\\d+) Digital Systems? · (\\d+) Value Process(?:es)? · (\\d+) sub-process(?:es)? · (\\d+) Value Assets? · (\\d+) people$",
+"デジタルシステム $1 · 価値プロセス $2 · サブプロセス $3 · 価値資産 $4 · 人 $5"
+],
+[
+"^TA · (.+) · read-only$",
+"TA · $1 · 読み取り専用"
+],
+[
+"^(.+) · read-only$",
+"$1 · 読み取り専用"
+],
+[
+"^TA view on: following (.+), read-only — their project, notebooks and programs\\.$",
+"TAビュー オン：$1 を読み取り専用で追っています — プロジェクト、ノートブック、プログラム。"
+],
+[
+"^TA view · (.+)’s Workbench, read-only$",
+"TAビュー · $1 のワークベンチ（読み取り専用）"
+],
+[
+"^Work period · (.+)$",
+"作業時間 · $T1"
+],
+[
+"^(.+) · lead · shared ✓$",
+"$1 · リード · 共有済み ✓"
+],
+[
+"^(.+) · member · sandbox$",
+"$1 · メンバー · サンドボックス"
+],
+[
+"^(.+) · no lead ⚠$",
+"$1 · リードなし ⚠"
+],
+[
+"^Proposals \\((\\d+) new\\)$",
+"提案（新着 $1）"
+],
+[
+"^Proposals \\((\\d+)\\)$",
+"提案（$1）"
+],
+[
+"^From members · (\\d+) sandbox(?:es)?$",
+"メンバーから · サンドボックス $1"
+],
+[
+"^Check · Day (\\d) · (\\d+) of (\\d+)$",
+"チェック · $1日目 · $3 項目中 $2"
+],
+[
+"^Check · (\\d+) open$",
+"チェック · 未完了 $1"
+],
+[
+"^(\\d+) Digital Systems?$",
+"デジタルシステム $1"
+],
+[
+"^(\\d+) Value Process(?:es)?$",
+"価値プロセス $1"
+],
+[
+"^(\\d+) sub-process(?:es)?$",
+"サブプロセス $1"
+],
+[
+"^(\\d+) Value Assets?$",
+"価値資産 $1"
+],
+[
+"^(\\d+) people$",
+"人 $1"
+],
+[
+"^Link to all (\\d+) highlighted$",
+"強調表示した $1 件すべてにリンク"
+],
+[
+"^(.+) → all( · \\d+ done)?$",
+"$1 → すべて$2"
+],
+[
+"^(.+) ← all( · \\d+ done)?$",
+"$1 ← すべて$2"
+],
+[
+"^No relationship holds between (.+) and every one of them\\.$",
+"$1 とそれらすべての間に成り立つ関係性はありません。"
+],
+[
+"^(\\d+) icons? highlighted · Shift-click to add or remove; select another icon to link it to all of them\\.$",
+"$1 件を強調表示 · Shift クリックで追加・除外。別のアイコンを選ぶと、すべてにリンクできます。"
+],
+[
+"^(.+) is not linked to anything$",
+"$1 は何にもリンクされていません"
+],
+[
+"^End-to-end PAE: (.+)$",
+"エンドツーエンドの PAE：$1"
+],
+[
+"^(\\d\\.\\d) threatens (\\S+)$",
+"$1 $2 を脅かす"
+],
+[
+"^(\\d\\.\\d) resources (\\S+)$",
+"$1 $2 に資源を配分する"
+],
+[
+"^4\\.1 validates (\\S+) · 4\\.2 reports to (\\S+)$",
+"4.1 $1 を検証する · 4.2 $2 に報告する"
+],
+[
+"^4\\.1 validates (\\S+) ·$",
+"4.1 $1 を検証する ·"
+],
+[
+"^(\\d\\.\\d) protects (\\S+)$",
+"$1 $2 を保護する"
+],
+[
+"^(\\d\\.\\d) enables (\\S+)$",
+"$1 $2 を支える"
+],
+[
+"^(\\d+) valid relationships — pick one$",
+"有効な関係性 $1 件 — 1 つ選択"
+],
+[
+"^(\\d+) definitions mention$",
+"$1 件の定義に該当"
+],
+[
+"^(\\d+) on the canvas$",
+"$1 件がキャンバス上"
+],
+[
+"^＋ Add “(.+)” as your own name$",
+"＋ 「$1」を自分の名前として追加"
+],
+[
+"^registry · (\\d+)$",
+"レジストリ · $1"
+],
+[
+"^registry · (\\d+) by class$",
+"レジストリ · $1（クラス単位）"
+],
+[
+"^Evidence · (\\d+) statements?: (.+)$",
+"根拠 · $1 件のステートメント：$T2"
+],
+[
+"^Show (\\d+) more of (\\d+)$",
+"さらに $1 件を表示（全 $2 件）"
+],
+[
+"^Show all (\\d+)$",
+"すべて表示（$1 件）"
+],
+[
+"^([\\d,]+) PAEs?$",
+"$1 PAE"
+],
+[
+"^Frameworks in scope · (\\d+) \\(all\\)$",
+"対象フレームワーク · $1（すべて）"
+],
+[
+"^Frameworks in scope · (\\d+) \\(the industry's\\)$",
+"対象フレームワーク · $1（業種の既定）"
+],
+[
+"^Frameworks in scope · (\\d+) \\(your choice\\)$",
+"対象フレームワーク · $1（選択）"
+],
+[
+"^of ([\\d,]+) PAEs in the lens$",
+"/ $1 件のPAEがレンズ内"
+],
+[
+"^(\\d+) blocks? · (.+)$",
+"$1 ブロック · $2"
+],
+[
+"^([\\d,]+) PAEs · (\\d+) active · (\\d+) planned · (\\d+) unplanned$",
+"$1 PAE · 実施中 $2 · 計画済み $3 · 未計画 $4"
+],
+[
+"^(\\d+) of (\\d+) in this stage$",
+"このステージの $2 件中 $1 件目"
+],
+[
+"^← Previous in (.+)$",
+"← $1 の前へ"
+],
+[
+"^Next in (.+) →$",
+"$1 の次へ →"
+],
+[
+"^Reached through its controllers · (\\d+) PAEs$",
+"管理者を経由して到達 · $1 PAE"
+],
+[
+"^Stage scope · (.+)$",
+"ステージ範囲 · $1"
+],
+[
+"^How each framework words it · (\\d+) source PAEs?$",
+"各フレームワークの表現 · 出典PAE $1 件"
+],
+[
+"^Frameworks in scope · (.+)$",
+"対象フレームワーク · $1"
+],
+[
+"^(\\d+) links in the model$",
+"モデル内のリンク $1 件"
+],
+[
+"^Set · (\\d+) icons$",
+"セット · アイコン $1 個"
+],
+[
+"^(\\d+) icons$",
+"アイコン $1 個"
+],
+[
+"^Add one icon, linked to all (\\d+)$",
+"アイコンを1つ追加し、$1 個すべてにリンク"
+],
+[
+"^Threats from the registry for (.+)$",
+"$1 に対するレジストリの脅威"
+],
+[
+"^One tap places the threat once and links it to all (\\d+)\\.$",
+"1回のタップで脅威を1つ置き、$1 個すべてにリンクします。"
+],
+[
+"^Link an icon on the canvas to all (\\d+)$",
+"キャンバス上のアイコンを $1 個すべてにリンク"
+],
+[
+"^Name the (\\d+) unnamed from the industry list$",
+"未命名の $1 個を業種リストから命名"
+],
+[
+"^Delete all (\\d+)$",
+"$1 個すべてを削除"
+],
+[
+"^Select all (\\d+) (\\S+)$",
+"$2 を $1 個すべて選択"
+],
+[
+"^Select what is linked to it · (\\d+)$",
+"リンクされたものを選択 · $1"
+],
+[
+"^(\\d+) icons selected as a set\\.$",
+"アイコン $1 個をセットとして選択しました。"
+],
+[
+"^(\\d+) ([\\w.]+) selected as a set\\.$",
+"$2 を $1 個セットとして選択しました。"
+],
+[
+"^Only one (\\S+) on the canvas\\.$",
+"キャンバス上の $1 は1つだけです。"
+],
+[
+"^Deleted (\\d+) icons with their arrows · Ctrl\\+Z undoes\\.$",
+"アイコン $1 個を矢印ごと削除しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Made space around the set · Ctrl\\+Z undoes\\.$",
+"セットの周りに余白を作りました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Named (\\d+) icons? from the industry list\\.$",
+"業種リストからアイコン $1 個を命名しました。"
+],
+[
+"^(\\d+) icons? highlighted · Shift-click to add or remove; select another icon to link it to all of them\\.$",
+"アイコン $1 個をハイライト · Shift＋クリックで追加・除外。別のアイコンを選ぶと全員にリンクできます。"
+],
+[
+"^(\\d+) sub-sub-process(?:es)?$",
+"サブサブプロセス $1"
+],
+[
+"^(\\d+) ([\\w.]+) kept in the set\\.$",
+"$2 を $1 個セットに残しました。"
+],
+[
+"^· (\\d+) options?, for later$",
+"· 選択肢 $1 件、後日用"
+],
+[
+"^(\\d+) icons? · click a line to select all of that element type$",
+"アイコン $1 個 · 行をクリックするとその要素タイプをすべて選択"
+],
+[
+"^Issues · (\\d+)$",
+"課題 · $1"
+],
+[
+"^(\\d+) places? to fix · each is ringed in red on the canvas; click a line to go to it\\. The list shortens as you fix them\\.$",
+"修正箇所 $1 件 · キャンバス上で赤い輪が付きます。行をクリックするとそこへ移動します。修正するとリストが短くなります。"
+],
+[
+"^decomposes from (\\d+) parents: a sub-process has one parent$",
+"は $1 つの親から分離されています：サブプロセスの親は1つです"
+],
+[
+"^(\\d+) parents$",
+"親が $1 つ"
+],
+[
+"^(Two or more|One parent|In a Digital System|Enabled by a Value Asset \\(1\\.1\\)|Operated by a person \\(1\\.2\\)|Controlled by a person \\(1\\.3\\)|Three components) · (\\d+)$",
+"$T1 · $2"
+],
+[
+"^Every lowest process operated by a person \\(1\\.2\\) · (\\d+) of (\\d+)$",
+"すべての最下層プロセスを人が運用する（1.2） · $2 中 $1"
+],
+[
+"^Every decomposed process has two or more sub-processes \\((\\d+) of (\\d+)\\)$",
+"分離されたすべてのプロセスにサブプロセスが2つ以上（$2 中 $1）"
+],
+[
+"^✕ Deselect · (\\d+)$",
+"✕ 選択を解除 · $1"
+],
+[
+"^Keep it under (.+)$",
+"$1 の下に残す"
+],
+[
+"^(.+) · suggested$",
+"$1 · 提案"
+],
+[
+"^＋ Add a second (.+)$",
+"＋ 2つ目の $1 を追加"
+],
+[
+"^Remove the level · keep (\\S+)$",
+"階層を取り除く · $1 を残す"
+],
+[
+"^(\\d+) places? to fix · each is ringed on the canvas\\. Click a line to go to it: what to do, and what you can connect it to, opens under it\\. The list shortens as you fix them\\.$",
+"修正箇所 $1 件 · キャンバス上で輪が付きます。行をクリックするとそこへ移動し、対処と接続先の候補がその下に開きます。修正するとリストが短くなります。"
+],
+[
+"^(.+) now enables (.+) \\(1\\.1\\)\\.(?: Name it on the right\\.)? (?:(\\d+) to fix|No issue left) · Ctrl\\+Z undoes\\.$",
+"$1 が $2 を支えるようになりました（1.1）。Ctrl+Z で元に戻せます。"
+],
+[
+"^(.+) now operates (.+) \\(1\\.2\\)\\.(?: Name it on the right\\.)? (?:(\\d+) to fix|No issue left) · Ctrl\\+Z undoes\\.$",
+"$1 が $2 を運用します（1.2）。Ctrl+Z で元に戻せます。"
+],
+[
+"^(.+) now controls (.+) \\(1\\.3\\)\\.(?: Name it on the right\\.)? (?:(\\d+) to fix|No issue left) · Ctrl\\+Z undoes\\.$",
+"$1 が $2 をコントロールします（1.3）。Ctrl+Z で元に戻せます。"
+],
+[
+"^(.+) is now composed in (.+)\\. (?:(\\d+) to fix|No issue left) · Ctrl\\+Z undoes\\.$",
+"$1 を $2 の中に構成しました。Ctrl+Z で元に戻せます。"
+],
+[
+"^A second (.+) is placed under (.+)\\. Name it on the right · Ctrl\\+Z undoes\\.$",
+"2つ目の $1 を $2 の下に置きました。右側で名前を付けてください · Ctrl+Z で元に戻せます。"
+],
+[
+"^(.+) is removed; (.+) is now the lowest process and keeps its asset and its person · Ctrl\\+Z undoes\\.$",
+"$1 を取り除きました。$2 が最下層プロセスとなり、資産と人を保持します · Ctrl+Z で元に戻せます。"
+],
+[
+"^(.+) — a blank icon: drag it onto the canvas or click to add it, then name it( · the number opens the names for this industry)?$",
+"$1 — 空のアイコン：キャンバスにドラッグするかクリックして追加し、名前を付けます"
+],
+[
+"^Solid ring: an issue · (\\d+) listed under Issues$",
+"実線の輪：問題 · 「問題」に $1 件"
+],
+[
+"^Nothing is selected now\\. The solid rings are not a selection: they mark the (\\d+) issues? listed under Issues\\. The Issues button hides them\\.$",
+"現在、何も選択されていません。実線の輪は選択ではなく、「問題」に挙げた $1 件の問題を示します。「問題」ボタンで隠せます。"
+],
+[
+"^Every lowest asset controlled by a person \\(1\\.3\\) · (\\d+) of (\\d+)$",
+"すべての最下層の資産を人がコントロールする（1.3） · $2 中 $1"
+],
+[
+"^＋ Add Value (Code|Data|Hardware)$",
+"＋ 価値$T1を追加"
+],
+[
+"^is decomposed but has no (.+)$",
+"は分離されていますが、次がありません：$1"
+],
+[
+"^Value (Code|Data|Hardware) added to (.+)\\. Name it on the right · Ctrl\\+Z undoes\\.$",
+"価値$T1を $2 に追加しました。右側で名前を付けてください · Ctrl+Z で元に戻せます。"
+],
+[
+"^has (\\d+) Value (Code|Data|Hardware) components: exactly one of each$",
+"には価値$T2のコンポーネントが $1 つあります：各種類ちょうど1つです"
+],
+[
+"^keep one: it stands for all the (code|data|hardware) of this asset\\. Name it for the whole, or split the asset into two assets if they are really two things\\.$",
+"1つだけ残します。それがこの資産のすべての $1 を表します。全体を表す名前を付けるか、本当に別のものなら資産を2つに分けます。"
+],
+[
+"^(\\d+) other Value (Code|Data|Hardware) removed from (.+); (.+) is kept · Ctrl\\+Z undoes\\.$",
+"$3 から他の価値$T2を $1 件取り除きました。$4 を残しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Every decomposed asset has its three components, one of each \\((\\d+) of (\\d+)\\)$",
+"分離されたすべての資産に3つのコンポーネントが1つずつある（$2 中 $1）"
+],
+[
+"^Day ([1-4]) · (.+)$",
+"$1日目 · $T2"
+],
+[
+"^Day 1 (\\d+)/(\\d+) · Day 2 (\\d+)/(\\d+) · Day 3 (\\d+)/(\\d+) · Day 4 (\\d+)/(\\d+)$",
+"1日目 $1/$2 · 2日目 $3/$4 · 3日目 $5/$6 · 4日目 $7/$8"
+],
+[
+"^Team (\\d+)$",
+"チーム $1"
+],
+[
+"^(\\S+) · linked$",
+"$1 · リンク済み"
+],
+[
+"^About (.+)$",
+"$T1 について"
+],
+[
+"^Select this (.+) on the canvas$",
+"キャンバス上のこの $T1 を選択"
+],
+[
+"^Select all (\\d+) as a set on the canvas$",
+"$1 件すべてをキャンバス上でセットとして選択"
+],
+[
+"^Pick every (\\S+) on the canvas as a set, to act on them together$",
+"キャンバス上のすべての $1 をセットとして選択し、まとめて操作する"
+],
+[
+"^Remove the other (\\S+) of this asset$",
+"この資産の他の $1 を取り除く"
+],
+[
+"^Show only (.+)$",
+"$T1 だけを表示"
+],
+[
+"^(composed of|enable|operate|control|decomposes into|creates value|threaten|protect|resource|secure|detect|correct|validate|report) ((?:←|→) .+)$",
+"$T1 $2"
+],
+[
+"^\\((.+)\\) is composed of only one Value Process$",
+"（$1）は価値プロセス1つだけで構成されています"
+],
+[
+"^\\((.+)\\) has only one sub-process$",
+"（$1）のサブプロセスは1つだけです"
+],
+[
+"^\\((.+)\\) is a lowest process with no Value Asset enabling it$",
+"（$1）は最下層プロセスですが、支える価値資産がありません"
+],
+[
+"^\\((.+)\\) is a lowest process with no person operating it$",
+"（$1）は最下層プロセスですが、運用する人がいません"
+],
+[
+"^\\((.+)\\) has no person controlling it$",
+"（$1）にはコントロールする人がいません"
+],
+[
+"^\\((.+)\\) is a component with no person controlling it$",
+"（$1）はコンポーネントで、コントロールする人がいません"
+],
+[
+"^\\((.+)\\) is not composed in a Digital System$",
+"（$1）はデジタルシステムの中に構成されていません"
+],
+[
+"^\\((.+)\\) is decomposed from (\\d+) parents: (.+)$",
+"（$1）は $2 つの親から分離されています：$3"
+],
+[
+"^is decomposed from (\\d+) parents: (.+)$",
+"は $1 つの親から分離されています：$2"
+],
+[
+"^\\((.+)\\) is decomposed but has no (.+)$",
+"（$1）は分離されていますが、次がありません：$2"
+],
+[
+"^\\((.+)\\) has (\\d+) Value (Code|Data|Hardware) components: exactly one of each$",
+"（$1）には価値$T3のコンポーネントが $2 つあります：各種類ちょうど1つです"
+],
+[
+"^(.+) is not countered by this security act$",
+"$T1 は、このセキュリティ行為では対抗できません"
+],
+[
+"^All of (.+)$",
+"$T1 のすべて"
+],
+[
+"^after (D\\d[AP]M\\S*) or later$",
+"$1 以降"
+],
+[
+"^after (D\\d[AP]M\\S*) (.+)$",
+"$1 $T2 の後"
+],
+[
+"^In the Games Modules: slides (.+) · cards and run card: (.+)$",
+"Games Modules 内：スライド $1 · カードとランカード：$2"
+],
+[
+"^Training mode follows the Games Instructor Manual: the theory module is taught first, the game makes it physical, and the physical model is what freezes and is judged\\. Defence question: “(.+)”$",
+"トレーニングモードは Games Instructor Manual に従います：まず理論モジュールを教え、ゲームでそれを実物にし、その実物のモデルを凍結して審査します。弁明の問い：「$T1」"
+],
+[
+"^Hand over to (.+) · machine (\\S+)$",
+"$1 に引き継ぐ · マシン $2"
+],
+[
+"^(.+) · machine (\\S+)$",
+"$1 · マシン $2"
+],
+[
+"^(\\d+) teams? ha(?:s|ve) a lead · click again to release (?:it|them) too$",
+"$1 チームにリードがいます · もう一度クリックすると解除します"
+],
+[
+"^Training module (\\d+) of (\\d+)$",
+"トレーニングモジュール $2件中$1件目"
+],
+[
+"^(\\d+) slides$",
+"スライド $1枚"
+],
+[
+"^deck of (\\d+) November (\\d{4})$",
+"$2年11月$1日のデッキ"
+],
+[
+"^(.+) — (\\d+) slides$",
+"$1 — スライド $2枚"
+],
+[
+"^White papers · (\\d+)$",
+"ホワイトペーパー · $1"
+],
+[
+"^Training modules · (\\d+)$",
+"トレーニングモジュール · $1"
+],
+[
+"^Nothing in the papers or the modules matches “(.+)”\\.$",
+"ホワイトペーパーにもモジュールにも「$1」に一致するものはありません。"
+],
+[
+"^Nothing in the white papers matches “(.+)”\\.$",
+"ホワイトペーパーに「$1」に一致するものはありません。"
+],
+[
+"^Nothing in the training modules matches “(.+)”\\.$",
+"トレーニングモジュールに「$1」に一致するものはありません。"
+],
+[
+"^Delete · (\\d+)$",
+"削除 · $1"
+],
+[
+"^Deleted 1 icon with their arrows · Ctrl\\+Z undoes\\.$",
+"アイコン 1 個を矢印ごと削除しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^(\\d+) icons? selected · Delete removes them · Shift-click or Shift-drag adds more\\.$",
+"アイコン $1 個を選択中 · Delete で削除 · Shift+クリックまたは Shift+ドラッグで追加。"
+],
+[
+"^(.+) has its code, data and hardware: link the person to those components \\((1\\.3|3\\.5)\\), not to the asset\\.$",
+"$1 にはコード・データ・ハードウェアがあります。人は資産ではなく、それらのコンポーネントに結びます（$2）。"
+],
+[
+"^(.+) now controls (\\d+) components? of (.+); the arrow to the asset is removed · Ctrl\\+Z undoes\\.$",
+"$1 が $3 のコンポーネント $2 個をコントロールします。資産への矢印は削除しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Control arrow to (.+) removed · Ctrl\\+Z undoes\\.$",
+"$1 へのコントロールの矢印を削除しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^(\\d+) on$",
+"$1 件適用中"
+],
+[
+"^Show everything under it · (\\d+)$",
+"この下のすべてを表示 · $1"
+],
+[
+"^All under it · (\\d+)$",
+"この下のすべて · $1"
+],
+[
+"^(.+): (\\d+) icons? under it, with their arrows · Deselect clears\\.$",
+"$1：この下にアイコン $2 個（矢印とも）· 選択解除で消えます。"
+],
+[
+"^risk (\\d+) · protection (\\d+)$",
+"リスク $1 · 保護 $2"
+],
+[
+"^(\\d+) not yet scored\\.$",
+"$1 件は未採点です。"
+],
+[
+"^Add all · (\\d+)$",
+"すべて追加 · $1"
+],
+[
+"^Example loaded: (.+) · “Bring back our BIA” in A1 undoes\\.$",
+"例を読み込みました：$1 · A1 の「私たちの BIA を戻す」で元に戻せます。"
+],
+[
+"^(T\\d+ .*) · risk (\\d+) · protection (\\d+)$",
+"$1 · リスク $2 · 保護 $3"
+],
+[
+"^(T\\d+ .*) · after C: protection (\\d+)$",
+"$1 · C の後：保護 $2"
+],
+[
+"^average (\\d\\.\\d)$",
+"平均 $1"
+],
+[
+"^DS \\((.+)\\) · (\\d+) Value Process(?:es)?$",
+"DS（$1）· 価値プロセス $2 件"
+],
+[
+"^Attack surface from Day 2 · (\\d+) of (\\d+) icons threatened · (\\d+) threats?$",
+"2 日目の攻撃対象領域 · アイコン $2 個中 $1 個に脅威 · 脅威 $3 件"
+],
+[
+"^On the canvas · security on (\\d+) of (\\d+) threatened icons · validation on (\\d+)$",
+"キャンバス上 · 脅威のあるアイコン $2 個中 $1 個にセキュリティ · 検証 $3 個"
+],
+[
+"^Example project opened: (.+)\\. Your own project is set aside\\.$",
+"プロジェクトの例を開きました：$T1。自分のプロジェクトは退避されました。"
+],
+[
+"^(Retail bank|Hospital|Chemical plant) · (finished · Day 3|as of Day 2|as of Day 1)$",
+"$1 · $2"
+],
+[
+"^Rate its sub-processes · (\\d+)$",
+"サブプロセスを採点 · $1"
+],
+[
+"^Calculated from its sub-processes, by weighted average · (\\d+) of (\\d+) scored$",
+"サブプロセスから加重平均で計算 · $2 件中 $1 件採点済み"
+],
+[
+"^weight (\\d+)$",
+"重み $1"
+],
+[
+"^Day 1 is not all green yet · (\\d+) open$",
+"1 日目はまだすべて緑ではありません · 未完了 $1 件"
+],
+[
+"^Every lowest process has a threat on it or on something under it · (\\d+) of (\\d+)$",
+"最下層のプロセスすべてに、それ自体またはその下のものに脅威が付いている · $2 件中 $1 件"
+],
+[
+"^Average of what is under it · (\\d+) of (\\d+) scored$",
+"その下のものの平均 · $2 件中 $1 件採点済み"
+],
+[
+"^· (\\d+) threats?$",
+"· 脅威 $1 件"
+],
+[
+"^Third-party dependencies · (\\d+)$",
+"第三者への依存 · $1"
+],
+[
+"^external · (.+)$",
+"外部 · $1"
+],
+[
+"^external value(?: · (.+))?$",
+"外部の価値 · $T1"
+],
+[
+"^external security(?: · (.+))?$",
+"外部のセキュリティ · $T1"
+],
+[
+"^Every external \\(third-party\\) element has a threat attached · (\\d+) of (\\d+)$",
+"外部（第三者）の要素すべてに脅威が付いている · $2 件中 $1 件"
+],
+[
+"^Third parties named in this industry · (\\d+)$",
+"この業種で名前のある第三者 · $1"
+],
+[
+"^Third parties in the registry · (\\d+)(?: · first 60, type to narrow)?$",
+"レジストリにある第三者 · $1"
+],
+[
+"^(.+) is now an External Digital System(?: delivering a security service)?: a black box · Ctrl\\+Z undoes\\.$",
+"$1 は外部のデジタルシステム（ブラックボックス）になりました · Ctrl+Z で元に戻せます。"
+],
+[
+"^\\((\\d+) planned\\)$",
+"（計画 $1）"
+],
+[
+"^\\((\\d+) planned · (Urgent|Maintain|Accept|Optimize)\\)$",
+"（計画 $1 · $2）"
+],
+[
+"^(Urgent|Maintain|Accept|Optimize) planned$",
+"$1（計画）"
+],
+[
+"^· residual risk (\\d+)(?: → (\\d+))?$",
+"· 残余リスク $1 → $2"
+],
+[
+"^(T\\d+ .*) · achieved on the canvas: protection (\\d+)$",
+"$1 · キャンバス上で達成：保護 $2"
+],
+[
+"^(T\\d+ .*) · planned in C, not yet on the canvas: protection (\\d+)$",
+"$1 · C で計画、キャンバスには未実装：保護 $2"
+],
+[
+"^(\\d+) choices for this icon$",
+"このアイコンの候補 $1 件"
+],
+[
+"^· registry · (\\d+) by class$",
+"· レジストリ · クラス別 $1 件"
+],
+[
+"^Processes \\((\\d+) on the canvas\\)$",
+"プロセス（キャンバス上に $1）"
+],
+[
+"^(\\d+) · whole security domain$",
+"$1 · セキュリティドメイン全体"
+],
+[
+"^Compliance: the project is projected into two regulations, each chosen and mapped · (\\d+) of (\\d+)$",
+"コンプライアンス：プロジェクトを2つの規制に射影し、それぞれを選んでマッピングする · $2 中 $1"
+],
+[
+"^The most critical process has a threat on each of its lowest processes, or on something under them · (\\d+) of (\\d+)$",
+"最も重要なプロセスの最下層プロセスすべてに、それ自体またはその下のものに脅威が付いている · $2 中 $1"
+],
+[
+"^Shared across frameworks\\. (\\d+) source statements merged into this PAE\\.$",
+"複数のフレームワークで共有。$1 件の出典ステートメントをこのPAEに統合。"
+],
+[
+"^Link to this PAE by adding #(PAE-[A-Z]+-\\d+) to the page address\\. Source: (.+)$",
+"ページのアドレスに #$1 を付けると、このPAEにリンクできます。出典：$2"
+],
+[
+"^(.+) · protection plan$",
+"$1 · 保護計画"
+],
+[
+"^Protection plan (\\d+)$",
+"保護計画 $1"
+],
+[
+"^Collapse (.+)$",
+"$T1 を折りたたむ"
+],
+[
+"^Expand · (\\d+)$",
+"展開 · $1"
+],
+[
+"^Expand (.+)$",
+"$T1 を展開"
+],
+[
+"^List only (.+)$",
+"$T1 のみ表示"
+],
+[
+"^Previous in ([A-Z]{2}-\\d)$",
+"$1 の前へ"
+],
+[
+"^Next in ([A-Z]{2}-\\d)$",
+"$1 の次へ"
+],
+[
+"^Show the (.+) stages of this security domain$",
+"このセキュリティドメインの $T1 ステージを表示"
+],
+[
+"^Open (.+) in the graph$",
+"$1 をグラフで開く"
+],
+[
+"^From ([A-Z]{2}-\\d+)$",
+"$1 から"
+],
+[
+"^(.+): (\\d[\\d,]*) PAEs?$",
+"$T1：$2 PAE"
+],
+[
+"^(Required by frameworks|Traces to requirements|Protects|Target|Threat class|Stage|Security Domain|USM level · class|Target side|Canonical relationships|Security element type|Observation): (\\d+)$",
+"$T1：$2"
+],
+[
+"^In the Games Modules: slides (\\d+)–(\\d+)$",
+"ゲームモジュール内：スライド $1–$2"
+],
+[
+"^(D\\d[AP]M\\d[a-z]?) or later$",
+"$1 以降"
+],
+[
+"^(\\d+) · The BIA of a (retail bank|hospital|chemical plant)$",
+"$1 · $T2のBIA"
+],
+[
+"^(\\d+) active$",
+"実施中 $1"
+],
+[
+"^(\\d+) planned$",
+"計画済み $1"
+],
+[
+"^(\\d+) unplanned$",
+"未計画 $1"
+],
+[
+"^· (\\d+) from the rule · (\\d+) added by hand · (\\d+) removed$",
+"· ルールから $1 · 手で追加 $2 · 除外 $3"
+],
+[
+"^· (\\d+) PAEs? · (\\d+) active · (\\d+) planned · (\\d+) unplanned$",
+"· $1 PAE · 実施中 $2 · 計画済み $3 · 未計画 $4"
+],
+[
+"^(\\d+) PAEs? · (\\d+) active · (\\d+) planned · (\\d+) unplanned$",
+"$1 PAE · 実施中 $2 · 計画済み $3 · 未計画 $4"
+],
+[
+"^Ask the plan “(.+)”: only its PAEs$",
+"計画「$1」に質問：そのPAEのみ"
+],
+[
+"^Find in these (\\d[\\d,]*) PAEs…$",
+"この $1 件のPAE内を検索…"
+],
+[
+"^Link to this view by adding #(\\S+) to the page address\\. Targets group the Value of each PAE; threat classes and sources classify its Threat \\(sources follow NIST SP 800-30\\)\\. Source: (.+)$",
+"ページのアドレスに #$1 を付けると、このビューにリンクできます。対象は各PAEの価値をまとめ、脅威クラスと脅威源は脅威を分類します（脅威源はNIST SP 800-30に従います）。出典：$2"
+],
+[
+"^Link to this node by adding #(\\S+) to the page address\\. Click any line to travel there; the trail in the sidebar keeps your path\\.$",
+"ページのアドレスに #$1 を付けると、このノードにリンクできます。線をクリックするとそこへ移動し、サイドバーの経路がたどった道を保ちます。"
+],
+[
+"^(Retail bank|Hospital|Chemical plant) · Not everything can be protected at once, and a score is not an answer\\. The BIA reads your own project.*$",
+"$T1 · すべてを一度に保護することはできず、スコアは答えではありません。BIAは自分のプロジェクトを読み、最も重要な価値プロセスを前に出し、そのリスクと保護を採点し、すべての脅威について決定を求め、結果を5つのパスで発表します。"
+],
+[
+"^What the BIA delivers · example project: (.+)$",
+"BIAがもたらすもの · 例のプロジェクト：$T1"
+],
+[
+"^The project the analysis reads: the (retail bank|hospital|chemical plant) as its team drew it over three days\\. One Digital System, its Value Processes, the assets and the people under them, the threats, the security and its validation\\. The BIA adds nothing to this drawing; it reads it\\.$",
+"分析が読むプロジェクト：チームが3日間で描いた$T1。1つのデジタルシステム、その価値プロセス、その下の資産と人、脅威、セキュリティとその検証。BIAはこの図に何も加えず、読むだけです。"
+],
+[
+"^The whole BIA of the (retail bank|hospital|chemical plant), from the order of work to a decision on every threat of the most critical process, ready to present in five passes; a notebook with that BIA as text\\.$",
+"$T1のBIA全体：作業順から、最も重要なプロセスのすべての脅威についての決定まで。5つのパスで発表できる状態です。そのBIAを文章にしたノートブックも含みます。"
+],
+[
+"^Focus: addressed · (\\d+)$",
+"フォーカス：対応済み · $1"
+],
+[
+"^Whole regulation · (\\d+)$",
+"規制全体 · $1"
+],
+[
+"^(\\d+) of (\\d+) PAEs?$",
+"$2 中 $1 PAE"
+],
+[
+"^· (\\d+) addressed of (\\d+)$",
+"· $2 中 $1 対応済み"
+],
+[
+"^In the registry this statement requires (\\d+) PAEs?\\.$",
+"レジストリでは、このステートメントは $1 件のPAEを要求します。"
+],
+[
+"^In the registry this statement requires (\\d+) PAEs?: (\\d+) on a target of this project\\.$",
+"レジストリでは、このステートメントは $1 件のPAEを要求します：うち $2 件がこのプロジェクトの対象に関するものです。"
+],
+[
+"^Nothing to show: its PAEs are about (.+), which this Digital System does not have\\.$",
+"表示するものはありません：そのPAEは $1 に関するもので、このデジタルシステムにはありません。"
+],
+[
+"^the project has “(.+)” but no “(.+)” threat on it$",
+"プロジェクトに「$T1」はありますが、それに対する「$T2」の脅威がありません"
+],
+[
+"^Mapped (.+) · ordered by the BIA: Urgent first\\. A statement is addressed when at least one PAE it requires is secured on the canvas; it is evidenced when each PAE in place has a Validation \\(V\\) score in the BIA\\. “In part” means other PAEs of the statement are not in place\\.$",
+"マッピング $1 · BIAの順：緊急が先。ステートメントは、要求するPAEの少なくとも1つがキャンバス上でセキュリティを確保されていれば対応済みです。実装済みの各PAEにBIAの検証（V）スコアがあれば証跡ありです。「一部」とは、そのステートメントの他のPAEが未実装であることを意味します。"
+],
+[
+"^A regulation lands\\. Compliance reads it against your own project: which of its statements the project addresses, through the PAEs it has in place, and how well each is proven\\. A project is not measured against the whole regulation\\. Nothing is edited here: to address more, change the project\\. This is projection: the same project, read in any framework, on demand\\.$",
+"規制が届きます。コンプライアンスはそれを自分のプロジェクトに照らして読みます：プロジェクトが、実装済みのPAEを通じて規制のどのステートメントに対応し、それぞれがどの程度証明されているか。プロジェクトを規制全体に対して測ることはありません。ここでは何も編集しません：対応を増やすには、プロジェクトを変更します。これが射影です：同じプロジェクトを、任意のフレームワークで、オンデマンドで読みます。"
+],
+[
+"^\\{0\\} One \\{1\\} at the root, every \\{2\\} composed in it$",
+"{0} ルートに{1}が1つあり、すべての{2}がその中に構成されている"
+],
+[
+"^\\{0\\} Every lowest sub-process enabled by a \\{1\\} \\(\\{2\\}\\) · (\\d+) of (\\d+)$",
+"{0} 最下層のサブプロセスすべてを{1}が支える（{2}） · $2 中 $1"
+],
+[
+"^\\{0\\} Every lowest process operated by a person \\(\\{1\\}\\) · (\\d+) of (\\d+)$",
+"{0} すべての最下層プロセスを人が運用する（{1}） · $2 中 $1"
+],
+[
+"^\\{0\\} Every lowest asset controlled by a person \\(\\{1\\}\\) · (\\d+) of (\\d+)$",
+"{0} すべての最下層の資産を人がコントロールする（{1}） · $2 中 $1"
+],
+[
+"^ISO 27001 5\\.18 is answered by \\{0\\} canonical PAEs, all in the Identity & Access security domain: (.+)$",
+"ISO 27001 5.18 には {0} 件の原則的なPAEが答えます。すべてアイデンティティとアクセスのセキュリティドメインにあります：$1"
+],
+[
+"^Between them they are stated by \\{0\\} sources: (.+)$",
+"これらは合わせて {0} の出典が明示しています：$1"
+],
+[
+"^The PAE the auditor will read first, \\{0\\}, is stated word for word by (\\d+) frameworks( and ATT&CK)?\\.$",
+"監査人が最初に読むPAE {0} は、$1 のフレームワーク$T2が一語一句そのまま明示しています。"
+],
+[
+"^\\{0\\}, “(.+)”, is stated by \\{1\\} frameworks through (\\d+) of their statements: (.+)$",
+"{0}「$1」は、{1} のフレームワークが $2 件のステートメントを通じて明示しています：$3"
+],
+[
+"^Its Assurance is one act, \\{0\\}, and its evidence one record: (.+)$",
+"その保証は1つの行為 {0} で、証跡は1つの記録です：$1"
+],
+[
+"^NIST SP 800-171 r3, the one-pager’s example: its \\{0\\} requirements are matched to \\{1\\} PAEs already in the registry; \\{2\\} PAEs are stated by 800-171 alone\\.$",
+"NIST SP 800-171 r3（ワンページャーの例）：その {0} 件の要件は、レジストリに既にある {1} 件のPAEに対応付けられます。800-171だけが明示するPAEは {2} 件です。"
+],
+[
+"^JFSA lands on \\{0\\} PAEs through (\\d+) of its statements, across (\\d+) of the (\\d+) security domains\\.$",
+"金融庁のガイドラインは、$1 件のステートメントを通じて {0} 件のPAEに対応し、$3 のセキュリティドメインのうち $2 に及びます。"
+],
+[
+"^\\{0\\} of those PAEs were already stated by another source, most often (.+); \\{1\\} are stated by JFSA alone: what the regulation adds\\.$",
+"そのうち {0} 件のPAEは既に他の出典が明示しており、最も多いのは $1 です。{1} 件は金融庁だけが明示します：これが規制の加えるものです。"
+],
+[
+"^“(.+)” reaches \\{0\\} targets through \\{1\\} PAEs\\.$",
+"「$T1」は {1} 件のPAEを通じて {0} の対象に及びます。"
+],
+[
+"^For ransomware the lens holds \\{0\\} of the registry’s (\\d+) PAEs\\.$",
+"ランサムウェアについて、レンズはレジストリの $1 件のPAEのうち {0} 件を含みます。"
+],
+[
+"^Three kinds of gap come back: \\{0\\} PAEs whose assurance no framework in the lens states; \\{1\\} target × threat cells the registry holds but the bank’s frameworks say nothing about \\((.+)\\); \\{2\\} frameworks in scope that say nothing about ransomware \\((.+)\\)\\.$",
+"3種類のギャップが返ります：レンズ内のどのフレームワークも保証を明示していないPAEが {0} 件。レジストリにはあるが銀行のフレームワークが何も述べていない対象 × 脅威のセルが {1} 件（$1）。ランサムウェアについて何も述べていない対象フレームワークが {2} 件（$2）。"
+],
+[
+"^\\{0\\}, “(.+)”, is required by \\{1\\} source statements from \\{2\\} sources: (.+)$",
+"{0}「$1」は、{2} の出典による {1} 件の出典ステートメントが要求しています：$2"
+],
+[
+"^The Board’s own PAE, \\{0\\}: \\{1\\} (.+) · \\{2\\} (.+) · \\{3\\} (.+) · \\{4\\} (.+)$",
+"取締役会自身のPAE {0}：{1} $1 · {2} $2 · {3} $3 · {4} $4"
+],
+[
+"^(Retail bank|Hospital|Chemical plant): \\{0\\} Value Processes and \\{1\\} threats scored, read from a canvas of (\\d+) icons\\.$",
+"$T1：{0} の価値プロセスと {1} の脅威を採点。$2 個のアイコンのキャンバスから読み取ります。"
+],
+[
+"^The most critical process is \\{0\\}: inherent risk \\{1\\}, protection \\{2\\}, so (\\w+) \\(([a-z]+) risk, ([a-z]+) protection\\); with the recommendations achieved, protection \\{3\\}, so (\\w+)\\.$",
+"最も重要なプロセスは {0}：固有リスク {1}、保護 {2}、したがって$T1（リスク$T2、保護$T3）。推奨を達成すると保護 {3}、したがって$T4。"
+],
+[
+"^Across the registry, ([\\d,]+) PAEs are stated by two or more frameworks: every one of them is an audit question answered once\\.$",
+"レジストリ全体で、$1 件のPAEを2つ以上のフレームワークが明示しています：そのすべてが、一度で答えられる監査の問いです。"
+],
+[
+"^The largest cell is (.+) with (\\d+) PAEs; then (.+)\\.$",
+"最大のセルは $T1 で $2 件のPAE。次いで $3。"
+],
+[
+"^Every one of the ([\\d,]+) PAEs carries its Security and its Assurance: what protects, and how that is proven\\.$",
+"$1 件のPAEすべてが、セキュリティと保証を持ちます：何が保護し、それがどう証明されるか。"
+],
+[
+"^The lens of a retail bank is its (\\d+) frameworks plus ATT&CK: ([\\d,]+) of the registry’s ([\\d,]+) PAEs\\.$",
+"リテール銀行のレンズは、その $1 のフレームワークとATT&CKです：レジストリの $3 件のPAEのうち $2 件。"
+],
+[
+"^Nothing is in the registry that a source did not put there: every one of the ([\\d,]+) PAEs is stated by at least one source\\.$",
+"出典が入れなかったものはレジストリにありません：$1 件のPAEすべてを、少なくとも1つの出典が明示しています。"
+],
+[
+"^Every one of the ([\\d,]+) PAEs is said the same way, in the same four colours\\.$",
+"$1 件のPAEすべてが、同じ言い方で、同じ4つの色で語られます。"
+],
+[
+"^Evidence: (.+)\\. Stated by (.+)\\.$",
+"証跡：$1。明示する出典：$2。"
+],
+[
+"^Training mode follows the Games Instructor Manual: the theory module is taught first, the game puts it to work, and the frozen model is what is judged\\. Defence question: “(.+)”$",
+"トレーニングモードはゲーム講師マニュアルに従います：まず理論モジュールを教え、ゲームでそれを使い、凍結したモデルが審査されます。弁明の問い：「$T1」"
+],
+[
+"^\\((.+)\\)\\. Some options counter this threat; others are real security acts for a different threat on the same target\\.$",
+"（$T1）。この脅威に対抗する選択肢もあれば、同じ対象の別の脅威に対する本物のセキュリティ行為もあります。"
+],
+[
+"^(\\d+) security options in the Navigator\\.$",
+"ナビゲーターにセキュリティの選択肢 $1 件。"
+],
+[
+"^(\\d+) candidate threats in the Navigator$",
+"ナビゲーターに脅威の候補 $1 件"
+],
+[
+"^Example threats in (.+)$",
+"$T1 の脅威の例"
+],
+[
+"^Evidence: (.+)$",
+"証跡：$1"
+],
+[
+"^(\\d+) statements in the registry$",
+"レジストリに $1 件のステートメント"
+],
+[
+"^Map once, comply many: (\\d+) framework statements in (\\d+) frameworks require this PAE$",
+"一度マッピングすれば多くに準拠：$2 のフレームワークの $1 件のステートメントがこのPAEを要求します"
+],
+[
+"^White paper (\\d) of (\\d)$",
+"ホワイトペーパー $2 本中 $1"
+],
+[
+"^(D\\d[AP]M\\d[a-z]?) (.+?)( · .+|, .+)?$",
+"$1 $T2$3"
+],
+[
+"^\\{0\\} An asset may stay whole; if decomposed, one \\{1\\} ?Code, one \\{2\\} ?Data, one \\{3\\} ?Hardware(.*)$",
+"{0} 資産は分離しなくてもかまいません。分離する場合は、{1}コード1つ、{2}データ1つ、{3}ハードウェア1つ$1"
+],
+[
+"^third edition, November 2026 · (\\d+) pages · (.+)$",
+"第3版 2026年11月 · $1 ページ · $2"
+],
+[
+"^second edition, November 2026 · (\\d+) pages · (.+)$",
+"第2版 2026年11月 · $1 ページ · $2"
+],
+[
+"^first edition, November 2026 · (\\d+) pages · (.+)$",
+"初版 2026年11月 · $1 ページ · $2"
+],
+[
+"^· (\\d+) not decomposed in the registry$",
+"· レジストリで未分離 $1"
+],
+[
+"^(.+): inherent risk (\\d+), protection (\\d+), the average of what is scored under it\\. (Urgent|Maintain|Accept|Optimize): (high|low) risk, (high|low) protection\\. Main threat: (.+)\\.$",
+"$T1：固有リスク $2、保護 $3（その下で採点されたものの平均）。$T4：リスク$T5、保護$T6。主な脅威：$T7。"
+],
+[
+"^(.+) · (Quarterly fraud control test|Quarterly full restore rehearsal|Yearly penetration test of the EHR software|Monthly change-log audit)$",
+"$T1 · $T2"
+],
+[
+"^Linked: (.+)\\. The icons stay where they are\\.$",
+"リンクしました：$T1。アイコンの位置はそのままです。"
+],
+[
+"^Linked: (.+) · ([0-9]+) other valid relationships?: select the arrow to switch$",
+"リンクしました：$T1 · ほかに有効な関係が$2件あります：矢印を選択して切り替え"
+],
+[
+"^Linked: (.+) · ([0-9]+) other valid relationships?: switch in the panel[.]$",
+"リンクしました：$T1 · ほかに有効な関係が$2件あります：パネルで切り替え"
+],
+[
+"^Linked: (.+?)[.]?$",
+"リンクしました：$T1"
+],
+[
+"^No canonical USM relationship links (.+) and (.+)[.]$",
+"$T1 と $T2 をつなぐ原則的なUSMの関係はありません。"
+],
+[
+"^Saved in the Workbench as “(.+)” [(]notebook “Builds”[)][.] It keeps saving as you work[.]$",
+"ワークベンチに「$1」として保存しました（ノートブック「Builds」）。作業中も保存され続けます。"
+],
+[
+"^Already linked: (.+)[.] Select the arrow to switch[.]$",
+"リンク済み：$1。矢印を選択して切り替えてください。"
+],
+[
+"^Unlink from (.+)$",
+"$1 とのリンクを解除"
+],
+[
+"^Figures · ([0-9]+)$",
+"図 · $1"
+],
+[
+"^Tables · ([0-9]+)$",
+"表 · $1"
+],
+[
+"^Subject: (.+)$",
+"主題：$T1"
+],
+[
+"^([0-9]+) assessment items? · (.+)$",
+"評価項目 $1件 · $T2"
+],
+[
+"^In the registry, for (.+)$",
+"レジストリ内：$1"
+],
+[
+"^In the registry, proving (.+)$",
+"レジストリ内（証明の対象）：$1"
+],
+[
+"^← Back to (.+)$",
+"← $T1 に戻る"
+],
+[
+"^Open (.+) in the graph$",
+"$1 をグラフで開く"
+],
+[
+"^Link to this view by adding (#[^ ]+) to the page address[.] (.+)$",
+"ページのアドレスに $1 を付けると、このビューにリンクできます。$T2"
+],
+[
+"^([0-9]+) of ([0-9]+) regulations · ([0-9]+) statements addressed in all$",
+"$2件中$1件の規制 · 対応済みのステートメントは合計$3件"
+],
+[
+"^· (.+)$",
+"· $T1"
+],
+[
+"^([0-9][0-9]) (.+) › (.+)$",
+"$1 $T2 › $T3"
+],
+[
+"^Not assigned · chose (.+)$",
+"未割り当て · 選択済み：$1"
+],
+[
+"^Set by the trainer for this account( · #[A-Z0-9]+)?[.]$",
+"このアカウントにトレーナーが設定しました$1。"
+],
+[
+"^Chosen for this browser · account (#[A-Z0-9]+)[.]$",
+"このブラウザーで選択済み · アカウント $1。"
+],
+[
+"^This account is on (.+): set by the trainer$",
+"このアカウントは $1 です：トレーナーが設定"
+],
+[
+"^Own choice: (.+)$",
+"本人の選択：$T1"
+],
+[
+"^(.+) target · (V\\*|S\\*) value-side$",
+"$T1 対象 · $2 価値側"
+],
+[
+"^(.+) target · (V\\*|S\\*) security-side \\(the threatened element is a security element\\)$",
+"$T1 対象 · $2 セキュリティ側（脅かされる要素はセキュリティ要素）"
+],
+[
+"^(L[1-3]) · (.+)$",
+"$1 · $T2"
+],
+[
+"^([A-Z]{2,3}-\\d+) · (.+)$",
+"$1 · $T2"
+],
+[
+"^(.+) ⌄$",
+"$T1 ⌄"
+],
+[
+"^All (\\d+) PAEs for this target and threat$",
+"この対象と脅威の PAE をすべて表示（$1 件）"
+],
+[
+"^Order drawn: (.+) — not drawn, no lead machine: (.+)$",
+"順番を抽選しました：$1 — 抽選の対象外（リードマシンなし）：$2"
+],
+[
+"^(\\d+) of (\\d+) PAEs already covered$",
+"$2 件中 $1 件が対応済み"
+],
+[
+"^New · (\\d+)$",
+"新規 · $1"
+],
+[
+"^Already covered · (\\d+)$",
+"対応済み · $1"
+],
+[
+"^Gold (\\d+)$",
+"ゴールド $1"
+],
+[
+"^Red (\\d+)$",
+"レッド $1"
+],
+[
+"^Blue (\\d+)$",
+"ブルー $1"
+],
+[
+"^Orange (\\d+)$",
+"オレンジ $1"
+],
+[
+"^TA (\\d+)$",
+"TA $1"
+],
+[
+"^Machine (\\d+)$",
+"マシン $1"
+],
+[
+"^today (\\d\\d:\\d\\d)$",
+"今日 $1"
+],
+[
+"^yesterday (\\d\\d:\\d\\d)$",
+"昨日 $1"
+],
+[
+"^Forget the (\\d+) machines? with no name and no color$",
+"名前も色もない $1 台のマシンを削除"
+],
+[
+"^Click again to forget (\\d+) machines?$",
+"もう一度クリックすると $1 台のマシンを削除します"
+],
+[
+"^(\\d+) machines? forgotten$",
+"$1 台のマシンを削除しました"
+],
+[
+"^(\\d+) Jan (\\d\\d:\\d\\d)$",
+"1月$1日 $2"
+],
+[
+"^(\\d+) Feb (\\d\\d:\\d\\d)$",
+"2月$1日 $2"
+],
+[
+"^(\\d+) Mar (\\d\\d:\\d\\d)$",
+"3月$1日 $2"
+],
+[
+"^(\\d+) Apr (\\d\\d:\\d\\d)$",
+"4月$1日 $2"
+],
+[
+"^(\\d+) May (\\d\\d:\\d\\d)$",
+"5月$1日 $2"
+],
+[
+"^(\\d+) Jun (\\d\\d:\\d\\d)$",
+"6月$1日 $2"
+],
+[
+"^(\\d+) Jul (\\d\\d:\\d\\d)$",
+"7月$1日 $2"
+],
+[
+"^(\\d+) Aug (\\d\\d:\\d\\d)$",
+"8月$1日 $2"
+],
+[
+"^(\\d+) Sep (\\d\\d:\\d\\d)$",
+"9月$1日 $2"
+],
+[
+"^(\\d+) Oct (\\d\\d:\\d\\d)$",
+"10月$1日 $2"
+],
+[
+"^(\\d+) Nov (\\d\\d:\\d\\d)$",
+"11月$1日 $2"
+],
+[
+"^(\\d+) Dec (\\d\\d:\\d\\d)$",
+"12月$1日 $2"
+],
+[
+"^(\\d+) found$",
+"$1 件"
+],
+[
+"^Gold (\\d+)-(\\d+)$",
+"ゴールド $1-$2"
+],
+[
+"^Red (\\d+)-(\\d+)$",
+"レッド $1-$2"
+],
+[
+"^Blue (\\d+)-(\\d+)$",
+"ブルー $1-$2"
+],
+[
+"^Orange (\\d+)-(\\d+)$",
+"オレンジ $1-$2"
+],
+[
+"^TA (\\d+)-(\\d+)$",
+"TA $1-$2"
+],
+[
+"^Machine (\\d+)-(\\d+)$",
+"マシン $1-$2"
+],
+[
+"^(.+) operates (.+), which is decomposed: link the person to the lowest sub-process$",
+"$1 が $2 を運用していますが、それは分離されています：人間を最下層のサブプロセスにリンクしてください"
+],
+[
+"^(.+) is decomposed: a person operates its lowest sub-processes \\((1\\.2|3\\.4)\\), not the process above them\\. Link (.+) to each sub-process it operates\\.$",
+"$1 は分離されています：人間が運用するのは最下層のサブプロセス（$2）で、その上のプロセスではありません。$3 を、運用する各サブプロセスにリンクしてください。"
+],
+[
+"^(.+) is decomposed: an asset enables its lowest sub-processes \\((1\\.1|3\\.3)\\), not the process above them\\. Link (.+) to each sub-process it enables\\.$",
+"$1 は分離されています：資産が支えるのは最下層のサブプロセス（$2）で、その上のプロセスではありません。$3 を、支える各サブプロセスにリンクしてください。"
+],
+[
+"^is decomposed, so (.+) cannot operate it here: a person operates the lowest sub-processes$",
+"は分離されているため、$1 はここでは運用できません：人間が運用するのは最下層のサブプロセスです"
+],
+[
+"^is decomposed, so (.+) cannot enable it here: an asset enables the lowest sub-processes$",
+"は分離されているため、$1 はここでは支えられません：資産が支えるのは最下層のサブプロセスです"
+],
+[
+"^(.+) now (operates|enables) (\\d+) lowest sub-process(?:es)? of (.+); the arrow to the process is removed · Ctrl\\+Z undoes\\.$",
+"$1 を $4 の最下層のサブプロセス $3 個にリンクしました。プロセスへの矢印は削除しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Arrow to (.+) removed · Ctrl\\+Z undoes\\.$",
+"$1 への矢印を削除しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^(E[123]) · (Digital System race|Security System race|Protect it)$",
+"$1 · $T2"
+],
+[
+"^One Security System at the root · (\\d+) Security Process(?:es)? not yet composed in it$",
+"根にセキュリティシステムが一つ · まだ構成されていないセキュリティプロセスが $1"
+],
+[
+"^(\\d+) Security Systems · the root is one$",
+"セキュリティシステムが $1 · 根は一つです"
+],
+[
+"^Two or more Security Processes \\((\\d+) on the canvas\\)$",
+"二つ以上のセキュリティプロセス（キャンバス上に $1）"
+],
+[
+"^Every decomposed security process has two or more sub-processes \\((\\d+) of (\\d+)\\)$",
+"分離されたすべてのセキュリティプロセスにサブプロセスが2つ以上（$2 中 $1）"
+],
+[
+"^Every lowest security sub-process enabled by a Security Asset \\(3\\.3\\) · (\\d+) of (\\d+)$",
+"最下層のセキュリティサブプロセスすべてがセキュリティ資産によって支えられている（3.3）· $2 中 $1"
+],
+[
+"^Every lowest security process operated by a person \\(3\\.4\\) · (\\d+) of (\\d+)$",
+"すべての最下層セキュリティプロセスを人が運用する（3.4） · $2 中 $1"
+],
+[
+"^Every lowest security asset controlled by a person \\(3\\.5\\) · (\\d+) of (\\d+)$",
+"すべての最下層のセキュリティ資産を人がコントロールする（3.5） · $2 中 $1"
+],
+[
+"^Every decomposed security asset has its three components, one of each \\((\\d+) of (\\d+)\\)$",
+"分離されたすべてのセキュリティ資産に3つのコンポーネントが1つずつある（$2 中 $1）"
+],
+[
+"^Every Value Asset has its three components, one of each \\((\\d+) of (\\d+)\\)$",
+"すべての価値資産に3つのコンポーネントが1つずつある（$2 中 $1）"
+],
+[
+"^Every Security Asset has its three components, one of each \\((\\d+) of (\\d+)\\)$",
+"すべてのセキュリティ資産に3つのコンポーネントが1つずつある（$2 中 $1）"
+],
+[
+"^Every code, data and hardware controlled by a person \\(1\\.3\\) · (\\d+) of (\\d+)$",
+"すべてのコード・データ・ハードウェアを人がコントロールする（1.3） · $2 中 $1"
+],
+[
+"^Every security code, data and hardware controlled by a person \\(3\\.5\\) · (\\d+) of (\\d+)$",
+"すべてのセキュリティコード・データ・ハードウェアを人がコントロールする（3.5） · $2 中 $1"
+],
+[
+"^A person operates or controls, not both · (\\d+) (?:person does|people do) both$",
+"人は運用するかコントロールするかのどちらかで、両方ではない · $1 人が両方をしている"
+],
+[
+"^A security person operates or controls, not both · (\\d+) (?:person does|people do) both$",
+"セキュリティ側の人間は運用するかコントロールするかのどちらかで、両方ではない · $1 人が両方をしている"
+],
+[
+"^\\((.+)\\) both operates a process and controls an asset: a person is an operator or a controller, not both$",
+"（$1）はプロセスの運用と資産のコントロールの両方をしています：人は運用者かコントローラーのどちらかで、両方ではありません"
+],
+[
+"^(.+) controls an asset, so it cannot also operate a process: a person is an operator or a controller, not both\\. Use another person to operate (.+) \\((1\\.2|3\\.4)\\)\\.$",
+"$1 は資産をコントロールしているため、プロセスを運用することはできません：人は運用者かコントローラーのどちらかで、両方ではありません。$2 の運用（$3）には別の人を使ってください。"
+],
+[
+"^(.+) operates a process, so it cannot also control an asset: a person is an operator or a controller, not both\\. Use another person to control (.+) \\((1\\.3|3\\.5)\\)\\.$",
+"$1 はプロセスを運用しているため、資産をコントロールすることはできません：人は運用者かコントローラーのどちらかで、両方ではありません。$2 のコントロール（$3）には別の人を使ってください。"
+],
+[
+"^A new person now controls what (.+) controlled: name it · Ctrl\\+Z undoes\\.$",
+"$1 がコントロールしていたものを、新しい人がコントロールします。名前を付けてください · Ctrl+Z で元に戻せます。"
+],
+[
+"^A new person now operates what (.+) operated: name it · Ctrl\\+Z undoes\\.$",
+"$1 が運用していたものを、新しい人が運用します。名前を付けてください · Ctrl+Z で元に戻せます。"
+],
+[
+"^from (\\d+) teams?$",
+"$1 チームから"
+],
+[
+"^(\\d+) scores?$",
+"スコア $1 件"
+],
+[
+"^(\\d+) awards?$",
+"付与 $1 件"
+],
+[
+"^(\\d+) sheets?$",
+"シート $1 枚"
+],
+[
+"^(\\d+) showdown votes?$",
+"決定戦の投票 $1 票"
+],
+[
+"^Our sheet · (Value|Threat|Security|Validation|Close)$",
+"私たちのシート · $T1"
+],
+[
+"^← (Value|Threat|Security|Validation|Close)$",
+"← $T1"
+],
+[
+"^(Value|Threat|Security|Validation|Close) →$",
+"$T1 →"
+],
+[
+"^Work as (.+)$",
+"$T1 として作業"
+],
+[
+"^Your sandbox · backed up for (.+)$",
+"あなたのサンドボックス · $T1 のためにバックアップ済み"
+],
+[
+"^Saved and shared as (.+) · work period · lead$",
+"$T1 として保存・共有済み · 作業時間 · リード"
+],
+[
+"^Saved and shared as (.+) · work period$",
+"$T1 として保存・共有済み · 作業時間"
+],
+[
+"^Saved and shared as (.+) · lead$",
+"$T1 として保存・共有済み · リード"
+],
+[
+"^Saved and shared as (.+)$",
+"$T1 として保存・共有済み"
+],
+[
+"^Checking who leads (.+)…$",
+"$T1 のリードを確認しています…"
+],
+[
+"^— the team project lives on the lead’s machine \\((.+)\\); your work here is yours and is backed up for the team\\.$",
+"— チームのプロジェクトはリードのマシン（$1）にあります。ここでの作業はあなた自身のもので、チームのためにバックアップされます。"
+],
+[
+"^Reviews sent, per team: (.+) · scores go straight to the teams' points\\.$",
+"チーム別の送った評価：$1 · 点数はそのままチームの得点になります。"
+],
+[
+"^(\\d+) open checks?$",
+"未完了のチェック $1 件"
+],
+[
+"^(\\d+) icons · (\\d+) links · updated (.+)$",
+"アイコン $1 · リンク $2 · 更新 $3"
+],
+[
+"^(\\d+) icons · (\\d+) links · (.+)$",
+"アイコン $1 · リンク $2 · $3"
+],
+[
+"^Proposed (.+) · waiting for the lead$",
+"$1 に提案 · リードの確認待ち"
+],
+[
+"^Proposed (.+) · seen by the lead$",
+"$1 に提案 · リードが確認済み"
+],
+[
+"^Proposed (\\d.*)$",
+"$1 に提案"
+],
+[
+"^(proposed|seen|adopted) · (.+)$",
+"$T1 · $2"
+],
+[
+"^Sent (.+) · (\\d+) / (\\d+)$",
+"$1 に送信 · $2 / $3"
+],
+[
+"^Sent (.+) · the round is locked$",
+"$1 に送信 · ラウンドは締め切り済み"
+],
+[
+"^Sent (\\d.*)$",
+"$1 に送信"
+],
+[
+"^\\((.+)\\) \\+(\\d+) (.+)$",
+"（$T1）+$2 $T3"
+],
+[
+"^(.+) · (lead|member) → (.+) · (\\d+)/(\\d+)$",
+"$T1 · $T2 → $T3 · $4/$5"
+],
+[
+"^(Team \\d+) · ([\\d.]+)$",
+"$T1 · $2"
+],
+[
+"^Sent: (.+) (\\d+) / (\\d+)\\. You can change it until the trainer locks the round\\.$",
+"送信しました：$T1 $2 / $3。トレーナーがラウンドを締め切るまで変更できます。"
+],
+[
+"^Proposed to (.+): the lead sees it under Proposals\\.$",
+"$T1 に提案しました：リードの「提案」に表示されます。"
+],
+[
+"^(.+): this machine is now the lead$",
+"$T1：このマシンがリードになりました"
+],
+[
+"^Adopted the proposal as the team project · Ctrl\\+Z undoes\\.$",
+"提案をチームのプロジェクトとして採用しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Adopted (.+)’s proposal as the team project · Ctrl\\+Z undoes\\.$",
+"$1 の提案をチームのプロジェクトとして採用しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Your vote: (.+)\\.$",
+"あなたの投票：$T1。"
+],
+[
+"^Loaded (.+)'s project, saved (.+)\\.$",
+"$T1 のプロジェクトを読み込みました（保存：$2）。"
+],
+[
+"^(.+): lead released — the next machine to press “Take the lead” holds it$",
+"$T1：リードを解除しました — 次に「リードを引き受ける」を押したマシンが保持します"
+],
+[
+"^(.+): the lead is now (.+)$",
+"$T1：リードは $2 になりました"
+],
+[
+"^(.+)'s saved project is now empty\\.$",
+"$T1 の保存済みプロジェクトを空にしました。"
+],
+[
+"^(\\d+) nodes · (\\d+) links on the canvas$",
+"キャンバス上にノード $1 · リンク $2"
+],
+[
+"^Big groups show the first (\\d+); a dashed “\\+ more” node adds the rest\\.$",
+"大きなグループは最初の $1 件を表示します。破線の「+ more」ノードで残りを追加します。"
+],
+[
+"^(\\d+) more · (.+)$",
+"ほか $1 件 · $T2"
+],
+[
+"^Add (\\d+)$",
+"$1 件を追加"
+],
+[
+"^Add all (\\d+)$",
+"$1 件すべてを追加"
+],
+[
+"^and (\\d+) more on the canvas$",
+"ほかにキャンバス上に $1 件"
+],
+[
+"^(\\d+) links$",
+"$1 リンク"
+],
+[
+"^Route (\\d+)$",
+"ルート $1"
+],
+[
+"^(\\d+) steps? · chosen$",
+"$1 ステップ · 選択中"
+],
+[
+"^(\\d+) steps?$",
+"$1 ステップ"
+],
+[
+"^No node matches all of: (.+)\\.$",
+"次のすべてに一致するノードはありません：$1。"
+],
+[
+"^(\\d+) techniques$",
+"$1 手法"
+],
+[
+"^of (\\d+) techniques countered by a PAE$",
+"/ $1 手法にPAEが対抗"
+],
+[
+"^Each cell is an ATT&CK technique, listed under every tactic it serves\\. The colour shows how many of the (\\d+) frameworks require at least one of the PAEs that counter it; “none” marks techniques countered only by PAEs derived from ATT&CK itself\\. Parent techniques include their sub-techniques\\. Click a technique to open it\\.$",
+"各セルは ATT&CK の手法 1 つで、それが使われるすべての戦術の下に並びます。色は、$1 のフレームワークのうち、それに対抗するPAEを少なくとも 1 つ求めるものの数を示します。「なし」は、ATT&CK 自体に由来するPAEだけが対抗する手法です。親手法にはサブ手法が含まれます。手法をクリックすると開きます。"
+],
+[
+"^Confirmed by (.+)$",
+"$1 が裏付け"
+],
+[
+"^MITRE ATT&CK techniques this PAE counters · (\\d+)$",
+"このPAEが対抗する MITRE ATT&CK 手法 · $1"
+],
+[
+"^Matched requirements? \\(not a decomposition; not counted above\\): (.+)$",
+"照合した要求事項（分離ではありません。上の数には含みません）：$1"
+],
+[
+"^Universal core: six or more frameworks require it\\. (\\d+) source statements? merged into this PAE\\.$",
+"ユニバーサルコア：6 つ以上のフレームワークが要求。$1 件の出典ステートメントをこのPAEに統合。"
+],
+[
+"^Stated by one framework only\\. (\\d+) source statements? merged into this PAE\\.$",
+"1 つのフレームワークだけが明示。$1 件の出典ステートメントをこのPAEに統合。"
+],
+[
+"^From ([A-Z0-9].*)$",
+"$T1 から"
+],
+[
+"^Open ([A-Z0-9].*)$",
+"$T1 を開く"
+],
+[
+"^\\((.+)\\) has no components: it needs its code, its data and its hardware$",
+"（$1）にはコンポーネントがありません：コード・データ・ハードウェアが必要です"
+],
+[
+"^\\((.+)\\) is a second Digital System: the value model has one, at its root$",
+"（$1）は2つ目のデジタルシステムです：価値モデルのデジタルシステムは根に1つだけです"
+],
+[
+"^Move its (\\d+) Value Process(?:es)? into (.+)$",
+"その価値プロセス $1 個を $2 に移す"
+],
+[
+"^(\\d+) Value Process(?:es)? moved into (.+) · Ctrl\\+Z undoes\\.$",
+"価値プロセス $1 個を $2 に移しました · Ctrl+Z で元に戻せます。"
+],
+[
+"^Digital System added: (\\d+) Value Process(?:es)? composed in it\\. Name it on the right · Ctrl\\+Z undoes\\.$",
+"デジタルシステムを追加しました：価値プロセス $1 個をその中に構成しました。右側で名前を付けてください · Ctrl+Z で元に戻せます。"
+],
+[
+"^([A-Z][A-Za-z]{0,3}(?:\\.\\d+)*) 3\\.5 control ([A-Z][A-Za-z]{0,3}(?:\\.\\d+)*)$",
+"$1 3.5 管理する $2"
+],
+[
+"^([A-Z][A-Za-z]{0,3}(?:\\.\\d+)*) ((?:\\d+(?:\\.\\d+){0,2} )?)(creates value|enable|operate|control|threaten|protect|resource|secure|detect|correct|validate|report|composed of|decomposes into) ([A-Z][A-Za-z]{0,3}(?:\\.\\d+)*)$",
+"$1 $2$T3 $4"
+],
+[
+"^([A-Z][A-Za-z]{0,3}(?:\\.\\d+)* (?:\\d+(?:\\.\\d+){0,2} )?[a-z ]+ [A-Z][A-Za-z]{0,3}(?:\\.\\d+)*) · still ((?:\\d+(?:\\.\\d+){0,2} )?[a-z ]+ [A-Z][A-Za-z]{0,3}(?:\\.\\d+)*)$",
+"$T1 · 引き続き $T2"
+],
+[
+"^3\\.5 control ([A-Z][A-Za-z]{0,3}(?:\\.\\d+)*)$",
+"3.5 管理する $1"
+],
+[
+"^((?:\\d+(?:\\.\\d+){0,2} )?)(creates value|enable|operate|control|threaten|protect|resource|secure|detect|correct|validate|report|composed of|decomposes into) ([A-Z][A-Za-z]{0,3}(?:\\.\\d+)*)$",
+"$1$T2 $3"
+],
+[
+"^(\\d+) stated in the registry$",
+"レジストリに明示 $1"
+],
+[
+"^(\\d+) stated by class$",
+"クラス単位で明示 $1"
+],
+[
+"^(\\d+) USM-valid only$",
+"USM上は有効のみ $1"
+],
+[
+"^(\\d+) not checkable$",
+"確認不可 $1"
+],
+[
+"^(\\d+ (?:stated in the registry|stated by class|USM-valid only|not checkable)) · (.+)$",
+"$T1 · $T2"
+],
+[
+"^(examine|interview|test), (.+)$",
+"$T1、$T2"
+],
+[
+"^Everything with “(.+)”$",
+"「$1」を含むすべて"
+],
+[
+"^Enter shows everything that contains: (.+)$",
+"Enterキーで「$1」を含むすべてを表示"
+],
+[
+"^Nothing in the registry contains all of: (.+)\\.$",
+"次のすべてを含むものはレジストリにありません：$1。"
+]
+]

@@ -1,0 +1,23 @@
+page v712 · views 23 · pieces 11181
+PASS  A1 NEW black, Build, the example: the name under the threat icon ("Data theft") is red; the names under the gold and orange icons keep their colour, under the blue icons they are white
+PASS  A2 NEW black, Build: the label THREAT of the zone is red; VALUE gold, ASSURANCE orange, SECURITY white, as before
+PASS  A3 NEW black, the checks of Build and of the project: the red names of the sentences are red (26: threat, threats, risk ...)
+PASS  A4 NEW black, the same sentences: every action term is white (60: threatens, threatened, protects, secures, detects, validates, reports ...)
+PASS  A5 NEW black, Threat Registry, a threat class opened: the word "Threat" before each threat is red (77)
+PASS  A6 black, Expressions, a PAE: its two red tags (Threat ..., Source ...) stay white on their dark red chip
+PASS  A8 NEW black, the BIA: "Inherent risk" is red
+PASS  A9 black, the PAE view, from v711: its three connectors are in their USM colour again (2.x red, 3.x blue, 4.x orange)
+PASS  A7 black, the PAE view: in "2.2 threatens SPr" the number is red, the action white, the code blue
+PASS  A10 black, the canvas: the Delete button is white, as before (not a USM word)
+PASS  A11 black, the arrows of the canvas, from v711: line in the colour of its family, action white, number in its USM colour (11 arrows); from v710 the blue numbers are white
+PASS  A13 white, the PAE view: its connectors keep their colours (blue, orange, red)
+PASS  D1 NEW Japanese, black, Threat Registry: the word before each threat ("脅威") is red
+   census, black: pieces compared 11165 · changed 290 · red names to red 128 · action terms to white 12 · other 0 · stretches set aside (the games draw at random) 3 · blue numbers to white (from v710) 150
+   red names by element: {'span.k.kr': 77, 'span.c-red': 23, 'text.bd-nl': 18, 'text.': 4, 'span.obc.off.cR': 3, 'tspan.bia-cr': 2, 'b.c-red': 1} · action terms: {'validates': 6, 'reports': 6}
+PASS  B1 NEW black, the census against v708 (11165 pieces of text in 23 views): the only pieces whose colour changes are red names, white to red (128), and action terms, to white (12); and, from v710, the blue numbers, to white (150)
+PASS  B2 black: no action term turned red, and none is in colour outside a title
+PASS  C1 white, the census against v708 (11166 pieces): no piece of text changes colour
+PASS  G no page error
+
+17 of 17 passed
+exit 0

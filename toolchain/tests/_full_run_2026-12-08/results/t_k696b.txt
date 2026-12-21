@@ -1,0 +1,28 @@
+   Team 1 project icons in the store: 12
+PASS Team 1 has a project in the shared store and no Team canvas of the games 
+PASS v663: the draw holds only the teams that have a lead machine 
+PASS an evaluating team sees the presenting team with its project, and can open it 
+   Team 2 sheet line per pass: ['OUR SHEET · VALUE · 3 OF 15 SCORED · 15 / 75', 'OUR SHEET · THREAT · 6 OF 15 SCORED · 27 / 75', 'OUR SHEET · SECURITY · 9 OF 15 SCORED · 36 / 75', 'OUR SHEET · VALIDATION · 12 OF 15 SCORED · 48 / 75', 'OUR SHEET · CLOSE · 15 OF 15 SCORED · 63 / 75']
+PASS v663: an untouched sheet starts empty (0 of 15 scored) 
+PASS the evaluator follows "their project and their BIA", read-only 
+   controls on the Close pass: ['Send our sheet|data-bia-act=rvsend']
+   send: sent | reviews in store: ['reviews/D4-P__T2__lead__T1'] [(63, 75)]
+PASS Team 2 sends its sheet on the Close pass: 63 of 75 in the shared store 
+   line before: ['Day 4 · sheets, votes, round', '1 sheet · the round has started', 'Remove them']
+PASS v696: the Scoreboard line for Day 4 shows the rehearsal: 1 sheet, the round has started 
+   team machine before: ['OUR SHEET · CLOSE · 15 OF 15 SCORED · 63 / 75'] ['Update our sheet Sent 07:09 AM · 63 / 75']
+   line after: ['Day 4 · sheets, votes, round', 'removed on Dec 8, 07:10 AM · 1 sheet · and the round', 'Put them back']
+PASS v696: removed: the sheet is marked, the round is empty, the line offers "Put them back" 
+   team machine after: ['OUR SHEET · CLOSE · 0 OF 15 SCORED · 0 / 75'] ['This team has not projected its project into a regulation.']
+PASS v696: on the team machine the sheet is no longer "sent" and its 63 points are gone from the screen 
+   real sheet, line per pass: ['OUR SHEET · VALUE · 3 OF 15 SCORED · 6 / 75', 'OUR SHEET · THREAT · 6 OF 15 SCORED · 12 / 75', 'OUR SHEET · SECURITY · 9 OF 15 SCORED · 18 / 75', 'OUR SHEET · VALIDATION · 12 OF 15 SCORED · 24 / 75', 'OUR SHEET · CLOSE · 15 OF 15 SCORED · 30 / 75']
+PASS v696: the new sheet starts from nothing (0 of 15 scored), not from the rehearsal scores 
+   send: sent | total 30 | gone None | ok None
+PASS v696: the real sheet is a live record again: 30 of 75, not marked removed 
+PASS v696: the trainer's Scores show Team 1 with that one sheet: 30.0 
+PASS v696: with the real round running the rehearsal can no longer be put back 
+errs [[], [], [], [], []]
+PASS no page error 
+
+14 of 14 passed
+exit 0

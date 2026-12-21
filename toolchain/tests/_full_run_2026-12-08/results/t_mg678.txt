@@ -1,0 +1,17 @@
+/home/claude/tests/t_mg678.py:25: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  import datetime; at=(datetime.datetime.utcnow()-datetime.timedelta(minutes=mins)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+PASS no offer while every person has one machine (same name on another account does not count; another name on the same account does not count) 
+PASS the same account and the same name on a new browser: the offer shows on the NEW machine only 
+PASS one click: the old machine leaves the list 
+PASS the colour moves to the new machine 
+PASS the lead moves to the new machine 
+PASS the new machine shows itself as the lead of its team 
+PASS the offer is gone afterwards; the other machines are untouched 
+PASS two laptops that are both open with the same name: no offer (the older one must have been silent for 2 minutes) 
+PASS a TA who changed browser: the TA setting moves too, and the new laptop goes read-only 
+PASS a team machine has no such button 
+PASS Japanese: the button is translated 
+PASS no page error on any machine 
+
+12/12
+exit 0

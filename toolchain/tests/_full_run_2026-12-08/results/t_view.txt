@@ -1,0 +1,6 @@
+PASS m-work | entered view: True | back to own, panel says so: True []
+PASS m-chains | entered view: True | back to own, panel says so: True []
+PASS m-build | entered view: True | back to own, panel says so: True []
+PASS bia | entered view: True | back to own, panel says so: True []
+SUMMARY 4 of 4
+exit 0

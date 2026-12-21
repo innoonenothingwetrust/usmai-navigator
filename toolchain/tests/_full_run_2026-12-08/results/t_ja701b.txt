@@ -1,0 +1,68 @@
+PASS the texts of the second part read as expected: 62 of 62
+English pieces of the scans: 5584 · translated differently by the new page: 22
+PASS the caption of the Manual, "user guide · 5 Dec 2026", reads ユーザーガイド · 2026年12月5日 
+   1 assessment item · examine, interview, test
+      was 評価項目 1件 · examine, interview, test
+      now 評価項目 1件 · 調査、取材、テスト
+   2 assessment items · examine, interview, test
+      was 評価項目 2件 · examine, interview, test
+      now 評価項目 2件 · 調査、取材、テスト
+   6 assessment items · examine, interview, test
+      was 評価項目 6件 · examine, interview, test
+      now 評価項目 6件 · 調査、取材、テスト
+   7 assessment items · examine, interview, test
+      was 評価項目 7件 · examine, interview, test
+      now 評価項目 7件 · 調査、取材、テスト
+   Day 2 · Threat to value
+      was 2日目 · Threat to value
+      now 2日目 · 価値への脅威
+   Day 3 · Protection of value
+      was 3日目 · Protection of value
+      now 3日目 · 価値の保護
+   Evidence · 14 statements: 7 stated by class · 7 not checkable
+      was 根拠 · 14 件のステートメント：7 stated by class · 7 not checkable
+      now 根拠 · 14 件のステートメント：クラス単位で明示 7 · 確認不可 7
+   Evidence · 6 statements: 4 stated in the registry · 1 USM-valid only · 1 not checkable
+      was 根拠 · 6 件のステートメント：4 stated in the registry · 1 USM-valid only · 1 not checkable
+      now 根拠 · 6 件のステートメント：レジストリに明示 4 · USM上は有効のみ 1 · 確認不可 1
+   Example project opened: Retail bank. Your own project is set aside.
+      was プロジェクトの例を開きました：Retail bank。自分のプロジェクトは退避されました。
+      now プロジェクトの例を開きました：リテール銀行。自分のプロジェクトは退避されました。
+   Subject: A cryptographic key, certificate or algorithm in use
+      was 主題：A cryptographic key, certificate or algorithm in use
+      now 主題：使用中の暗号鍵、証明書、またはアルゴリズム
+   Subject: A network, endpoint or platform
+      was 主題：A network, endpoint or platform
+      now 主題：ネットワーク、エンドポイント、またはプラットフォーム
+   Subject: A recovery capability for a service or data set
+      was 主題：A recovery capability for a service or data set
+      now 主題：サービスまたはデータセットの復旧能力
+   Subject: A weakness or exposure (vulnerability, missing patch, unnecessary exposure)
+      was 主題：A weakness or exposure (vulnerability, missing patch, unnecessary exposure)
+      now 主題：弱点または暴露（脆弱性、未適用のパッチ、不要な暴露）
+   Subject: An identity and its access rights
+      was 主題：An identity and its access rights
+      now 主題：アイデンティティとそのアクセス権
+   Subject: An obligation and the controls that meet it
+      was 主題：An obligation and the controls that meet it
+      now 主題：義務と、それを満たす内部統制
+   Work period · example project · Retail bank
+      was 作業時間 · example project · Retail bank
+      now 作業時間 · 例のプロジェクト · リテール銀行
+   after D2AM1b Risk Management
+      was D2AM1b Risk Management の後
+      now D2AM1b リスクマネジメント の後
+   after D3AM1b Security Delivery
+      was D3AM1b Security Delivery の後
+      now D3AM1b セキュリティの提供 の後
+   after D3PM1a Compliance
+      was D3PM1a Compliance の後
+      now D3PM1a コンプライアンス の後
+   after D3PM1a or later
+      was D3PM1a or later の後
+      now D3PM1a 以降
+   external value · Web hosting provider
+      was 外部の価値 · Web hosting provider
+      now 外部の価値 · ウェブホスティングの提供者
+PASS none of them lost Japanese (0)
+exit 0

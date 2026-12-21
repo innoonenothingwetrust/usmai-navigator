@@ -1,0 +1,77 @@
+build v712
+   [as the test harness delivers]  lead ['TEAM-BOOK'] | member ['MINE-BOOK', 'TEAM-BOOK'] | stored {'wb/T1': ['TEAM-BOOK'], 'wb/T1__bok4bida': ['MINE-BOOK', 'TEAM-BOOK']} | Team 1 · member · sandbox ⌄
+PASS  [as the test harness delivers] NEW · the member machine, after joining, making a notebook and reloading: it holds its own notebook (MINE-BOOK) AND the team's (TEAM-BOOK)
+PASS  [as the test harness delivers] the lead machine holds the team's notebook only
+PASS  [as the test harness delivers] NEW · THE BUG: a member makes a notebook (MINE-2) and reloads the page: MINE-2 is still in its Workbench, with MINE-BOOK and TEAM-BOOK
+PASS  [as the test harness delivers] … the reload wrote no notebook and no project to the shared storage from the member machine (only its seat line, as at every start)
+PASS  [as the test harness delivers] … and the member's stored document holds the three notebooks
+PASS  [as the test harness delivers] the lead makes a notebook (LEAD-2): it is in the team's document; the member machine, not reloaded, is untouched
+PASS  [as the test harness delivers] NEW · the member reloads: it receives LEAD-2 (a notebook of the team it did not hold) and keeps its own
+PASS  [as the test harness delivers] NEW · both write a note in TEAM-BOOK, the member reloads: its copy keeps its own note and does not take the lead's (rule 3); the lead's copy holds the lead's note only
+PASS  [as the test harness delivers] … nothing of the member reached the team's document
+PASS  [as the test harness delivers] NEW · the member deletes its copy of TEAM-BOOK and reloads: the team's current TEAM-BOOK comes back (with the lead's note); its own notebooks are kept
+PASS  [as the test harness delivers] the team's industry is set in the team's document (Retail bank): the member has it after a reload, as before
+PASS  [as the test harness delivers] the trainer changes the team's industry (Hospital): the member has it after a reload, and its notebooks are all there
+PASS  [as the test harness delivers] the lead reloads: it holds the team's notebooks (LEAD-2, TEAM-BOOK), none of the member's
+PASS  [as the test harness delivers] the lead hands the lead over to the member machine: that machine now holds the team's notebooks, the same as the team's document (rule of 30 Nov), "lead" in its status
+PASS  [as the test harness delivers] … the machine that was the lead is a member now: it keeps what it held (the team's notebooks), nothing lost
+PASS  [as the test harness delivers] NEW · the trainer releases the lead ("no lead"): a machine of the team that reloads keeps its own notebook (EX-LEAD-OWN) with the team's
+PASS  [as the test harness delivers] no page error on the lead machine
+PASS  [as the test harness delivers] no page error on the member machine
+   [the lead document first]  lead ['TEAM-BOOK'] | member ['MINE-BOOK', 'TEAM-BOOK'] | stored {'wb/T1': ['TEAM-BOOK'], 'wb/T1__6cyvcvsy': ['MINE-BOOK', 'TEAM-BOOK']} | Team 1 · member · sandbox ⌄
+PASS  [the lead document first] NEW · the member machine, after joining, making a notebook and reloading: it holds its own notebook (MINE-BOOK) AND the team's (TEAM-BOOK)
+PASS  [the lead document first] the lead machine holds the team's notebook only
+PASS  [the lead document first] NEW · THE BUG: a member makes a notebook (MINE-2) and reloads the page: MINE-2 is still in its Workbench, with MINE-BOOK and TEAM-BOOK
+PASS  [the lead document first] … the reload wrote no notebook and no project to the shared storage from the member machine (only its seat line, as at every start)
+PASS  [the lead document first] … and the member's stored document holds the three notebooks
+PASS  [the lead document first] the lead makes a notebook (LEAD-2): it is in the team's document; the member machine, not reloaded, is untouched
+PASS  [the lead document first] NEW · the member reloads: it receives LEAD-2 (a notebook of the team it did not hold) and keeps its own
+PASS  [the lead document first] NEW · both write a note in TEAM-BOOK, the member reloads: its copy keeps its own note and does not take the lead's (rule 3); the lead's copy holds the lead's note only
+PASS  [the lead document first] … nothing of the member reached the team's document
+PASS  [the lead document first] NEW · the member deletes its copy of TEAM-BOOK and reloads: the team's current TEAM-BOOK comes back (with the lead's note); its own notebooks are kept
+PASS  [the lead document first] the team's industry is set in the team's document (Retail bank): the member has it after a reload, as before
+PASS  [the lead document first] the trainer changes the team's industry (Hospital): the member has it after a reload, and its notebooks are all there
+PASS  [the lead document first] the lead reloads: it holds the team's notebooks (LEAD-2, TEAM-BOOK), none of the member's
+PASS  [the lead document first] the lead hands the lead over to the member machine: that machine now holds the team's notebooks, the same as the team's document (rule of 30 Nov), "lead" in its status
+PASS  [the lead document first] … the machine that was the lead is a member now: it keeps what it held (the team's notebooks), nothing lost
+PASS  [the lead document first] NEW · the trainer releases the lead ("no lead"): a machine of the team that reloads keeps its own notebook (EX-LEAD-OWN) with the team's
+PASS  [the lead document first] no page error on the lead machine
+PASS  [the lead document first] no page error on the member machine
+   [the team notebooks first]  lead ['TEAM-BOOK'] | member ['MINE-BOOK', 'TEAM-BOOK'] | stored {'wb/T1': ['TEAM-BOOK'], 'wb/T1__r166sjmv': ['MINE-BOOK', 'TEAM-BOOK']} | Team 1 · member · sandbox ⌄
+PASS  [the team notebooks first] NEW · the member machine, after joining, making a notebook and reloading: it holds its own notebook (MINE-BOOK) AND the team's (TEAM-BOOK)
+PASS  [the team notebooks first] the lead machine holds the team's notebook only
+PASS  [the team notebooks first] NEW · THE BUG: a member makes a notebook (MINE-2) and reloads the page: MINE-2 is still in its Workbench, with MINE-BOOK and TEAM-BOOK
+PASS  [the team notebooks first] … the reload wrote no notebook and no project to the shared storage from the member machine (only its seat line, as at every start)
+PASS  [the team notebooks first] … and the member's stored document holds the three notebooks
+PASS  [the team notebooks first] the lead makes a notebook (LEAD-2): it is in the team's document; the member machine, not reloaded, is untouched
+PASS  [the team notebooks first] NEW · the member reloads: it receives LEAD-2 (a notebook of the team it did not hold) and keeps its own
+PASS  [the team notebooks first] NEW · both write a note in TEAM-BOOK, the member reloads: its copy keeps its own note and does not take the lead's (rule 3); the lead's copy holds the lead's note only
+PASS  [the team notebooks first] … nothing of the member reached the team's document
+PASS  [the team notebooks first] NEW · the member deletes its copy of TEAM-BOOK and reloads: the team's current TEAM-BOOK comes back (with the lead's note); its own notebooks are kept
+PASS  [the team notebooks first] the team's industry is set in the team's document (Retail bank): the member has it after a reload, as before
+PASS  [the team notebooks first] the trainer changes the team's industry (Hospital): the member has it after a reload, and its notebooks are all there
+PASS  [the team notebooks first] the lead reloads: it holds the team's notebooks (LEAD-2, TEAM-BOOK), none of the member's
+PASS  [the team notebooks first] the lead hands the lead over to the member machine: that machine now holds the team's notebooks, the same as the team's document (rule of 30 Nov), "lead" in its status
+PASS  [the team notebooks first] … the machine that was the lead is a member now: it keeps what it held (the team's notebooks), nothing lost
+PASS  [the team notebooks first] NEW · the trainer releases the lead ("no lead"): a machine of the team that reloads keeps its own notebook (EX-LEAD-OWN) with the team's
+PASS  [the team notebooks first] no page error on the lead machine
+PASS  [the team notebooks first] no page error on the member machine
+PASS  Expressions, a security domain open (Cyber Risk Governance, 253 PAEs), nothing searched: no Post line (as before)
+PASS  the box of the left panel ("board") narrows the list of the domain: 51 of 253
+PASS  NEW · that list has its "Post to Workbench"
+PASS  NEW · it posts ONE List block titled "Cyber Risk Governance · “board”" with exactly the PAEs of the list; the new notebook is named "Cyber Risk Governance · board"
+PASS  the box with a word that matches nothing: an empty list, no Post line
+PASS  the box emptied: the whole list of the domain again, no Post line
+PASS  Threat Registry, nothing refined: no line, no list (as before)
+PASS  NEW · the box of the left panel ("backup") alone: the line reads "Refined to 66 · Find backup × · Clear all · See the list ↓ · Post to Workbench"
+PASS  NEW · … and the 66 threats are listed under the map, by target
+PASS  NEW · its Post gives a List block titled “backup” with those 66 PAEs
+PASS  NEW · the × of "Find backup" empties the box: no line, no list, the plain map
+PASS  a source and the box together: two refinements on the line ("Source Adversarial ×", "Find backup ×")
+PASS  … posted as "Adversarial · “backup”"
+PASS  NEW · "Clear all" removes both: the box is empty, the plain map
+PASS  a target page with the box: the line names it ("Find data ×") with no new link; the page keeps its one Post for the target and its list by threat class
+PASS  NEW · Japanese · the line names the box 検索 backup, with リストを見る ↓ and ワークベンチに投稿
+PASS  no page error in section B
+71 of 71 passed
+exit 0

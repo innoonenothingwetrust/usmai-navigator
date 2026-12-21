@@ -1,0 +1,18 @@
+PASS dark: Threat Registry: panel heading and family headings are red
+PASS dark: matrix: family headings red, security-element group heading blue
+PASS dark: title "Targets exposed to <threat>": gold and red
+PASS dark: title "Threats to <security element>": red and blue
+PASS dark: Expressions: panel heading and group headings are blue
+PASS dark: list names keep the text colour (v693)
+PASS light: Threat Registry: panel heading and family headings are red
+PASS light: matrix: family headings red, security-element group heading blue
+PASS light: title "Targets exposed to <threat>": gold and red
+PASS light: title "Threats to <security element>": red and blue
+PASS light: Expressions: panel heading and group headings are blue
+PASS light: list names keep the text colour (v693)
+PASS Network card: icon in the heading line and on every linked row; the name is red
+errs []
+PASS no page error
+
+14 of 14 passed
+exit 0

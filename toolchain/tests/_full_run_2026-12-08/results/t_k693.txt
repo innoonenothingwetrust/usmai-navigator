@@ -1,0 +1,26 @@
+PASS dark: Graph lists: every row of the security, target and threat lists has an icon 
+PASS dark: Graph lists: the names are in the text colour 
+PASS dark: Graph Start-from: every family row has an icon, name in the text colour 
+PASS dark: Threat Registry: every class row has the diamond, name in the text colour, code red 
+PASS dark: Threat Registry: every target row of the left panel has an icon 
+PASS dark: matrix: every row and every column heading has an icon; row names in the text colour 
+PASS dark: matrix: security elements carry the blue circle 
+PASS dark: Expressions: every security domain has an icon 
+PASS dark: Workbench: every row of the five tabs has an icon 
+PASS light: Graph lists: every row of the security, target and threat lists has an icon 
+PASS light: Graph lists: the names are in the text colour 
+PASS light: Graph Start-from: every family row has an icon, name in the text colour 
+PASS light: Threat Registry: every class row has the diamond, name in the text colour, code red 
+PASS light: Threat Registry: every target row of the left panel has an icon 
+PASS light: matrix: every row and every column heading has an icon; row names in the text colour 
+PASS light: matrix: security elements carry the blue circle 
+PASS light: Expressions: every security domain has an icon 
+PASS light: Workbench: every row of the five tabs has an icon 
+PASS restore stopped at the game canvas: the message says the project was replaced, the rest not, and to restore again 
+PASS restore stopped at the first record: "nothing was replaced" 
+PASS restore again without the fault: complete 
+errs []
+PASS no page error 
+
+22 of 22 passed
+exit 0

@@ -1,0 +1,41 @@
+page v712 · palette 33 buttons, 30 different icons
+PASS  A1 NEW black, About Value Code: "Value Code" is one gold piece, and Code, Data, Hardware are gold
+PASS  A2 NEW black, About Value Code: the name "code threat" is red
+PASS  A3 12:11 black, About Value Code: the action terms "enables", "threatened", "controlled" are white
+PASS  A4 black, About Value Code: the codes VC, VA and the numbers 1.1, 1.3 are gold, 2.1 is red; nothing else has a colour
+PASS  A5 NEW black, the list of Value Code: "1.1 enable → VA": the number gold, the action and the arrow white, the code gold
+PASS  A6 NEW black, the list of Value Code: "1.3 control ← VPe": gold, white, gold; no VOp or VCtl
+PASS  A7 NEW black, the list of Value Code: "2.1 threaten ← TV, TV.1, TV.1.1, CTV": the number red, the action white, the four codes red
+PASS  A8 12:14 black, the list of Value Code: on a 3.x line the number is white (from v710), the action white, and the blue codes are white
+PASS  B0 the palette offers 33 buttons and 30 different icons, and each has its card
+PASS  B1 NEW black: no list names VOp, VCtl, SOp, SCtl, VER, REP or VAL
+PASS  B2 NEW black: every code of every list is an icon of the palette, a piece of its own, in its USM colour, the blue ones white (638 codes, 357 of them blue)
+PASS  B3 12:11 black: on every line the number is in its USM colour (the "1" of "1 creates value" too; ⊂ ⊃ white) and the action and the arrow are white
+PASS  B5 NEW black: in no sentence is a code left as plain text or cut in two (VPr.1, SPr.1.1, SPe, AV, AR)
+PASS  B6 NEW black: Value Code / Data / Hardware / Sub-Process / Sub-Sub-Process are one gold piece each, the Security ones one piece each (white on black)
+PASS  B7 NEW black: every red name of every sentence is red (34: threat, threats, risk, Threat Vector, code threat, exploit ...), and none is left in white
+PASS  B12 12:11 black: every action term of every sentence is white (55: threatens, threatened, protects, secures, detects, corrects, resources, validates, reports, creates value, enables, operates, controls, verifies, asserts)
+PASS  B11 black, About Assurance Program: the names Assurance Program, Verifier, Reporter, the code AP and the numbers 4.1, 4.2 are orange
+PASS  B8 black: the blue names stay white (68 words); 12:14 the blue codes of the sentences are white (36); the blue numbers are white (from v710) (28)
+PASS  B13 black: every other code and number of the sentences is in its USM colour (84: gold, red, orange)
+PASS  B9 NEW black: the relationship 1 has its number gold: "(1)" in the sentences of the Digital System and the Value Process, and the line "1 creates value" (its action white)
+PASS  B4 against v706: for every icon the same relationships with the same actions and the same icons at their ends (the old names set aside): only what is shown changed
+PASS  B10 against v706: the words of every sentence are the same, letter for letter
+PASS  C2 black, the arrows of the canvas (11), from v711: the line and the head in the colour of the family, the action white
+PASS  C5 12:11 black, the arrows of the canvas: the number of every arrow is in its USM colour (11 arrows; gold, red, white (from v710) and orange are there)
+PASS  C1 black, outside the card and the arrows: every coloured USM word, number and code is painted as in v706 (93 pieces); from v709 the red names are red and the action terms white, from v710 the blue numbers white (7 pieces)
+PASS  C4 black: the icons (11) are painted as in v706 (from v709 the name under a threat icon is red), and the arrows have the same words
+PASS  C3 NEW black, an icon selected on a drawing (the Value Data "Card numbers" of the example): its card About Value Data has the same colours
+PASS  E4 the language changed to Japanese and back with the card open: the card is as before, words and colours
+PASS  D1 NEW white: About Value Code: "Value Code" one gold piece, Code, Data, Hardware gold, the action terms in colour (enables, controlled gold; threatened red), "code threat" red
+PASS  D2 white: the blue names, action terms and codes are blue (Security Asset, enables, controlled, SA, SPr on the card of the Security Asset)
+PASS  D5 12:11 white: every action term of every sentence is in a USM colour (55), none in ink
+PASS  D3 12:11 white: the list "It can link" is in colour (189 lines): a line has the colour of its relationship, number, action and arrow (gold, red, blue, orange; ⊂ ⊃ in ink), and every code its own USM colour, the blue ones blue
+PASS  D4 white: the list has the same lines as on black
+PASS  E1 Japanese: every line of the list is in Japanese (48 lines), and the title and the sentence of the card too
+PASS  E2 NEW Japanese, black: the codes of the list in their USM colour, the blue ones white; "1.1 支える → VA": gold, white, gold; "1 価値を創出する": the number gold, without VAL
+PASS  E3 Japanese: the sentence is one whole piece, as before (the dictionary translates the whole sentence; no colour inside it)
+PASS  G no page error
+
+37 of 37 passed
+exit 0

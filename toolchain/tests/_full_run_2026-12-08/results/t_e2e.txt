@@ -1,0 +1,28 @@
+PASS Files: every figure, module strip, paper and guide picture the page refers to exists (391 references) 
+   external addresses in the page (not fetched from here): 649 ['https://api.github.com', 'https://attack.mitre.org/techniques/T1001', 'https://attack.mitre.org/techniques/T1001/001', 'https://attack.mitre.org/techniques/T1001/002', 'https://attack.mitre.org/techniques/T1001/003', 'https://attack.mitre.org/techniques/T1003', 'https://attack.mitre.org/techniques/T1003/001', 'https://attack.mitre.org/techniques/T1003/002']
+PASS Links: all 3092 PAE links open their PAE page (in an open tab) 
+PASS PAE page: Build this PAE draws an end-to-end PAE 
+PASS Links: 259 Threat Registry links (every target, every threat class, 195 pairs) open 
+PASS Threat map: 401 cells shown, 80 opened in the drawer 
+PASS Graph: every node of the Start-from list opens (125) 
+PASS Graph: ATT&CK coverage, framework flow, Connections map / Network switch 
+PASS Expressions: the 22 security domains open 
+PASS Expressions: stages and PAEs of a domain open 
+PASS Expressions: Matrix shows the 22 domains and the Quality Management Plan 
+PASS Training: the 16 game pages open; Start, Freeze, Reveal, Answer, Defence screen, Reset on each 
+PASS Training: slide end state links for E3 to E11 
+PASS Training: every entry of the list opens (How the games work, Scoreboard, games) 
+PASS Build: every example of the chooser loads on the canvas (33 of 33) 
+PASS Build: every icon of the palette can be placed (33 placed) 
+PASS Build: undo, redo, zoom and room tools 
+PASS Theory (en): 16 entries of the papers open, pictures load; 15 modules open, slide pictures load 
+PASS Theory (ja): 16 entries of the papers open, pictures load; 15 modules open, slide pictures load 
+PASS Manual (en): the 91 sections open from the contents; the 111 pictures load 
+PASS Manual (ja): the 91 sections open from the contents; the 111 pictures load 
+PASS Workbench: the five source tabs, reading a row, pinning to a notebook 
+PASS Workbench: five questions asked of the lens are answered 
+PASS Protection plan: opened from a threat class, with its PAEs; Export CSV and Open in Matrix offered 
+PASS BIA: the 3 example projects, each through A1, A2, A3, B, C and P, and as of Day 1, 2, 3 
+PASS Japanese: fourteen links and the nine modes open with no error and no rejected term 
+SUMMARY 25 of 25 | failed: []
+exit 0

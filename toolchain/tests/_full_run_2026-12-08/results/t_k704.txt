@@ -1,0 +1,38 @@
+build v712
+PASS  Expressions: Enter on "encryption" still lists the PAEs that contain it (50)
+PASS  Threat Registry: Enter on "encryption" still refines the map ("Refined to 50")
+PASS  NEW · Graph: the list under the search box starts with "Words" and the line "Everything that contains: encryption · 50 PAEs"
+PASS  … the nodes named with the word are still proposed under it (ATT&CK techniques, PAEs …)
+PASS  NEW · the hint reads "Enter shows everything that contains: encryption"
+PASS  NEW · Enter opens the page "Everything with “encryption”" (Graph › Search)
+PASS  NEW · its counts: "50 PAEs 17 targets 13 threat classes 10 security domains 19 frameworks + ATT&CK"; the Threat Registry gives the same for this word (('50', '13', '17', '10', '19', ' + ATT&CK'))
+PASS  NEW · the PAEs: a head "PAE · Value · Threat · Protection" and the first 10 of the 50, in the order of the list of Expressions; every cell is filled
+PASS  NEW · Value, Threat and Protection are written in the colour of their notion (gold, red, blue as the page writes them in this theme), head and rows
+PASS  NEW · one "Post to Workbench" on the page, and the line under the list: "Show 40 more of 50"
+PASS  NEW · "Show 40 more of 50": the 50 PAEs, the same as Expressions lists; the word is marked in every row: in a cell, or (18 rows) in one line under the row that says where it is
+PASS  NEW · under them, what these PAEs touch, in eight groups: Targets 17, Values 42, Threat classes 13, ATT&CK techniques 65, Security Domains 10, Stages 21, Frameworks 20, Requirements 126
+PASS  NEW · a group shows its first 8 rows and "Show N more of M"
+PASS  NEW · every PAE has one target, one threat class and one security domain: the figures of the 17 targets add up to 50, of the 13 threat classes to 50, of the 10 security domains to 50
+PASS  NEW · a row of the PAEs opens the node of that PAE (PAE-CK-0001)
+PASS  NEW · the trail holds the page, then the PAE
+PASS  NEW · the back arrow of the Graph returns to the page
+PASS  NEW · a row of "Targets" opens the node of that target (Confidential & business data), and the back arrow returns
+PASS  NEW · the page is reloaded: the Graph comes back on "Everything with “encryption”"
+PASS  NEW · "Post to Workbench": the menu reads "Post this list to the Workbench", a new notebook "encryption"
+PASS  NEW · it posts ONE List block titled “encryption” with the 50 PAEs, the same block as from Expressions
+PASS  NEW · two words: the line reads "Everything with all words: encryption + key · 16 PAEs", the page "Everything with “encryption key”" with the same 16 PAEs as Expressions
+PASS  an identifier typed exactly (CK-0001): the hint stays "Enter opens the first match" and Enter opens the node of that PAE, as before
+PASS  the identifier of a technique (T1600): Enter opens its node, as before
+PASS  a word that nothing contains: "No node matches all of: zzqqxx." and Enter changes nothing, as before
+PASS  a node picked in the list under the new line (T1600 Weaken Encryption) opens that node, as before
+PASS  NEW · the line "Everything that contains: …" picked with the mouse opens the page too
+PASS  no page error in the English run
+PASS  NEW · black theme: Value, Threat and Protection take the colours the page gives these notions on black
+PASS  NEW · Japanese · the line reads 次を含むすべて： encryption, the hint Enterキーで「encryption」を含むすべてを表示
+PASS  NEW · Japanese · the page: 「encryption」を含むすべて, グラフ › 検索, the head PAE · 価値 · 脅威 · 保護
+PASS  NEW · Japanese · every row is whole in Japanese: the title, the Value, the Threat and the Protection of the first 10 rows are the Japanese texts of the dictionary (40 of 40), and no word is marked inside them (in English the words are marked)
+PASS  NEW · Japanese · no English left in its fixed texts (the sentence under the title, the counts, the line under the list, the names of the groups)
+PASS  NEW · Japanese · the trail names the page 「encryption」を含むすべて
+PASS  no page error in the Japanese run
+35 of 35 passed
+exit 0

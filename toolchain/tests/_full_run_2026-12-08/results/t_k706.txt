@@ -1,0 +1,23 @@
+build v712 · black rgb(0, 0, 0) · white rgb(255, 255, 255) · Build example l3-data
+   the number of an arrow on black: in the colour of its family, the blue family white
+   the line and the head of an arrow on black: in the colour of its family (from v711)
+PASS  the Build example holds arrows of the four families (1.x value, 2.x threat, 3.x security, 4.x assurance), the bank example too, with its dashed "Decomposes into" arrows
+PASS  black, Build, from v711: the line and the head of every arrow are in the colour of its family again, its action is white ; its number in the colour of its family (from v708), white for the blue family (from v710) (11 arrows)
+PASS  black, the project (the bank example through Day 3), from v711: every arrow in the colour of its family, the dashed ones grey, the actions white (90 arrows)
+PASS  the arrows keep their form: 2.5 px wide, the "Decomposes into" and "Composed of" arrows dashed, the others plain
+PASS  black, from v711: a selected arrow is in the colour of its family too, and thicker as before (5 px)
+PASS  black, Japanese, from v711: the arrows in the colour of their family, their words white and translated ("3.6 セキュリティを確保する")
+PASS  black, from v711: the picture of a team's model (every team's project side by side) has its arrows in the colour of their family (12 arrows)
+PASS  black: the numbers and codes of the lists at the right keep their USM colour (they are not arrows): 1.x gold, 2.x red, 3.x white (from v710), 4.x orange
+PASS  black: under the icons the codes keep their colour (a red code, a blue code, a gold code are there)
+PASS  the white background is unchanged: every arrow, its head and its words in the colour of its family (gold, red, blue, orange); the dashed ones grey
+compared with v705
+PASS  NEW · the icons are painted exactly as in v705 on black (every shape and every text of every icon: fill, outline, words), in Build and in the project (11 and 68 icons); from v709 the name under a threat icon is red
+PASS  the white background is exactly as in v705: every arrow (line, head, words, number, width) and every icon, in Build and in the project
+PASS  the lists at the right are exactly as in v705 on black; from v710 their 3.x numbers are white
+PASS  on black, against v705: the same arrows with the same words at the same widths; only their colour differs
+PASS  no theme chosen in the page: the page is white and the arrows are in their colours, on a system set to dark and on a system set to light
+PASS  no page error
+
+16 of 16 passed
+exit 0

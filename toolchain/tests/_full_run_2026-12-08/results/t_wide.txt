@@ -1,0 +1,7 @@
+views checked 144
+errors 0 []
+wider than window 0 []
+empty main 0 []
+header heights {(1920, 'en'): [68], (1920, 'ja'): [68], (1440, 'en'): [68], (1440, 'ja'): [64], (1280, 'en'): [61], (1280, 'ja'): [57], (1024, 'en'): [51], (1024, 'ja'): [75], (820, 'en'): [93], (820, 'ja'): [93], (600, 'en'): [151], (600, 'ja'): [149]}
+header controls hidden 0
+exit 0

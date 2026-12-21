@@ -1,0 +1,39 @@
+PASS Training > E1 is named "Digital System race", a Build race 
+PASS it lists the eight checks of the race 
+PASS the frame is Launch 1 · Build 7 · COMPLETE & freeze 1 · Defend & review 5 · Reset 1 
+PASS E2 is "Security System race" with its eight security checks; E3 is "Protect it" with E1 + E2 + five PAE checks 
+PASS nothing says "to be determined" any more 
+PASS E1 check set: a complete Digital System is 8 of 8 (practice, no race started) 
+PASS E2 check set: a complete Security System is 8 of 8 
+PASS E2 on a canvas with only the Digital System: 0 of 8 
+PASS E3 check set: both systems connected by one end-to-end PAE is 21 of 21 
+PASS E3 without the PAE links: 16 of 21 
+PASS trainer, Judge board: the race view, "No race has been started yet", Start the race 
+PASS a team machine has no start button 
+PASS Start writes the race for everyone (wb/_race: game E1, start time, on) 
+PASS team 1 lead: the bar shows the shared clock (Launch), 8 of 8 and COMPLETE enabled 
+PASS team 2 lead (2 of 8): COMPLETE is refused 
+PASS a member machine of team 1: COMPLETE is refused, "Only the lead machine…" 
+PASS a team with no lead machine: 8 of 8 but COMPLETE is refused, with "Your team has no lead machine yet"; nothing counts for the race 
+PASS race view before any COMPLETE: every team listed, team 1 "8 of 8", team 2 its count, both building 
+PASS team 1 calls COMPLETE: its model is frozen, the time is recorded and shown 
+PASS race view: team 1 is first, with its COMPLETE time; the trainer's clock stamps the finish 
+PASS team 2, now 8 of 8, may call COMPLETE 
+PASS finishing order: team 1 first, team 2 second 
+PASS game score from the order: 1st 5, 2nd 4; nothing yet for teams still building 
+PASS the header counts "2 of 8 teams complete" and shows the clock 
+PASS a TA sees the same race view, without Start or End 
+PASS team 1 unfreezes: its COMPLETE is withdrawn; team 2 is now first 
+PASS the clock on the Games page follows the shared race clock 
+PASS End the race: "Race ended", the results stay; the trainer can start a new race 
+PASS after End: the team complete has 5, every team not complete has 1; the scale is written under the table 
+PASS on the team canvas the bar goes back to practice 
+PASS after End, a team unfreezing does not change the results of the ended race 
+PASS a new race (E2) unfreezes the frozen model and keeps what was built (E3 reuses E1 and E2) 
+PASS Japanese: the race bar is translated 
+PASS Japanese: the race view is translated 
+PASS Japanese: the Games page of E2 is translated 
+PASS no page error on any machine 
+
+36/36
+exit 0

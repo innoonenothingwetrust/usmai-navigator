@@ -1,0 +1,217 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 3 セキュリティフレームワークの正規化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;--f-body:"IBM Plex Sans","Hiragino Sans","Yu Gothic UI","Meiryo UI",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m3/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m3/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">ホワイトペーパー 4 本中 3</p>
+<h1 class="title">USM 3 セキュリティフレームワークの正規化</h1>
+<p class="slogan"><u>ひとつ</u>のモデルで、サイバーセキュリティの<u>すべて</u>を</p>
+<p class="by">ジャック・レミ・フランクール · 初版　2026年11月</p>
+<p class="pdf"><a href="USM_3_Normalization_of_Security_Frameworks_JA.pdf" target="_blank" rel="noopener">PDF版を開く</a></p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol><li class="h1"><a href="#preface">1 序文</a></li><li class="h1"><a href="#the-pile">2 断片の山</a></li><li class="h1"><a href="#the-home">3 居場所</a></li><li class="h1"><a href="#nothing-is-in-the-registry-that-a-source-did-not-put-there">4 出典が入れたものしかレジストリにはない</a></li><li class="h1"><a href="#what-complete-means">5 「完全」とは何を意味するか</a></li><li class="h1"><a href="#feeding-the-pile">6 断片の山に供給する</a></li><li class="h1"><a href="#observations-and-conclusions">7 所見と結論</a></li></ol></nav>
+</header>
+<h1 id="preface">1 序文</h1>
+<p>ひとつのセキュリティ知識は、どこに住んでいるのか。</p>
+<p>サイバーセキュリティの知識は、断片の山である。内部統制カタログ、規制、監督ガイドライン、検査ハンドブック、脅威ライブラリは、数十年にわたり、異なる機関が異なる読者のために書いてきた。それぞれに独自の語彙、独自の構造、独自のスコープがあり、それぞれが独自の周期で改訂される。それらは一致しないまま重なり合い、手作業で一対一に突き合わせられ、山全体が何を要求し、どこで繰り返し、どこで沈黙しているのかを誰も言えない。</p>
+<p>統一セキュリティモデル（USM）は、その山のあらゆる一片に居場所を与える。そのオントロジー
+—
+価値、リスク、セキュリティ、保証の四つの概念、五つのアクター、三つのレベル、番号を付けた固定の関係の集合
+—
+は、網羅的であるのに十分なほど小さく、その表現の単位である保護保証表現（PAE）は、一つのレベルで四つの概念によって書かれた一つの原子的要求事項である。本書は、山をモデルの上に載せる方法である。山の中の記述が原則的なPAEになる過程、その過程がなぜニューロシンボリックなのか、PAEが山の中の何かがそれを入れたからこそ存在するとはどういうことか、そしてこのように構築されたモデルにとって「完全」が何を意味しうるか、何を意味しえないかを述べる。</p>
+<p>すべての要求事項は居場所を見つける —
+そして、出典が入れたものしかレジストリにはない。</p>
+<p>四部作のホワイトペーパー。<em>USM 1
+統一セキュリティモデルとその保護保証表現（PAE）</em>はモデル —
+4つの概念、5つのアクター、3つのレベル、原則的な関係性 —
+とその表現の単位であるPAEを述べる。<em>USM 2
+セキュリティドメイン</em>はPAEをセキュリティドメインに編成する。セキュリティドメインとは原則的なセキュリティチェーンであり、それぞれが一つの主題を保護システムのループに沿って追う。<em>USM
+3
+セキュリティフレームワークの正規化</em>（本書）は、出典の記述がどのように原則的なPAEになるか、この方法がなぜニューロシンボリックであるか、完全性とは何を意味しうるかを説明する。<em>USM
+4
+フレームワークの断片からセキュリティドメインとPAEへ</em>は、フレームワークの断片から主題へ、セキュリティドメインへ、その中のPAEへと至る論証を全体として示し、ドメインがなぜ取り込まれたものによって限界づけられるかを示す。四つの論文は互いに依存する。セキュリティドメインはモデルから組み立てられ、この方法はあらゆる出典をセキュリティドメインに射影し、第四の論文はその射影が出典の入れたものしか保持できない理由を示す。各論文は単独でも読めるが、他の論文を参照として用いる。</p>
+<h1 id="the-pile">2 断片の山</h1>
+<p>出典は、正規化にとって重要な三つの点で異なる。そしてその違いは、取り除くべきノイズではない。それこそが、一つの表現が必要とされる理由である。</p>
+<ul>
+<li><p>語彙。同じ要求事項が、診断ステートメント、内部統制強化、附属書の内部統制、セーフガード、サブカテゴリ、パフォーマンス目標、条項、ガイドライン、期待事項、手順、宣言的ステートメント、あるいは技法と緩和策の対として現れ、それを述べる出典ごとに異なる言葉で書かれる
+— 多くの出典が述べる同じ要求事項が、それぞれで違って読める。</p></li>
+<li><p>構造。各出典は自らの記述を独自のドメイン —
+機能、ファミリー、条項、評価要素、戦術 —
+に分類し、そのドメインは主題、特性、スコープを、出典ごとに一致しない形で混在させている。</p></li>
+<li><p>観察。各種類の文書は、要求事項を一つの側面から見る。内部統制カタログは何を守るか、どう守るかを述べ（価値とセキュリティ）、その評価の手引きが一緒にリフトされた場合には保証も述べる。検査ハンドブックは何を守るか、検査官が何をテストするかを述べる（価値と保証）。脅威ライブラリは攻撃者が何をするか、何がそれを止めるか、どう模倣するかを述べる（リスク、セキュリティ、保証）。四つの概念すべてを述べる出典はなく、四つすべてが明示されたPAEとは、三種類の文書が一つの原子的要求事項の上でたまたま出会った場所である。</p></li>
+</ul>
+<figure id="_Toc400001"><img src="m3/media/fig_m_pile.png" alt="The pile of fragments: a grey terrain with twenty-one named source documents, each the centre of a cluster of hundreds of small chain fragments coloured gold, red, blue or orange for the notions the statement states, never all four." loading="lazy"><figcaption>図1：①
+断片の山：出典からこぼれ出た断片。各断片は一つの記述で、それが述べるPAEチェーンのリンク
+— 一つ、二つ、または三つ、決して四つではない —
+として描かれ、その出典の周りに集まっている</figcaption></figure>
+<p>図1は、断片の山をあるがままに描いたものである。出典からこぼれ出た断片の堆積。各断片は一つの記述であり、それが述べるPAEチェーンのリンクとして描かれ、それを書いた出典の周りに集まっている。クラスターは互いに触れない。出典は語彙を共有しないからである。四つのリンクすべてを持つ断片はない。四つの概念すべてを述べる出典はないからである。すべての記述は不完全なPAEである。第三の違いこそ、この山を、一つの物体を異なる角度から撮った写真の集合のように見せるものである。一枚の写真は部分的な眺めにすぎないが、数枚を一つの座標系に位置合わせすれば、物体は再構成される。その座標系がオントロジーであり、写真をそこに位置合わせすることが、本書の残りで述べることである。</p>
+<h1 id="the-home">3 居場所</h1>
+<p>居場所とは、グリッドの一つのセルである。横に四つの概念のいずれか、縦に三つのレベルのいずれか。PAEは四つの列のそれぞれに一つのセルを占める
+— その対象、脅威、セキュリティ要素、保証 —
+いずれも対象が定めるレベルにあり、そして一つのセキュリティドメインのちょうど一つのステージに収まる。グリッドが小さいのはオントロジーが小さいからであり、オントロジーが小さいのは意図的である。四つの概念とは、保護的な記述が物事に与えうる役割である。何が危険にさらされているのか、何がそれを脅かすのか、何が脅威に応えるのか、その答えが機能するとどうやって知るのか。第五の役割はない。四つのどれも満たさない記述は何も保護せず、そのような記述
+— 適用除外、定義、執行条項 — はPAEなしで記録される。</p>
+<figure id="_Toc400002"><img src="m3/media/fig_m_layer.png" alt="The USM semantic representation as a cylinder of three strata: L1 with the five actors and their numbered relationships, L2 with people, process and asset on the value and security sides, L3 with code, data and hardware components; the policy nested by level, the verifier and reporter as hollow pentagons V and R." loading="lazy"><figcaption>図2：USMの意味表現：三つのレベル、アクター、名前を付けた関係を一つの空間に収め、脅威、ポリシー、保証プログラムをレベルごとに精緻化したもの</figcaption></figure>
+<p>図2は、居場所をそのあるがままの姿、すなわちUSMの意味表現として、三層の円柱に描いたものである。L1では五つのアクターが一度ずつ現れる。上に脅威があり、価値システムとセキュリティシステムを脅かす。その間にポリシーがあり、一方を保護し他方に資源を配分する。セキュリティシステムはセキュリティを確保し、検知し、是正する。保証プログラムはセキュリティシステムを検証し、ポリシーに報告する。L2では価値システムとセキュリティシステムが人間、プロセス、資産に開き、各行がそれぞれのコントロールする、運用する、支えるを持つ。行に向けられた関係は矢印の色の縦線で終わる。これがモデルのグループ規約である。ポリシーは要件へと精緻化された同じポリシーであり、核の周りの環として描かれ、保証プログラムは検証者と報告者に精緻化される。L3では行が再びコード、データ、ハードウェアに開き、ポリシーは二つの環を持つ仕様に、検証者と報告者は前と同じく検証し報告する。三度描かれたポリシーは、レベルごとに精緻化された一つのポリシーである
+— SPo、SPo.1、SPo.1.1 —
+2026年10月17日の鉄則である。PAEとは、一つの対象、一つの脅威、一つのセキュリティ要素、一つの保証が、一つのレベル、一つのセキュリティドメインのステージにあるものである。</p>
+<p>出典が推定に委ねるものは、その種類から決まる。概念は、PAEの背後にある少なくとも一つの出典がそれを自らの言葉で名指すとき<em>明示</em>され、述べられたものからモデルがそれを補完したとき<em>推定される</em>。価値とセキュリティはほぼすべての出典が明示する。保証は検査ハンドブック、脅威ライブラリ、カタログの評価の手引きが明示する。リスクはほぼ脅威ライブラリだけが明示し、システム全体への脅威はほとんど誰も明示しない。空のセルはモデルの失敗ではない。それは山の形が可視化されたものである。フレームワークは、何から守るかよりも、何をすべきかをはるかに多く記述している。</p>
+<p>レベルは第二の座標である。それは対象から読み取る。重要サービスや本番環境はL1、従業員、ガバナンスプロセス、エンドポイント群はL2、ソフトウェア、データ、資格情報、構成、デバイス部品はL3である。関係番号はレベルによって変わらないため、L3に置かれたPAEは番号だけでその上のL2とL1のセルに集約される。これが、同じレジストリが上向きに報告し下向きに分離できる理由である。</p>
+<p>正規化は、この語の通常の意味でニューロシンボリックである<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>。ニューラルの構成要素は得意なこと、すなわち散文を読んで構造を提案することを行い、シンボリックの構成要素は得意なこと、すなわちルールを強制し、それを破るものを拒むことを行う。どちらか一方だけではレジストリは生まれない。言語モデルに任せきれば、流暢でもっともらしく、一貫性のないPAEが生まれる。ルールエンジンに任せきれば、監督ガイダンスの一段落を読むこともできない。図1と図2の二つの空間
+— 下の断片の山と上の意味表現 —
+はリフト（図3）によって結ばれる。各記述は表現の中へリフトされ、そこで検証され、照合され、すべての出典はそこから答えられる。事前のシンボリック知識がオントロジーであり、データが断片の山であり、ハイブリッドがレジストリである。ループは五つのステップから成り、図はそれらを実行順に番号づけている。</p>
+<figure id="_Toc400003"><img src="m3/media/fig_m_lift.png" alt="The pile below and, above it, a cylinder of three strata holding the L1, L2 and L3 figures of the USM; red, gold, blue and orange beams rise from fragments in the pile to the threat, value, security and assurance elements of each level." loading="lazy"><figcaption>図3：②
+リフト：各断片はその対象のレベルまで上昇し、その概念の要素に着地する —
+脅威（赤）はそれが脅かすものに、価値（金）は守られるものに、セキュリティ（青）はそれに対抗するものに、保証（橙）はそれが機能することを証明するものに。異なる出典からのリンクが同じ要素で出会えば、PAEが完成する</figcaption></figure>
+<h1 id="nothing-is-in-the-registry-that-a-source-did-not-put-there">4
+出典が入れたものしかレジストリにはない</h1>
+<p>これがこの方法を誠実にする性質であり、三つの帰結を持つ。</p>
+<p>PAEとは出典を持つ主張である。すべての原則的なPAEは、その背後にある記述の識別子、それらの記述の文言、各出典が明示した概念、そして派生PAEの場合には、それが特殊化したPAEと派生の日付を保持する。来歴が著者の意見であるPAEは存在しない。どの出典も名指さないセキュリティドメインでモデルが保証行為を必要とするとき、モデルは要求事項を発明しない。山が実際に含む汎用的な要求事項
+— <em>内部統制の運用有効性を定期的に評価またはテストする</em> —
+を特殊化し、そうしたことを記録する。この発見は、PAEと同じく山についての事実である。いくつかのセキュリティドメインは、フレームワークによってその一文だけを通じて検証されているのである。</p>
+<p>収束は証跡であって、重複ではない。複数の出典が同じ原子的要求事項に分離されるとき、レジストリはそれを複数回保持しない。一度だけ保持し、出典ごとに一つの来歴リンクを付ける。リンクの数が、その点の独立した観察の数である。多くの出典に見られるPAEはよく確立されている。一つの出典にしか見られないPAEは、新しい出典が最も景色を変える場所である。脅威ライブラリだけに見られるPAEは、攻撃者が行うと知られていることについてフレームワークが沈黙している場所である。</p>
+<p>断片の山に供給すればレジストリは成長し、その成長は測定できる。出典を加えることは、他のどれも要求しなかったがその出典が要求するPAEを加えることであり、それだけである。規模の順に加えられた出典は飽和曲線を描く。最初の数個がレジストリの大半を築き、後のものほど追加は少なくなり、曲線は山が自らに収束していく様である。それは二つのことを同時に語る。セキュリティが何を要求するかについてフレームワークはおおむね一致していること、そしてそれらは完成していないこと
+—
+それぞれがなお他にない要求事項をもたらし、新しい種類の出典は、なじみのある種類の出典より多くをもたらす。</p>
+<h1 id="what-complete-means">5 「完全」とは何を意味するか</h1>
+<p>この取り組みの目的は完全性であるが、その語は追求する前に分離されなければならない。それは三つの異なる性質を、三つの異なるテストとともに指しているからである（表1）。</p>
+<table>
+<caption>表1：「完全か」という問いが含む三つの問いと、それぞれへの答え方</caption>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 35%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>何の完全性か</th>
+<th>それが意味すること</th>
+<th>どうテストするか</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>オントロジー（表現力）</td>
+<td>誰が書くどんな保護的な記述も居場所を見つける。四つの概念、一つのレベル、一つのセキュリティドメインのステージ、エッジごとに一つの関係。</td>
+<td>壊そうと試みることによって。あらゆる種類のあらゆる出典のあらゆる記述が分離または照合される。居場所を見つけない保護的な記述があれば反例となる。何も保護しない記述
+— 適用除外、定義、執行条項 —
+はPAEなしで記録される。山が抵抗するところではモデルが鉄則によって変えられ、記述は捨てられない。適合の証跡であって、証明ではない。</td>
+</tr>
+<tr class="even">
+<td>レジストリ（網羅性）</td>
+<td>世界のセキュリティ知識に存在するすべての要求事項が原則的なPAEを持つ。</td>
+<td>証明はできず、測定できるだけである。レジストリは山が含むものを含むからである。尺度は飽和、すなわち各新出典が他のどれも要求しなかったものを何だけ加えるかである。各新出典がそれ自体テストであり、その新規性が結果である。</td>
+</tr>
+<tr class="odd">
+<td>保護（一つの組織）</td>
+<td>この組織のすべての価値要素が、適用されるすべての脅威について、検証済みの保証を持つPAEを持つ。</td>
+<td>環境が読み込まれた後、実際の層で、セキュリティドメインごと、ステージごとに計算される。レジストリの性質ではない。レジストリは、それを計算支えるものである。</td>
+</tr>
+</tbody>
+</table>
+<p>第一はオントロジーの完全性である。あらゆる保護的な記述がそれで書けること。これは表現力についての主張であり、証明ではなく論証される。その論証は、保護的な記述はそれが名指す各事物に四つの役割のいずれか
+— 危険にさらされる、脅かす、応える、検証する —
+を割り当てるのであり、したがって四つの概念で足りるというものである。テストは、山をモデルに投げ込み、居場所のない記述が現れるかを見ることである。四種類の出典は一つも生み出していない。代わりに生まれたのは一握りの緊張であり、モデルはそれらをルールの変更によって解消し、記述を捨てることでは決して解消しなかった。そして鉄則が落ち着いてきたこと
+— 最後の三つは新たな戦線を開くのではなく保護システムの対称性を完成させた
+—
+が、オントロジーもまた収束しつつあることを示す、入手しうる最良の証跡である。反例があるとすれば、四つの概念のどれも担えない役割を満たす保護的な記述である。著者はそれを歓迎する。</p>
+<p>第二はレジストリの完全性である。存在するすべての要求事項を保持していること。これは、本書がずっと巡ってきた単純な理由から証明できない。レジストリは山が保持するものを保持する。測定できるだけであり、その尺度は飽和曲線である。レジストリをより完全にしたい読者は、それを編集するのではなく、供給する。三種類の供給は異なる収穫をもたらす。なじみのある種類の新しい内部統制カタログや規制は、大半が既存のPAEに収束し、少数を加える。山に欠けている種類の出典は列を加える。第二の脅威ライブラリは赤のセルを埋め、保証標準は橙のセルを埋め、堅牢性テストの方法は、現在は脅威ライブラリだけが供給している迂回テストを埋める。そしてセキュリティドメインがまだ追っていない主題
+— プライバシー、AIシステム、運用技術 —
+についての出典はステージまたはセキュリティドメインを加える。これはオントロジーの変更であり、レジストリが自ら行うマージではなく、著者が鉄則するものである。</p>
+<p>第三は組織の保護の完全性であり、これはレジストリの性質ではまったくない。それは実際の層で計算される。組織自身のシステムが読み込まれ、適用される各種類のPAEが実際の内部統制と実際のテストを持つ実際のPAEになったときである。レジストリの貢献は、その計算を支えることである。すべての要求事項が一つの居場所を持つため、網羅性とは検証済みの保証を持つセルの数であり、セキュリティドメインごと、ステージごとに数えられる。ギャップとは、誰も書かなかった一文ではなく、空のセルである。</p>
+<p>グリッドが三つすべてに加えるのは、穴が数えられるということである。欠けている脅威の列、欠けている堅牢性テスト、どの出典も名指しで検証しないセキュリティドメイン、一つの角度からしか見られていない要求事項は、正規化の前には疑念であり、後には数である
+—
+方法ではなくその日のレジストリに属する数であり、レジストリが報告する数である。</p>
+<h1 id="feeding-the-pile">6 断片の山に供給する</h1>
+<p>この方法は、山が成長することを前提に設計されている。新しい出典は、宣言された観察プロファイル
+— どの概念を明示できるか、内部統制の種類をラベル付けするか —
+とともに入り、リフトは何を推定すべきかを知る。その記述はリフトされ、検証され、前の出典が出会ったものより大きなレジストリに対して照合される。到着の順序がどうであれ、レジストリは同じ場所に落ち着く。原則的な文言は到着順ではなく出典の優先順位によって固定されるからである。</p>
+<p>三つのシグナルが、新しい出典の価値を著者に告げる。その<em>新規性</em>は、他のどれも要求しなかったのにその出典が加えたPAEの数である。その<em>収束</em>は、それが確認した既存PAEの数であり、以前は単一出典だったものほど価値が高い。その<em>緊張</em>は、レビューで提起した例外
+— 鉄則なしにはモデルが配置できなかった記述 —
+の数であり、緊張の高い出典は、書き方が悪いか、モデルがまだ知らないことを告げているかのどちらかである。保証行為はそのようにして見出された。検知的に分類された監査・テスト要求事項の一群であり、ポリシー行為との非対称性を無視できなかったのである。</p>
+<p>いくつかのリフトを経て、この過程は再利用可能になり、今は文書化されている。最初の決定はリフトの種類である。レジストリにない要求事項を出典が述べるなら<em>分離</em>、レジストリが保持するものを言い直しているなら<em>照合</em>、他の出典が要求するものをどう評価するかを述べるなら<em>証跡レイヤー</em>
+—
+既存のPAEに保証を明示し、何も加えない。照合された割合がそれを決める。なじみのある種類の広い標準は大半が照合され、ニッチな技術標準は大半が照合されず、したがって分離リフトとなる。すべての照合は高・中・低で採点され、再集計される前に何も報告されない。照合と証跡レイヤーの出典はPAEを観察するのではなく確認するものであり、だからこそ収束は分離された出典だけを数える。</p>
+<p>著者が行わないのは、欠けているように見えるからという理由でPAEを書くことである。どの出典も述べない要求事項は最も近いものから派生され、派生と印され、出典がそれを自らの言葉で述べるまで、目に見えるギャップのままである。</p>
+<h1 id="observations-and-conclusions">7 所見と結論</h1>
+<ol type="1">
+<li><p>断片の山が入力であり、唯一の入力である。すべての原則的なPAEは出典の記述に、派生PAEはそれが特殊化したPAEに遡る。レジストリの中に、セキュリティが何を要求すべきかについての著者の意見はない。</p></li>
+<li><p>四つの概念は、あらゆる保護的な記述に居場所を与える。居場所を見つけない記述は何も保護しない。山が抵抗するところでは、モデルが鉄則によって変わるのであって、記述が回避策によって変わることは決してない。</p></li>
+<li><p>この過程はニューロシンボリックである。どちらの半分も単独では足りないからである。言語モデルが構造を提案し、オントロジーのルールが検証し、配置し、拒み、レジストリが何が新しいかを決め、著者がモデルについて鉄則する。</p></li>
+<li><p>収束は証跡である。多くの出典に見られる要求事項は、多くの来歴リンクを持つ一つのPAEであり、リンクはそれがどれほど確立されているかの尺度である。</p></li>
+<li><p>レジストリは供給によって成長し、その成長は測定できる。各出典はそれだけが要求するPAEを加え、新しい種類の出典は列を、新しい主題はセキュリティドメインを加える。</p></li>
+<li><p>完全性は三つの問いである。オントロジーの完全性は論証されテストされるが、証明はされない。レジストリの完全性は飽和によって測定され、山によって限界づけられる。組織の完全性は実際の層で計算される。</p></li>
+<li><p>穴は数えられる。いくつのPAEが脅威を明示するか、いくつが堅牢性テストを持つか、どのセキュリティドメインが汎用的にしか検証されていないか
+—
+それぞれグリッドから読み取れ、それぞれが次に供給すべき出典の種類を名指す。</p></li>
+<li><p>この方法は、実行可能な水準まで仕様化されている。スキーマは閉じており、各出典は何を明示できるかを宣言し、原則的な文言は優先順位によって固定され、著者はモデルを変えるものについてだけ鉄則する。他のすべてのステップは機械的である。</p></li>
+<li><p>すべての要求事項は居場所を見つける。そして、すべての空の居場所は、まだ誰も書いていない要求事項である。</p></li>
+</ol>
+<p>次の論文。<em>USM 4
+フレームワークの断片からセキュリティドメインとPAEへ</em>は、フレームワークの断片から主題へ、セキュリティドメインへ、その中のPAEへと至る論証を全体として示し、ドメインがなぜ取り込まれたものによって限界づけられるかを示す。</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Garcez, A. d’Avila and Lamb, L. C., Neurosymbolic AI:
+the 3rd wave, Artificial Intelligence Review 56 (2023).
+https://doi.org/10.1007/s10462-023-10448-w<a href="#fnref2"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

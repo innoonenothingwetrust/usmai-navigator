@@ -1,0 +1,523 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 4 From Framework Fragments to Security Domains and PAEs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4",Georgia,"Times New Roman",serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m4/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m4/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">White paper 4 of 4</p>
+<h1 class="title">USM 4 From Framework Fragments to Security Domains and PAEs</h1>
+<p class="slogan"><u>One</u> Model, <u>All</u> Matters Cybersecurity</p>
+<p class="by">Jacques Remi Francoeur · First edition, November 2026</p>
+<p class="pdf"><a href="USM_4_From_Framework_Fragments_to_Security_Domains_and_PAEs.pdf" target="_blank" rel="noopener">Open the PDF edition</a></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li class="h1"><a href="#preface">1 Preface</a></li><li class="h1"><a href="#the-model-in-one-page">2 The model in one page</a></li><li class="h1"><a href="#what-is-ingested-is-fragments">3 What is ingested is fragments</a></li><li class="h1"><a href="#from-fragments-to-subjects">4 From fragments to subjects</a></li><li class="h1"><a href="#from-subjects-to-security-domains">5 From subjects to security domains</a></li><li class="h1"><a href="#from-domains-to-paes">6 From domains to PAEs</a></li><li class="h1"><a href="#why-the-domains-are-limited-by-what-is-ingested">7 Why the domains are limited by what is ingested</a></li><li class="h1"><a href="#conclusions">8 Conclusions</a></li></ol></nav>
+</header>
+<h1 id="preface">1 Preface</h1>
+<p><strong>Where do security domains come from?</strong></p>
+<p>Every framework divides security into domains of its own — functions,
+families, clauses, assessment factors, tactics — and no two divide it
+the same way. A practitioner who works across frameworks learns each
+division and reconciles them by hand. The Unified Security Model (USM)
+does not add another division. Its security domains are not chosen; they
+are what the frameworks’ statements become when every statement is
+placed in one model and ordered by the one loop that produces
+protection. This paper gives that argument in full: what a framework
+statement is, what it becomes when it is lifted into the model, how
+statements about one subject line up into a security domain, how the
+statements within one stage complete into Protection Assurance
+Expressions (PAEs), and why the domains and their PAEs can hold only
+what the sources put into them. The model is stated in full in USM 1 and
+the security domains in USM 2; §2 restates what this argument needs of
+them.</p>
+<p><strong>Fragments → subjects → security domains → PAEs. The limit is
+the pile.</strong></p>
+<p><strong>A four-paper series.</strong> <em>USM 1 The Unified Security
+Model &amp; its Protection Assurance Expressions</em> states the model —
+four notions, five actors, three levels, the canonical relationships —
+and its unit of expression, the PAE; <em>USM 2 Security Domains</em>
+organizes PAEs into security domains, canonical security chains each
+following one subject through the Protection System loop; <em>USM 3
+Normalization of Security Frameworks</em> explains how a source
+statement becomes a canonical PAE, why the method is neurosymbolic, and
+what completeness can mean; <em>USM 4 From Framework Fragments to
+Security Domains and PAEs</em> (this paper) gives the argument in full —
+from framework fragments to subjects, to security domains and to the
+PAEs within them — and why the domains are bounded by what is ingested.
+The papers depend on one another: the security domains are built from
+the model, the method projects every source onto the security domains,
+and the fourth paper shows why that projection can hold only what the
+sources put into it. Each can be read alone, with the others as
+reference.</p>
+<h1 id="the-model-in-one-page">2 The model in one
+page</h1>
+<p>The USM expresses any cybersecurity statement with four notions —
+<strong><span class="n-value">Value</span></strong>, what is created, stored and
+transferred; <strong><span class="n-risk">Risk</span></strong>, what threatens it;
+<strong><span class="n-security">Security</span></strong>, what protects it;
+<strong><span class="n-assurance">Assurance</span></strong>, confidence that it is
+protected — carried by five actors: the <strong><span class="n-value">Digital
+System</span></strong>, the <strong><span class="n-risk">Threat Vector</span></strong>, the
+<strong><span class="n-security">Security Policy</span></strong>, the
+<strong><span class="n-security">Security System</span></strong> and the
+<strong><span class="n-assurance">Assurance Program</span></strong>. Each actor has
+imprinted behaviours toward the others, expressed as numbered
+relationships (Figure 1).</p>
+<figure id="_Toc400001"><img src="m4/media/fig_l1.png"
+alt="The five USM actors at the system level and their relationships 1, 2.1, 2.2, 3.1, 3.2, 3.6, 3.7, 3.8, 4.1 and 4.2." loading="lazy"><figcaption>Figure 1: The Unified Security Model at the system level: five actors and their numbered relationships; the three actors on the right form the Protection System</figcaption></figure>
+<p>The three actors on the right form one system, the <strong>Protection
+System</strong>, the mirror of the Digital System. Its loop is the
+engine of the whole security side: the policy <strong>directs</strong>
+(3.1 protects value, 3.2 resources the security system), the security
+system <strong>delivers</strong> (3.6 secures, 3.8 detects, 3.9
+corrects), the assurance program <strong>verifies</strong> (4.1
+validates) and <strong>asserts</strong> the result to the policy (4.2).
+What leaves the boundary is protection, as what leaves the Digital
+System is value. Security delivered is not protection received: a
+control that no policy mandates is unresourced effort, a control that
+nobody verifies is a claim.</p>
+<p>The model is read at three resolutions. At <strong>L1</strong> the
+five actors appear once. At <strong>L2</strong> the Digital System and
+the Security System open into people, process and asset; at
+<strong>L3</strong> each asset opens into its code, data and hardware.
+The relationship numbers do not change with the level, which is what
+makes aggregation and decomposition mechanical (Figure 2).</p>
+<figure id="_Toc400002"><img src="m4/media/fig_levels.png"
+alt="The three PAE levels side by side with aggregation upward and decomposition downward." loading="lazy"><figcaption>Figure 2: One model at three resolutions: L1 System, L2 People · process · asset, L3 Code · data · hardware</figcaption></figure>
+<p>The unit of expression is the <strong>Protection Assurance Expression
+(PAE)</strong>: one target, one threat, one security element and one
+assurance, written in the four notions at the level of its target. A PAE
+is the smallest statement that carries the whole loop for one thing:
+what is at stake, what endangers it, what answers the threat, and how
+one would know the answer works. A statement that fills fewer than the
+four roles is not a PAE; it is a fragment of one.</p>
+<h1 id="what-is-ingested-is-fragments">3 What is ingested is
+fragments</h1>
+<p>Cybersecurity knowledge is written in control catalogues,
+regulations, supervisory guidelines, examination handbooks and threat
+libraries, by different bodies for different readers, each with its own
+vocabulary, structure and scope. Read with the four notions in mind,
+every one of them turns out to see a requirement from one side (Table
+1). A control catalogue says what to protect and how: value and
+security. An examination handbook says what to protect and what the
+examiner tests: value and assurance. A threat library says what the
+attacker does, what stops it and how to emulate it: risk, security and
+assurance. No kind of document states all four notions, and so no
+statement in any of them is a whole PAE.</p>
+<table id="_Toc500001">
+<caption>Table 1: What each kind of document states, and what it leaves to be inferred</caption>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Kind of document</strong></th>
+<th><strong>States</strong></th>
+<th><strong>Leaves unstated</strong></th>
+<th><strong>A typical statement</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Control catalogue, regulation</td>
+<td><strong><span class="n-value">Value</span></strong> ·
+<strong><span class="n-security">Security</span></strong></td>
+<td><strong><span class="n-risk">Risk</span></strong> ·
+<strong><span class="n-assurance">Assurance</span></strong></td>
+<td>“Scan systems for vulnerabilities regularly.” What to protect and
+how; the threat is the absence of the control, restated; the proof is
+not named.</td>
+</tr>
+<tr class="even">
+<td>Examination handbook, assessment procedure</td>
+<td><strong><span class="n-value">Value</span></strong> ·
+<strong><span class="n-assurance">Assurance</span></strong></td>
+<td><strong><span class="n-risk">Risk</span></strong> ·
+<strong><span class="n-security">Security</span></strong></td>
+<td>“Determine whether scans are performed and findings tracked.” What
+to protect and what the examiner tests; the control is implied by the
+test.</td>
+</tr>
+<tr class="odd">
+<td>Threat library</td>
+<td><strong><span class="n-risk">Risk</span></strong> ·
+<strong><span class="n-security">Security</span></strong> ·
+<strong><span class="n-assurance">Assurance</span></strong></td>
+<td><strong><span class="n-value">Value</span></strong></td>
+<td>“Adversaries exploit public-facing applications; mitigate by
+patching; emulate the technique to test.” What the attacker does, what
+stops it, how to prove it; the value at stake is generic.</td>
+</tr>
+</tbody>
+</table>
+<p>That is the first premise, and it is a fact about documents rather
+than about the model: a catalogue is written to tell an organization
+what to do, not what it is defending against; a handbook is written to
+tell an examiner what to look for, not what control produces it. Each
+statement is therefore a <strong>fragment</strong> — one, two or three
+links of a four-link chain — and the pile of all sources is a pile of
+fragments (Figure 3). The fragments cluster by source, because sources
+do not share a vocabulary; and no fragment carries all four links,
+because no source states all four notions.</p>
+<figure id="_Toc400003"><img src="m4/media/fig_m_pile.png"
+alt="The pile of fragments: a grey terrain with twenty-one named source documents, each the centre of a cluster of hundreds of small chain fragments coloured gold, red, blue or orange for the notions the statement states, never all four." loading="lazy"><figcaption>Figure 3: The pile of fragments: each source a cluster, each statement a fragment of one, two or three links — never four</figcaption></figure>
+<p>The pile is the input and the only input. Nothing in what follows
+adds knowledge to it; the lift, the domains and the PAEs are ways of
+arranging it so that what it contains becomes visible, and what it lacks
+becomes visible too.</p>
+<h1 id="from-fragments-to-subjects">4 From fragments to
+subjects</h1>
+<p>A fragment is lifted into the model by reading which of the four
+roles it fills and placing each on the element it names, at the level of
+that element: a control that patches servers lands its security on the
+security process and its value on the technology asset at L2; a
+technique that exploits a library lands its threat on the code component
+at L3; a policy that approves the program lands on the system as a whole
+at L1. The lift is drawn in Figure 4: fragments rise from the pile to
+the level of their target, and each link lands on the element of its
+notion — a <strong><span class="n-risk">threat</span></strong> on what it threatens, a
+<strong><span class="n-value">value</span></strong> on what is protected, a
+<strong><span class="n-security">security</span></strong> on what counters it, an
+<strong><span class="n-assurance">assurance</span></strong> on what proves it works.</p>
+<figure id="_Toc400004"><img src="m4/media/fig_m_lift.png"
+alt="The pile below and, above it, a cylinder of three strata holding the L1, L2 and L3 figures of the USM; red, gold, blue and orange beams rise from fragments in the pile to the threat, value, security and assurance elements of each level." loading="lazy"><figcaption>Figure 4: The lift: each fragment rises to the level of its target and lands on the element of its notion</figcaption></figure>
+<p>Once lifted, fragments share something they did not share in the
+pile. Every fragment, to say anything protective at all, must name the
+<strong>subject</strong> it is about — a vulnerability, a backup, an
+identity, a change, an incident — because the subject is the thing whose
+state the statement changes or observes. A catalogue’s “scan for
+vulnerabilities”, a handbook’s “determine whether scans are performed”
+and a threat library’s “adversaries exploit unpatched software” use
+three vocabularies and one subject. In the model they land on the same
+targets and the same threats, and so they cluster by subject, whatever
+source they came from. The subject is the first coordinate the fragments
+share, and it is the coordinate the domains are built on.</p>
+<h1 id="from-subjects-to-security-domains">5 From subjects to
+security domains</h1>
+<p>Fragments about one subject do not all do the same thing to it. Some
+make the capability exist — a policy, a standard, a role, a tool. Some
+find the subject — an inventory, a scan, a disclosure channel. Some
+judge it — an analysis, a rating, a priority. Some act on it — a patch,
+a mitigation, an accepted risk. Some prove the outcome — a validation, a
+measurement, a report. These are not five kinds of statement chosen by
+the author; they are the Protection System’s loop applied to one
+subject: Establish is the policy directing, Identify, Assess and Act are
+the security system delivering, Verify is the assurance program
+verifying. Ordered by the loop, the fragments about one subject fall
+into <strong>causally ordered stages</strong>, each the condition of the
+next: nothing can be assessed that has not been found, nothing treated
+that has not been assessed, nothing verified that has not been
+treated.</p>
+<p>That ordered set is a <strong>canonical security chain</strong>, and
+the chain is the <strong>security domain</strong>: one subject, the five
+pattern steps, as many stages as the subject needs. The domain is the
+name of the program an organization runs; the chain is its shape. Figure
+5 shows one: Attack Surface &amp; Vulnerability Management follows a
+weakness or exposure through seven stages, two of them under Identify
+(the capability to find, then the finding) and two under Assess (the
+analysis, then the priority). Where a stage hands the subject to another
+domain — a found vulnerability to Configuration &amp; Change to be fixed
+— the hand-off is a relationship between the two domains, not a stage in
+either.</p>
+<figure id="_Toc400005"><img src="m4/media/fig_vmchain.png"
+alt="The seven stages of the Attack Surface and Vulnerability Management security domain with pattern steps and PAE counts." loading="lazy"><figcaption>Figure 5: A security domain: Attack Surface &amp; Vulnerability Management, its seven stages under the five pattern steps, with a hand-off to Configuration &amp; Change</figcaption></figure>
+<p>Four rules keep a domain canonical: it follows one subject; every PAE
+sits in exactly one stage; alternatives are not stages — patching,
+mitigating, reducing exposure and accepting the risk are four ways to
+treat a vulnerability, not four stages; and hand-offs are relationships,
+not stages. Under those rules the domain is not designed; it is
+<strong>found</strong>. Give the lift a new body of fragments about a
+subject no domain follows and the fragments will fall into stages of
+their own; that is how a domain is born, and it is the only way one
+is.</p>
+<table id="_Toc500002">
+<caption>Table 2: One security domain opened: Attack Surface &amp; Vulnerability Management, its stages and example PAEs</caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 14%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Stage</strong></th>
+<th><strong>Step</strong></th>
+<th><strong>Example canonical PAEs</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VM-0 Establish</td>
+<td>Establish</td>
+<td>PAE-VM-0015 Establish and maintain capabilities for ongoing
+vulnerability management · PAE-VM-0010 Define standards and procedures
+for prioritizing vulnerability and penetration-test findings</td>
+</tr>
+<tr class="even">
+<td>VM-1 Identify</td>
+<td>Identify</td>
+<td>PAE-VM-0044 Define the breadth and depth of vulnerability scanning
+coverage · PAE-VM-0076 Receive vulnerability disclosures from sharing
+forums, third parties and internal sources</td>
+</tr>
+<tr class="odd">
+<td>VM-2 Discover</td>
+<td>Identify</td>
+<td>PAE-VM-0082 Perform automated vulnerability scans of externally
+exposed assets at least monthly · PAE-VM-0030 Perform systematic
+vulnerability scans or reviews</td>
+</tr>
+<tr class="even">
+<td>VM-3 Assess</td>
+<td>Assess</td>
+<td>PAE-VM-0043 Correlate scan output to detect multi-vulnerability and
+multi-hop attack vectors · PAE-VM-0078 Determine the validity of
+disclosed vulnerabilities</td>
+</tr>
+<tr class="odd">
+<td>VM-4 Prioritize</td>
+<td>Assess</td>
+<td>PAE-VM-0033 Prioritize issues identified through vulnerability
+scanning or penetration testing · PAE-VM-0111 Prioritize and track
+missing patches across all environments</td>
+</tr>
+<tr class="even">
+<td>VM-5 Treat</td>
+<td>Act</td>
+<td>PAE-VM-0001 Apply patches within risk- and criticality-based target
+time frames · PAE-VM-0018 Formally accept the risk of a vulnerability
+when mitigation is not selected · PAE-VM-0032 Prioritize and remediate
+emergency or zero-day vulnerabilities</td>
+</tr>
+<tr class="odd">
+<td>VM-6 Verify</td>
+<td>Verify</td>
+<td>PAE-VM-0101 Validate that remediated vulnerabilities are fully
+addressed · PAE-VM-0071 Measure the time between flaw identification and
+flaw remediation</td>
+</tr>
+</tbody>
+</table>
+<h1 id="from-domains-to-paes">6 From domains to
+PAEs</h1>
+<p>Within one stage of one domain, the fragments complete one another.
+Fragments that state the same atomic requirement — the catalogue’s “scan
+monthly”, the regulation’s “scan at a risk-based frequency”, the
+handbook’s “determine whether scans are performed” — merge into one
+expression, and what one source left unstated another supplies: the
+catalogue’s control meets the handbook’s test and the threat library’s
+adversary. The result is a <strong>PAE</strong>: one target, one threat,
+one security element, one assurance, at one level, in one stage of one
+domain. Its provenance is the fragments that completed it, each kept in
+its own words, so that the PAE can answer every source that states it.
+Figure 6 draws a domain as what it then is: the five steps across, PAEs
+down, each PAE the four notions linked.</p>
+<figure id="_Toc400006"><img src="m4/media/fig_chaingrid.png"
+alt="Five pattern steps across and, under each, PAEs drawn as four linked icons: a security domain is a grid, stages across and PAEs down." loading="lazy"><figcaption>Figure 6: A security domain as a grid: pattern steps across, PAEs down, each PAE the four notions linked — target, threat, security, assurance</figcaption></figure>
+<p>Table 3 completes two PAEs of the same domain. They share a target
+class and a threat class and differ in one thing that the model makes
+visible: <strong>where the security element connects</strong>. Patching
+connects to the threatened asset before the threat has acted, so it is
+preventive and secures the asset (3.6). Scanning connects to the threat
+itself — it detects an exploit path, it does not shield the asset — so
+it is detective and points at the threat (3.8). The same reading gives
+the other kinds: a corrective control connects to the damaged element
+after the threat (3.9); a policy act is the policy at work (3.1, 3.2);
+an assurance act is the assurance program at work (4.1). The kind of
+control is not a label a source attaches; it is a consequence of where
+the fragment lands.</p>
+<table id="_Toc500003">
+<caption>Table 3: Two PAEs of the same domain, completed: one preventive, one detective</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 41%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><strong>PAE-VM-0001 Apply patches within risk-based time
+frames</strong></th>
+<th><strong>PAE-VM-0082 Scan externally exposed assets at least
+monthly</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Place</strong></td>
+<td>VM-5 Treat (Act). Level L2; value side (V*).</td>
+<td>VM-2 Discover (Identify). Level L2; value side (V*).</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-value">Target</span></strong></td>
+<td>The technology asset (<span class="n-value">VA</span>) that carries a known
+vulnerability.</td>
+<td>The externally exposed technology asset (<span class="n-value">VA</span>).</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-risk">Threat</span></strong></td>
+<td>Exploitation of the known vulnerability by an adversary;
+<span class="n-risk">2.1</span> threatens <span class="n-value">VA</span>.</td>
+<td>Exploitation of an undiscovered vulnerability by an adversary;
+<span class="n-risk">2.1</span> threatens <span class="n-value">VA</span>.</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">Security</span></strong></td>
+<td>The patching process, preventive: <span class="n-security">3.6</span> secures
+<span class="n-value">VA</span>. The process, not the patch, is the security
+element.</td>
+<td>The scanning process, detective: <span class="n-security">3.8.1</span> detects the
+threat to <span class="n-value">VA</span>. It points at the threat, not at the
+asset.</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-assurance">Assurance</span></strong></td>
+<td>Verification that patches are installed within the target time
+(<span class="n-assurance">4.1</span>): examination of patch records, interview,
+test.</td>
+<td>Verification that scans run at the stated frequency and cover the
+exposed assets (<span class="n-assurance">4.1</span>): examination of scan records.</td>
+</tr>
+<tr class="even">
+<td><strong>Completed by</strong></td>
+<td>A catalogue states the control; an examination handbook states the
+test; the threat is inferred from the control and marked as such.</td>
+<td>A catalogue states the control; a threat library states the
+adversary and the technique; the handbook states the test.</td>
+</tr>
+</tbody>
+</table>
+<p>The example also shows what completion does and does not do.
+PAE-VM-0001’s threat is not stated by any source behind it; it is
+inferred from the control — a patch exists to close an exploit — and the
+registry marks it as inferred. PAE-VM-0082’s threat is stated, because a
+threat library speaks of it. Both PAEs are complete as expressions; only
+one is complete as an observation. The distinction is kept, and it is
+the hinge of the next section.</p>
+<h1 id="why-the-domains-are-limited-by-what-is-ingested">7 Why
+the domains are limited by what is ingested</h1>
+<p>Everything above is a rearrangement of the pile. It follows that the
+domains, their stages and their PAEs are bounded by the pile in three
+ways:</p>
+<ul>
+<li><p><strong>Subjects.</strong> The domains hold only the subjects the
+sources write about. A subject no source follows has no domain, however
+much it matters; the first source to write about it brings the domain
+with it.</p></li>
+<li><p><strong>Stages.</strong> Within a domain, the stages hold only
+the steps the sources take. A domain whose sources never verify has a
+thin Verify stage, and the thinness is a fact about the sources, not a
+judgement that verification is unnecessary. Where no source verifies a
+domain by name, the registry carries a derived assurance PAE,
+specialized from the one generic requirement the pile does contain and
+marked as derived, so that the gap stays visible rather than being
+filled by the author’s opinion.</p></li>
+<li><p><strong>Notions.</strong> Within a PAE, the notions hold only
+what some source stated. What no source states can be inferred and
+marked as such — a catalogue’s threat from its control, a handbook’s
+control from its test — but it cannot be observed. A PAE whose threat is
+inferred is a hypothesis in that column; a PAE stated in all four
+notions is where three kinds of document happened to meet on one
+requirement.</p></li>
+</ul>
+<p>The limit is therefore not a weakness of the method but its honesty.
+Nothing is in the registry that a source did not put there; nothing
+leaves it that cannot be traced to a statement. A domain with a thin
+Verify stage, a PAE whose threat is inferred, a subject with no domain
+at all — each is a fact about the pile, made countable, and each names
+the kind of source that would change it: a threat library for the
+inferred threats, an assurance standard for the inferred proofs, a new
+body of practice for the missing subject. The representation is complete
+to the extent that the pile is, and feeding the pile is the only way to
+make it more so.</p>
+<h1 id="conclusions">8 Conclusions</h1>
+<ol type="1">
+<li><p><strong>A framework statement is a fragment of a PAE, not a
+PAE.</strong> Each kind of document states some of the four notions and
+never all; the pile is a pile of fragments.</p></li>
+<li><p><strong>Lifted into the model, fragments cluster by
+subject.</strong> The subject is the one thing every protective
+statement must name, and it is the coordinate the domains are built
+on.</p></li>
+<li><p><strong>A subject followed through the Protection System’s loop
+is a security domain.</strong> Its stages are causally ordered because
+the loop is; the domain is found, not designed.</p></li>
+<li><p><strong>A PAE is what the fragments of one stage
+complete.</strong> One target, one threat, one security element, one
+assurance; its kind of control is where its security element
+connects.</p></li>
+<li><p><strong>The domains and their PAEs are bounded by the
+pile.</strong> Subjects, stages and notions hold only what the sources
+put there; what is inferred is marked, and what is missing is countable.
+Nothing is in the registry that a source did not put there.</p></li>
+</ol>
+<p><strong>The series.</strong> USM 1 stated the model and the PAE, USM
+2 the security domains, USM 3 the method that puts every source onto
+them, and this paper why the domains and their PAEs are bounded by the
+pile. The registry continues from here.</p>
+<p>This work is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License<a href="#fn1"
+class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>.</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

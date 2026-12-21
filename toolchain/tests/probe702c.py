@@ -1,0 +1,27 @@
+import sys, json, re, os; sys.path.insert(0, '/home/claude/tests')
+from seats import *
+with sync_playwright() as p:
+    R = Room(p); pg = R.seat('trainer', owner=True, uid='u_owner', w=1440, h=900)
+    mode = lambda m: (pg.evaluate("(b)=>document.getElementById(b).click()", {'x': 'm-chains', 't': 'm-threats', 'g': 'm-graph', 'w': 'm-work', 'th': 'm-theory'}[m]), pg.wait_for_timeout(700))
+    mode('t')
+    pg.click('#q'); pg.fill('#q', ''); pg.keyboard.type('encryption', delay=12); pg.wait_for_timeout(500); pg.keyboard.press('Enter'); pg.wait_for_timeout(1200)
+    first = pg.evaluate("(()=>{const r=document.querySelector('#detail .reg .th[data-open]'); const id=r.dataset.open; r.click(); return id})()"); pg.wait_for_timeout(1000)
+    print('first', first)
+    print(pg.evaluate("(()=>{const d=document.getElementById('detail'); const out=[]; for(const e of d.querySelectorAll('*')){ const t=(e.childNodes.length===1&&e.firstChild.nodeType===3)?e.textContent.trim():''; if(/\\d+\\s*\\/\\s*\\d+/.test(t)) out.push([e.tagName, e.className, e.id, t, e.parentElement.className]) } return out.slice(0,10)})()"))
+    print(pg.evaluate("(()=>{const d=document.getElementById('detail'); return [...d.querySelectorAll('button')].slice(0,14).map(b=>[b.className, b.title||b.getAttribute('aria-label')||'', b.innerText.trim().slice(0,40), Object.keys(b.dataset).join(',')])})()"))
+    print(pg.evaluate("(()=>{const out=[]; for(const e of document.querySelectorAll('body *')){ const t=(e.childNodes.length===1&&e.firstChild.nodeType===3)?e.textContent.trim():''; if(/^\\d+\\s*\\/\\s*\\d+$/.test(t) && e.offsetParent) out.push([e.tagName, e.className, e.id, t, e.parentElement.className, e.parentElement.id]) } return out.slice(0,10)})()"))
+    # workbench
+    pg.evaluate("(()=>{const b=document.querySelector('#detail [data-go=\"back\"]'); if(b) b.click()})()"); pg.wait_for_timeout(700)
+    def post(sel):
+        pg.evaluate("(s)=>document.querySelector(s).click()", sel); pg.wait_for_timeout(350)
+        pg.evaluate("(()=>{const b=[...document.querySelectorAll('#vpmenu [data-vp]')].find(x=>x.dataset.vp==='new'); b.click()})()"); pg.wait_for_timeout(500)
+    post('#detail .tqsel [data-vpost]')
+    pg.evaluate("(()=>{const b=document.querySelector('#detail [data-clear]'); if(b) b.click()})()"); pg.wait_for_timeout(700)
+    pg.evaluate("(()=>{const b=[...document.querySelectorAll('#detail [data-tqsrc], #detail button')].find(x=>/^Accidental/.test(x.innerText.trim())); if(b) b.click()})()"); pg.wait_for_timeout(900)
+    print('sel', pg.evaluate("(document.querySelector('#detail .tqsel')||{innerText:''}).innerText"))
+    if pg.evaluate("!!document.querySelector('#detail .tqsel [data-vpost]')"): post('#detail .tqsel [data-vpost]')
+    print(pg.evaluate("JSON.parse(localStorage.getItem('usm-wb')).books.map(b=>[b.id,b.title,b.blocks.length])"))
+    mode('w'); pg.wait_for_timeout(900)
+    print(pg.evaluate("(()=>{const out=[]; for(const e of document.querySelectorAll('body *')){ if(!e.offsetParent) continue; const t=e.innerText||''; if(e.children.length<=3 && /^(encryption|Accidental)/.test(t.trim()) ) out.push([e.tagName, e.className, e.id, t.trim().replace(/\\s+/g,' ').slice(0,60), Object.keys(e.dataset).join(','), JSON.stringify(e.dataset).slice(0,80), e.parentElement.className, e.parentElement.id]) } return out.slice(0,14)})()"))
+    print('bht', pg.evaluate("[...document.querySelectorAll('#detail .wb-bht')].map(e=>e.innerText.replace(/\\s+/g,' ').trim())"))
+    print('title', pg.evaluate("(()=>{const e=document.querySelector('#detail .wb-title, #detail h2, #detail h1'); return e?[e.tagName,e.className,e.innerText.trim().slice(0,80)]:null})()"))

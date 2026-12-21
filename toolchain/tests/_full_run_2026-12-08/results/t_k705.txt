@@ -1,0 +1,44 @@
+build v712 · the list: ✗ Issues · 15 · 15 lines · room to scroll 241 px
+PASS  the test project: 15 places to fix (3 processes with no operator, 12 Value Assets with no component), a list longer than the panel, no line open
+PASS  a click on the line of Asset 09 opens it: "＋ Add Value Code", "＋ Add Value Data", "＋ Add Value Hardware"; it is the only line open
+PASS  NEW · after "＋ Add Value Code" the line of Asset 09 is STILL OPEN, now "is decomposed but has no Value Data and no Value Hardware", with its two buttons left
+PASS  NEW · … at the same place in the panel (within 2 px), in view: the list did not go to the line of the new Value Code
+PASS  NEW · … the other line Asset 09 now has is open too: its person is on the asset ("Move the control to the components", "Only remove the arrow")
+PASS  as before: the new Value Code is selected to be named (the cursor is in its name, the message says "Name it on the right"), and its own line is open with "Controlled by (1.3)"
+PASS  as before: the count: 15 + the person on the asset + the new component = 17
+PASS  NEW · "＋ Add Value Data" is pressed straight away, with no new click on the line; the line is still open ("has no Value Hardware", one button), at the same place
+PASS  NEW · "＋ Add Value Hardware", again with no click on the line: Asset 09 has its three components, one of each, and its line under "Three components" is gone
+PASS  NEW · … the line Asset 09 still has (its person on the asset) is open and in view, with its two buttons
+PASS  NEW · "Move the control to the components", with no click on a line: Admin 09 controls the three components, the arrow to the asset is gone
+PASS  … nothing is left for Asset 09 or its components: 14 places to fix (15 less this asset), and no line is kept open by this rule any more
+PASS  … the whole asset took one click on its line and four on its buttons
+PASS  NEW · the new Value Code is named on the right ("Repository code"): the line of Asset 09 is still open with its two buttons, at the same place
+PASS  NEW · the new Value Code is moved on the canvas (dragged down, next to no icon): the line of Asset 09 is still open
+PASS  a click on ANOTHER line ends it: the line of Asset 03 is open, the lines of Asset 09 are closed, nothing is kept open by the rule
+PASS  "Next issue →" ends it: one issue is open, the one the button goes to, and it is not kept by the rule
+PASS  a click on another icon of the canvas (Step 01, which has no issue) ends it: no line of Asset 09 is open, nothing is kept open by the rule
+PASS  as before: a click on an icon that has an issue (Asset 12) opens its line and the list goes to it
+PASS  NEW · the same with a line in the middle of the panel, the list scrolled part of the way (Asset 02): after "＋ Add Value Code" it is open at the same place (within 2 px)
+PASS  "Deselect" ends it: no line is open
+PASS  Undo (the arrow at the top) after an "＋ Add": the Value Data is taken back, the line reads "has no Value Data and no Value Hardware" again, the list has one place less
+PASS  … and the list works as usual afterwards: the line opens with its two buttons
+PASS  a lowest process with no Value Asset and no operator (Step 03): 16 places to fix, two lines for that icon
+PASS  a click on one of its two lines opens both (as before)
+PASS  NEW · "Enable it with: ＋ a new Value Asset": the asset is placed and selected to be named; the line "no person operating it" of Step 03 is STILL OPEN and in view
+PASS  … "Operated by: Operators": Step 03 has nothing left; no line is kept open by the rule
+PASS  as before: with a Value Asset already on the canvas (Asset 01), Step 03 stays selected and its line "no person operating it" stays open, in view
+PASS  a short list (one place to fix) opens its line by itself, as before
+PASS  an icon that is finished by the action (a component gets its controller): Issues · 0 with the tick, the sentence "No issue in the value model"
+PASS  a frozen model: the button changes nothing and says "Your model is frozen"; the list is as it was
+PASS  free Build (the Build menu), an asset with one of its three components: its line is listed
+PASS  NEW · free Build: after "＋ Add Value Data" the line is still open ("has no Value Hardware", one button), at the same place
+PASS  NEW · full screen of the canvas: after "＋ Add Value Code" the line of Asset 09 is still open with its two buttons
+   Japanese: the line stood at 434 and stands at 434 · list 208 -> 235 of 759 · ✗ VA （Asset 05）は分離されていますが、次がありません：Value Data and no Value Hardware ['＋ 価値データを追加', '＋ 価値ハードウェアを追加']
+PASS  NEW · Japanese: after the first button the line of the asset is still open with its two buttons, at the same place (within 2 px)
+PASS  … its buttons are in Japanese, as when the line is opened by a click (＋ 価値データを追加, ＋ 価値ハードウェアを追加)
+PASS  NEW · the black theme: after "＋ Add Value Code" the line is open at the same place (within 2 px)
+PASS  nothing of it is saved: neither the browser storage of the machine nor the shared storage holds "issPin" or "pend" after the actions of part A
+PASS  no page error
+
+39 of 39 passed
+exit 0

@@ -1,0 +1,22 @@
+PASS A. trainer on the Graph view: each finish is stamped at once, by the trainer's page, without the race board on screen 
+PASS A. the stamps are about 3.5 s apart, as the teams finished 
+PASS A. the trainer comes back: the board shows Team 4, Team 1, Team 2, three different times 
+PASS A. after End: the same order and the scores 5, 4, 3 
+PASS A. no "team clock" mark: every time is the trainer's 
+PASS B. trainer page closed: no stamp can be set (nobody else may set one) 
+PASS B. the trainer reopens the page (any view): the two finishes get each team's own time, in the true order, marked 
+PASS B. the third team finishes with the trainer's page open: stamped by the trainer, not marked 
+PASS B. board: Team 4 and Team 1 carry "team clock", Team 2 does not; order Team 4, Team 1, Team 2 
+PASS C. a member with its own model (2 elements) on the race canvas: the team model is untouched 
+PASS Team window: the Lead line shows the account number in the account column, like the machine lines 
+PASS C. released: the member says "no lead"; the team model and its finish are untouched 
+PASS C. the member takes the lead and opens the race canvas: it holds the team model (9), frozen, with the finish time 
+PASS C. the finish of Team 1 on the board is the same as before the change 
+PASS C. End: Team 4, Team 1, Team 2 
+PASS D. lead laptop of Team 2 dies before COMPLETE; the trainer makes a second laptop the lead: it holds the team model (9) and may call COMPLETE 
+PASS D. it calls COMPLETE: stamped by the trainer (on another view) 
+errs []
+PASS no page error 
+
+18 of 18 passed
+exit 0

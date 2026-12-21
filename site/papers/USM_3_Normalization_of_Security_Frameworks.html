@@ -1,0 +1,431 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 3 Normalization of Security Frameworks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4",Georgia,"Times New Roman",serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m3/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m3/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">White paper 3 of 4</p>
+<h1 class="title">USM 3 Normalization of Security Frameworks</h1>
+<p class="slogan"><u>One</u> Model, <u>All</u> Matters Cybersecurity</p>
+<p class="by">Jacques Remi Francoeur · First edition, November 2026</p>
+<p class="pdf"><a href="USM_3_Normalization_of_Security_Frameworks.pdf" target="_blank" rel="noopener">Open the PDF edition</a></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li class="h1"><a href="#preface">1 Preface</a></li><li class="h1"><a href="#the-pile">2 The pile</a></li><li class="h1"><a href="#the-home">3 The home</a></li><li class="h1"><a href="#nothing-is-in-the-registry-that-a-source-did-not-put-there">4 Nothing is in the registry that a source did not put there</a></li><li class="h1"><a href="#what-complete-means">5 What “complete” means</a></li><li class="h1"><a href="#feeding-the-pile">6 Feeding the pile</a></li><li class="h1"><a href="#observations-and-conclusions">7 Observations and conclusions</a></li></ol></nav>
+</header>
+<h1 id="preface">1 Preface</h1>
+<p><strong>Where does a piece of security knowledge live?</strong></p>
+<p>Cybersecurity knowledge is a pile. Control catalogues, regulations,
+supervisory guidelines, examination handbooks and threat libraries have
+been written over decades by different bodies for different readers,
+each with its own vocabulary, its own structure and its own scope, and
+each revised on its own clock. They overlap without agreeing, they are
+reconciled by hand and pairwise, and no one can say what the pile as a
+whole requires, where it repeats itself, or where it is silent.</p>
+<p>The Unified Security Model (USM) gives every piece of that pile a
+home. Its ontology — four notions, <strong><span class="n-value">Value</span></strong>,
+<strong><span class="n-risk">Risk</span></strong>,
+<strong><span class="n-security">Security</span></strong>,
+<strong><span class="n-assurance">Assurance</span></strong>; five actors; three levels; a
+fixed set of numbered relationships — is small enough to be exhaustive,
+and its unit of expression, the Protection Assurance Expression (PAE),
+is one atomic requirement written in the four notions at one level. This
+paper is the method that puts the pile onto the model: the process by
+which a statement in the pile becomes a canonical PAE, why that process
+is neurosymbolic, what it means that a PAE exists only because something
+in the pile put it there, and what “complete” can and cannot mean for a
+model built this way.</p>
+<p><strong>Every requirement finds a home — and nothing is in the
+registry that a source did not put there.</strong></p>
+<p><strong>A four-paper series.</strong> <em>USM 1 The Unified Security
+Model &amp; its Protection Assurance Expressions</em> states the model —
+four notions, five actors, three levels, the canonical relationships —
+and its unit of expression, the PAE; <em>USM 2 Security Domains</em>
+organizes PAEs into security domains, canonical security chains each
+following one subject through the Protection System loop; <em>USM 3
+Normalization of Security Frameworks</em> (this paper) explains how a
+source statement becomes a canonical PAE, why the method is
+neurosymbolic, and what completeness can mean; <em>USM 4 From Framework
+Fragments to Security Domains and PAEs</em> gives the argument in full —
+from framework fragments to subjects, to security domains and to the
+PAEs within them — and why the domains are bounded by what is ingested.
+The papers depend on one another: the security domains are built from
+the model, the method projects every source onto the security domains,
+and the fourth paper shows why that projection can hold only what the
+sources put into it. Each can be read alone, with the others as
+reference.</p>
+<h1 id="the-pile">2 The pile</h1>
+<p>The sources differ in three ways that matter to normalization, and
+the differences are not noise to be cleaned away: they are the reason
+one representation is needed.</p>
+<ul>
+<li><p><strong>Vocabulary.</strong> The same requirement is a diagnostic
+statement, a control enhancement, an annex control, a safeguard, a
+subcategory, a performance goal, a section, a guideline, an expectation,
+a procedure, a declarative statement or a technique–mitigation pair, and
+is worded differently by every source that states it — the same
+requirement, stated by many sources, reads differently in each.</p></li>
+<li><p><strong>Structure.</strong> Each source groups its statements in
+domains of its own — functions, families, clauses, assessment factors,
+tactics — and the domains mix subjects, properties and scopes in ways
+that do not line up from one source to the next.</p></li>
+<li><p><strong>Observation.</strong> Each kind of document sees a
+requirement from one side. A control catalogue says what to protect and
+how (value and security), unless its assessment companion is lifted with
+it, in which case it states assurance too. An examination handbook says
+what to protect and what the examiner tests (value and assurance). A
+threat library says what the attacker does, what stops it and how to
+emulate it (risk, security, assurance). No source states all four
+notions; a PAE stated in all four is where three kinds of document
+happen to meet on one atomic requirement.</p></li>
+</ul>
+<figure id="_Toc400001"><img src="m3/media/fig_m_pile.png"
+alt="The pile of fragments: a grey terrain with twenty-one named source documents, each the centre of a cluster of hundreds of small chain fragments coloured gold, red, blue or orange for the notions the statement states, never all four." loading="lazy"><figcaption>Figure 1: ① The pile of fragments: the sources spilled out, each fragment one statement drawn as the links of the PAE chain it states — one, two or three, never four — clustered around its source</figcaption></figure>
+<p>Figure 1 draws the pile as it is: a heap of fragments spilled out of
+the sources, each fragment one statement drawn as the links of the PAE
+chain it states, clustered around the source that wrote it. The clusters
+do not touch, because the sources do not share a vocabulary; no fragment
+carries all four links, because no source states all four notions: every
+statement is an incomplete PAE. The third difference is the one that
+makes the pile look like a set of photographs of one object taken from
+different angles. A single photograph is a partial view; several,
+registered to one coordinate system, reconstruct the object. The
+coordinate system is the ontology, and registering a photograph to it is
+what the rest of this paper describes.</p>
+<h1 id="the-home">3 The home</h1>
+<p>A home is a cell in a grid: one of four notions across, one of three
+levels down. A PAE occupies one cell in each of the four columns — its
+target, its threat, its security element and its assurance — all at the
+level its target sets, and it sits in exactly one stage of one Security
+Domain. The grid is small because the ontology is small, and the
+ontology is small on purpose: four notions are the roles a protective
+statement can give to a thing. Either it names what is at stake, or what
+endangers it, or what answers the threat, or how one would know the
+answer works. There is no fifth role; a statement that fills none of the
+four protects nothing, and such statements — exemptions, definitions,
+enforcement clauses — are recorded without a PAE.</p>
+<figure id="_Toc400002"><img src="m3/media/fig_m_layer.png"
+alt="The USM semantic representation as a cylinder of three strata: L1 with the five actors and their numbered relationships, L2 with people, process and asset on the value and security sides, L3 with code, data and hardware components; the policy nested by level, the verifier and reporter as hollow pentagons V and R." loading="lazy"><figcaption>Figure 2: The USM semantic representation: one space holding the three levels, the actors and their named relationships; the threat, the policy and the assurance program refined by level</figcaption></figure>
+<p>Figure 2 shows the home as what it is, the USM semantic
+representation, drawn as a cylinder of three strata. At
+<strong>L1</strong> the five actors appear once: the threat above,
+threatening the value system and the security system; the policy between
+them, protecting the one and resourcing the other; the security system
+securing, detecting and correcting; the assurance program validating the
+security system and reporting to the policy. At <strong>L2</strong> the
+value system and the security system open into people, process and
+asset, each row with its own controls, operates and enables; a
+relationship that addresses a row ends on a vertical line in the colour
+of the arrow, the group convention of the model. The policy is the same
+policy refined to requirements, drawn as a ring around a core, and the
+assurance program is refined to a verifier and a reporter. At
+<strong>L3</strong> the rows open again into code, data and hardware,
+the policy to specifications with two rings, and the verifier and
+reporter validate and report as before. The policy drawn three times is
+one policy refined by level — SPo, SPo.1, SPo.1.1 — the ruling of 17
+October 2026. A PAE is one target, one threat, one security element and
+one assurance, at one level, in one security domain stage.</p>
+<p>What a source leaves to be inferred follows from its kind. A notion
+is <em>stated</em> when at least one source behind the PAE names it
+natively and <em>inferred</em> when the model completed it from what was
+stated. <strong><span class="n-value">Value</span></strong> and
+<strong><span class="n-security">Security</span></strong> are stated by nearly every
+source; <strong><span class="n-assurance">Assurance</span></strong> by the examination
+handbooks, the threat library and the assessment companions of the
+catalogues; <strong><span class="n-risk">Risk</span></strong> almost only by the threat
+library, and a threat to the system as a whole by almost no one. The
+empty cells are not failures of the model. They are the shape of the
+pile, made visible: the frameworks describe what to do far more often
+than what they are defending against.</p>
+<p>Level is the second coordinate. It is read from the target: a
+critical service or the production environment is L1; a workforce, a
+governance process, an endpoint fleet is L2; software, data,
+credentials, configurations and device components are L3. Because the
+relationship numbers do not change with the level, a PAE placed at L3
+aggregates into the L2 and L1 cells above it by number alone, which is
+what lets the same registry report upward and decompose downward.</p>
+<p>Normalization is neurosymbolic in the ordinary sense of the term<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>: a neural component does what it is
+good at, reading prose and proposing structure, and a symbolic component
+does what it is good at, enforcing rules and refusing what breaks them.
+Neither alone produces a registry. A language model left to itself
+produces fluent, plausible and inconsistent PAEs; a rule engine left to
+itself cannot read a paragraph of supervisory guidance. The two spaces
+of Figures 1 and 2 — the pile below, the semantic representation above —
+are joined by the lift (Figure 3): each statement is lifted into the
+representation, validated and matched there, and every source is
+answered from it. The prior symbolic knowledge is the ontology; the data
+is the pile; the hybrid is the registry. The loop has five steps; the
+figure numbers them in the order they run.</p>
+<figure id="_Toc400003"><img src="m3/media/fig_m_lift.png"
+alt="The pile below and, above it, a cylinder of three strata holding the L1, L2 and L3 figures of the USM; red, gold, blue and orange beams rise from fragments in the pile to the threat, value, security and assurance elements of each level." loading="lazy"><figcaption>Figure 3: ② Lift: each fragment rises to the level of its target and lands on the element of its notion — a threat (red) on what it threatens, a value (gold) on what is protected, a security (blue) on what counters it, an assurance (orange) on what proves it works; links from different sources that meet on the same element complete a PAE</figcaption></figure>
+<h1 id="nothing-is-in-the-registry-that-a-source-did-not-put-there">4
+Nothing is in the registry that a source did not put there</h1>
+<p>This is the property that makes the method honest, and it has three
+consequences.</p>
+<p><strong>A PAE is a claim with a source.</strong> Every canonical PAE
+carries the identifiers of the statements behind it, the wordings of
+those statements, the notions each source stated, and — for a derived
+PAE — the PAE it specializes and the date it was derived. There is no
+PAE whose provenance is the author’s opinion. When the model needs an
+assurance act in a security domain where no source names one, it does
+not invent the requirement; it specializes the generic requirement the
+pile does contain — <em>regularly assess or test controls for operating
+effectiveness</em> — and records that it has done so. The finding is as
+much a fact about the pile as the PAE is: several security domains are
+verified by the frameworks only through that one sentence.</p>
+<p><strong>Convergence is evidence, not duplication.</strong> When
+several sources decompose to the same atomic requirement, the registry
+does not hold it several times; it holds it once, with one provenance
+link per source, and the number of links is the number of independent
+observations of that point. A PAE seen by many sources is well
+established; a PAE seen by one is where a new source would most change
+the picture; a PAE seen by the threat library alone is where the
+frameworks are silent on something the attacker is known to do.</p>
+<p><strong>Feeding the pile grows the registry, and the growth is
+measurable.</strong> Adding a source adds the PAEs it requires that
+nothing else required, and only those. Sources added in order of size
+trace a saturation curve: the first few build most of the registry, each
+later one adds less, and the curve is the pile converging on itself. It
+says two things at once: that the frameworks largely agree on what
+security requires, and that they are not finished — each still brings
+requirements the others lack, and a source of a new kind brings more
+than a source of a familiar kind.</p>
+<h1 id="what-complete-means">5 What “complete”
+means</h1>
+<p>The aim of the work is completeness, and the word has to be taken
+apart before it can be pursued, because it names three different
+properties with three different tests (Table 1).</p>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 35%" />
+<col style="width: 42%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Completeness of</strong></th>
+<th><strong>What it would mean</strong></th>
+<th><strong>How it is tested</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>The ontology</strong> (expressiveness)</td>
+<td>Every protective statement anyone can write finds a home: four
+notions, one level, one security domain stage, one relationship per
+edge.</td>
+<td>By trying to break it: every statement of every source of every kind
+is decomposed or matched. A protective statement that found no home
+would be a counter-example; statements that protect nothing —
+exemptions, definitions, enforcement clauses — are recorded without a
+PAE. Where the pile resists, the model is changed by a ruling and no
+statement is discarded. Evidence of fit, not a proof.</td>
+</tr>
+<tr class="even">
+<td><strong>The registry</strong> (coverage)</td>
+<td>Every requirement that exists in the world’s security knowledge has
+a canonical PAE.</td>
+<td>It cannot be proven, only measured, because the registry contains
+what the pile contains. The measure is saturation: what each new source
+adds that nothing else required. Each new source is itself the test, and
+its novelty is the result.</td>
+</tr>
+<tr class="odd">
+<td><strong>The protection</strong> (an organization)</td>
+<td>Every value element of this organization has, for every threat that
+applies, a PAE with validated assurance.</td>
+<td>Computed on the Actual layer, security domain by security domain and
+stage by stage, once an environment is loaded. Not a property of the
+registry; the registry is what makes it computable.</td>
+</tr>
+</tbody>
+</table>
+<p>The first is the completeness of the ontology: that any protective
+statement can be written in it. This is a claim about expressiveness,
+and it is argued, not proven. The argument is that a protective
+statement assigns one of four roles to each thing it names — at stake,
+endangering, answering, verifying — and that four notions therefore
+suffice; the test is to throw the pile at the model and watch for a
+statement that has no home. Sources of four kinds have not produced one.
+What they produced instead were a handful of tensions that the model
+resolved by changing a rule and never by discarding a statement, and the
+fact that the rulings have come to rest — the last three complete the
+symmetry of the Protection System rather than open a new front — is the
+best evidence available that the ontology is converging too. A
+counter-example would be a protective statement that fills a role none
+of the four notions can carry; the author would welcome one.</p>
+<p>The second is the completeness of the registry: that it holds every
+requirement there is. This cannot be proven for the simple reason this
+paper has been circling: the registry holds what the pile holds. It can
+only be measured, and the measure is the saturation curve. A reader who
+wants the registry to be more complete does not edit it; they feed it.
+Three kinds of feeding have different yields. A new control catalogue or
+regulation of the familiar kind mostly converges on PAEs that exist and
+adds a few. A source of a kind the pile lacks adds a column: a second
+threat library would fill the red cells, an assurance standard the
+orange ones, a robustness-testing method the circumvention tests that
+only a threat library now supplies. And a source on a subject the
+security domains do not yet follow — privacy, AI systems, operational
+technology — adds stages or a security domain, which is a change to the
+ontology, ruled on by the author, rather than a merge the registry
+performs on its own.</p>
+<p>The third is the completeness of an organization’s protection, and it
+is not a property of the registry at all. It is computed on the Actual
+layer, when the organization’s own systems are loaded and each Type PAE
+that applies becomes an Actual PAE with a real control and a real test.
+The registry’s contribution is to make that computation possible:
+because every requirement has one home, coverage is a count of cells
+with validated assurance, security domain by security domain and stage
+by stage, and a gap is a cell that is empty rather than a sentence
+nobody wrote.</p>
+<p>What the grid adds to all three is that the holes are countable: the
+missing threat column, the missing robustness tests, the security
+domains no source verifies by name and the requirements seen from a
+single angle were suspicions before normalization and are numbers after
+it — numbers that belong to the registry of the day, not to the method,
+and that the registry reports.</p>
+<h1 id="feeding-the-pile">6 Feeding the pile</h1>
+<p>The method is designed for the pile to grow. A new source enters with
+a declared observation profile — which notions it can state, whether it
+labels the kind of control — so the lift knows what to infer. Its
+statements are lifted, validated and matched against a registry larger
+than the one the previous source met; whatever the order of arrival, the
+registry ends in the same place, since canonical wording is fixed by
+source priority, not by arrival.</p>
+<p>Three signals tell the author what a new source was worth. Its
+<em>novelty</em> is the number of PAEs it added that nothing else
+required. Its <em>convergence</em> is the number of existing PAEs it
+confirmed, the more valuable where they were single-source before. Its
+<em>tension</em> is the number of exceptions it raised in review — the
+statements the model could not place without a ruling — and a source
+with high tension is either badly written or is telling the model
+something it does not yet know. The assurance act was found that way: a
+body of audit and testing requirements classed detective, whose
+asymmetry with the policy act could not be ignored.</p>
+<p>Several lifts made the process reusable, and it is now written down.
+The first decision is the type of lift: <em>decomposed</em> when the
+source states requirements the registry lacks; <em>matched</em> when it
+restates what the registry holds; an <em>evidence layer</em> when it
+tells how to assess what another source requires, which states assurance
+for existing PAEs and adds none. The share matched decides it: a broad
+standard of a familiar kind mostly matches, a niche technical standard
+mostly does not and is therefore a decompose lift. Every match is scored
+high, medium or low, and nothing is reported before it is recounted.
+Matched and evidence-layer sources confirm PAEs rather than observe
+them, which is why convergence counts only the decomposed sources.</p>
+<p>What the author does not do is write a PAE because it seems to be
+missing: a requirement no source states is derived from the nearest one,
+marked derived, and stays a visible gap until a source states it
+natively.</p>
+<h1 id="observations-and-conclusions">7 Observations and
+conclusions</h1>
+<ol type="1">
+<li><p><strong>The pile is the input and the only input.</strong> Every
+canonical PAE traces to source statements, a derived one to the PAE it
+specializes; nothing in the registry is the author’s opinion of what
+security should require.</p></li>
+<li><p><strong>Four notions give every protective statement a
+home.</strong> A statement that finds none protects nothing. Where the
+pile resists, the model changes by a ruling, never the statement by a
+workaround.</p></li>
+<li><p><strong>The process is neurosymbolic because neither half
+suffices.</strong> The language model proposes structure; the ontology’s
+rules validate, place and refuse; the registry decides what is new; the
+author rules on the model.</p></li>
+<li><p><strong>Convergence is evidence.</strong> A requirement seen by
+many sources is one PAE with many provenance links, and the links are
+the measure of how well established it is.</p></li>
+<li><p><strong>The registry grows by feeding, and the growth is
+measurable.</strong> Each source adds the PAEs it alone requires; a new
+kind of source adds a column, a new subject a security domain.</p></li>
+<li><p><strong>Completeness is three questions.</strong> The ontology’s
+is argued and tested, not proven; the registry’s is measured by
+saturation and bounded by the pile; an organization’s is computed on the
+Actual layer.</p></li>
+<li><p><strong>The holes are countable.</strong> How many PAEs state a
+threat, how many carry a robustness test, which security domains are
+verified only generically — each is read off the grid, and each names
+the next kind of source to feed.</p></li>
+<li><p><strong>The method is specified to the point of being
+runnable.</strong> The schema is closed, each source declares what it
+can state, canonical wording is fixed by priority, and the author rules
+only on what would change the model. Every other step is
+mechanical.</p></li>
+<li><p><strong>Every requirement finds a home, and every empty home is a
+requirement nobody has written yet.</strong></p></li>
+</ol>
+<p><strong>Next in the series.</strong> <em>USM 4 From Framework
+Fragments to Security Domains and PAEs</em> gives the argument in full —
+from framework fragments to subjects, to security domains and to the
+PAEs within them — and why the domains are bounded by what is
+ingested.</p>
+<p>This work is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License<a href="#fn1"
+class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>.</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Garcez, A. d’Avila and Lamb, L. C., Neurosymbolic AI:
+the 3rd wave, Artificial Intelligence Review 56 (2023).
+https://doi.org/10.1007/s10462-023-10448-w<a href="#fnref2"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

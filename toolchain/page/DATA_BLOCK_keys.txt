@@ -1,0 +1,50 @@
+DATA_BLOCK_keys.txt · the registry data inside the page (built page v712, line 2137: <script id="data" type="application/json">…</script>)
+Read by the main script as D. 5568947 bytes of JSON. Keys, sizes and shapes only; made on 19 December 2026 from toolchain/page/v712_built.html.
+
+chains              28,894 bytes  list of 22 × {code, num, name, layer, sheet, subject, purpose, stages}
+paes             4,477,931 bytes  list of 3092 × {id, chain, stage, step, props, scopes, req, title, gold, red, blue, orange, ev, cross, nsrc, fwc, sources, handoff, former, tgt, thr, src, alt, att, cls, vs, rel, lv, obs, ct, bc, el, ck, ckp, ckr, ckc, en, en2, c171, evs, evn, evm, sup}
+attack             255,645 bytes  object, 637 keys: T1055.011, T1053.005, T1205.002, T1560.001, T1021.005, T1047, T1113, T1027.011, T1037, T1557 …
+tactics                248 bytes  list of 14 × str
+mitreStats             192 bytes  object, 8 keys: techniques, withLinks, umbrella, srcPaes, records, detections, newLinks, kinds
+fwMeta               2,673 bytes  list of 21 × {code, name, short, type, items, paes}
+reqs               818,789 bytes  object, 3609 keys: CRI Profile|GV.RM-01.04, CRI Profile|GV.RM-02.01, CRI Profile|GV.RM-02.02, CRI Profile|GV.RM-03.01, CRI Profile|GV.RM-03.03, CRI Profile|GV.RM-03.04, CRI Profile|GV.RM-04.01, CRI Profile|GV.RM-05.01, CRI Profile|GV.OC-04.01, CRI Profile|GV.OC-04.02 …
+mitig                7,209 bytes  object, 43 keys: M1031, M1016, M1035, M1029, M1037, M1021, M1033, M1013, M1034, M1017 …
+tmit               261,298 bytes  list of 1293 × list
+mitPae               8,322 bytes  object, 42 keys: M1026, M1036, M1025, M1018, M1043, M1015, M1047, M1016, M1019, M1029 …
+layers                 119 bytes  list of 6 × str
+properties              48 bytes  list of 3 × str
+scopes                 178 bytes  list of 15 × str
+steps                   52 bytes  list of 5 × str
+stepDesc               515 bytes  object, 5 keys: Establish, Identify, Assess, Act, Verify
+targetGroups        11,681 bytes  list of 9 × {code, name, targets}
+threatFamilies       5,577 bytes  list of 3 × {code, name, classes}
+threatSources          679 bytes  list of 5 × {code, name, desc}
+frameworks             564 bytes  list of 21 × str
+usm                  8,071 bytes  object, 8 keys: levels, sides, obs, fwColours, blue, rels, elements, enabled
+
+One PAE (paes[]) has these 43 fields:
+  id, chain, stage, step, props, scopes, req, title, gold, red, blue, orange, ev, cross, nsrc, fwc, sources, handoff, former, tgt, thr, src, alt, att, cls, vs, rel, lv, obs, ct, bc, el, ck, ckp, ckr, ckc, en, en2, c171, evs, evn, evm, sup
+
+Framework statements: reqs is keyed "<framework short name>|<statement id>"; fwMeta lists the 21 frameworks {code, name, short, type, items, paes}.
+Frameworks named in fwMeta (code · items · PAEs):
+  CRI                       318 items    615 PAEs
+  80053                     545 items    902 PAEs
+  ISO                        93 items    167 PAEs
+  CIS                       153 items    156 PAEs
+  CSF2                      106 items    175 PAEs
+  CPG                        38 items     74 PAEs
+  RANS                       69 items     76 PAEs
+  SEC                        13 items     24 PAEs
+  NYDFS                      47 items    116 PAEs
+  JFSA                       57 items    100 PAEs
+  OCC                        89 items     96 PAEs
+  AIO                        80 items    374 PAEs
+  BCM                        81 items    208 PAEs
+  EBA                        97 items    211 PAEs
+  MAS                       256 items    328 PAEs
+  ECB                       283 items    353 PAEs
+  CAT                       494 items    449 PAEs
+  MITRE                     637 items    491 PAEs
+  171                       263 items    295 PAEs
+  PCI                       280 items    280 PAEs
+  KMO                       225 items    189 PAEs

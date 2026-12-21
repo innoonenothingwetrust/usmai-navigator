@@ -1,0 +1,39 @@
+PASS the room: Team 1 lead and member, Team 2 lead 
+PASS English, as before: "Saved and shared as Team 1 · work period · lead" then "Saved for the judges"; "Your sandbox · backed up for Team 1"; the two lines Lead and Member sandbox 
+PASS Japanese, the lead: チーム 1 として保存・共有済み · 作業時間 · リード, then 審査員向けに保存しました; the line Lead says このマシンがチームのプロジェクトを保持しています 
+PASS Japanese, the member: あなたのサンドボックス · チーム 1 のためにバックアップ済み; the line Member sandbox names the lead (Ben) and has no English left 
+PASS Japanese, the member after "Propose to team": … に提案 · リードの確認待ち 
+PASS Japanese, the lead's Proposals list: アイコン n · リンク n · the time · the note as typed 
+PASS back in English the member reads "Proposed … · waiting for the lead" 
+PASS Japanese, the board of all teams: a team with a project reads 未完了のチェック n 件 (or the tick) and アイコン n · リンク n · 更新 …; a team without reads モデルはまだありません 
+PASS Japanese, the Day 4 sheet: ツールの検出では … 件のルール違反, このリードマシンで入力します, the hint in the reasons box; no "the tool finds" 
+PASS ... on the Close pass: 指摘を 1 つ：…, the hint of that box, and このチームは、プロジェクトを規制に射影していません。 
+PASS ... and back in English: "One finding: a node, relationship, assumption, evidence gap or coverage issue" 
+PASS BIA map: "Optimize" and "release over-protection" are black on the orange quadrant; Urgent, Maintain and Accept stay white; on white and on black 
+PASS Graph, a security domain, English as before: Frameworks contributing, Targets protected, Receives hand-offs from, See which frameworks feed it 
+PASS ... in Japanese: 寄与するフレームワーク, 保護される対象, どのフレームワークが寄与しているかを見る; none of the English names left 
+PASS Graph, the Network picture in Japanese: the card (とその直接リンク, the three hints, キャンバス上にノード n · リンク n), the button ↶ 最後に追加したものを取り除く, the line under the picture 
+PASS ... and back in English: "… and its direct links", "nodes · … links on the canvas" 
+PASS Graph, ATT&CK coverage in Japanese: the title, the explanation, 色分け, 対抗するPAE, フレームワークの裏付け, n 手法, すべてのサブ手法を展開 (no サブテクニック); the names of the tactics stay MITRE's 
+PASS a PAE page in Japanese: 支えるもの, 対抗するATT&CK手法 or このPAEが対抗する MITRE ATT&CK 手法, ユニバーサルコア …; no "Enabled by", no "Universal core" 
+PASS ... and back in English: "Enabled by", "Universal core: six or more frameworks require it." 
+PASS a PAE on black: each of the four cards has no ground, a 2 px border, its name and its statement in its USM colour; the statement keeps its size (16 px, as on white) 
+PASS ... the table under the cards: Threat red, Security blue; above the diagram THREAT red, SECURITY blue 
+PASS the same PAE on white is as before: the light shade as ground, no border, the statement in black at 16 px 
+PASS on black, the reading panel beside the PAE page with another PAE read in it: the same look, the statement at 16 px 
+PASS on black, the Graph's page of the same PAE: the same look, the statement at 16 px 
+PASS on black, the Step card of a route (Graph, "Connect"): the same look, the statement at 16 px 
+PASS on black, the Details panel of the Network picture: the same look, the statement at its size of before (13.5 px) 
+PASS on white the four places keep the light shade as ground, no border, the statement in black (16, 16, 16 and 13.5 px) 
+PASS window 1440 px, black: the four cards of the PAE page stand two by two beside the reading panel (cards wider than 250 px) and no lettering runs out of a card 
+PASS ... black: a PAE read in the reading panel has its four cards in one column (wider than 250 px), the table under them in one column, no lettering out of a card 
+PASS ... black: Graph page (four in a row), Step card (one column), Details panel (four in a row): no lettering out of a card 
+PASS window 1440 px, white: the four cards of the PAE page stand two by two beside the reading panel (cards wider than 250 px) and no lettering runs out of a card 
+PASS ... white: a PAE read in the reading panel has its four cards in one column (wider than 250 px), the table under them in one column, no lettering out of a card 
+PASS ... white: Graph page (four in a row), Step card (one column), Details panel (four in a row): no lettering out of a card 
+PASS window 1440 px, white: on 60 PAE pages across the model, none has lettering that runs out of a card (v698: about 4 in 10) 
+PASS window 1900 px: the four cards stay in one row, as before (cards wider than 230 px); window 1680 px: one row (cards wider than 185 px); no lettering out of a card 
+PASS no page error on any machine 
+
+36 of 36 passed
+exit 0

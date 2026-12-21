@@ -1,0 +1,16 @@
+PASS before a team is chosen, the Team window closes as usual 
+PASS the empty name field says "Please type your name here" and flashes 
+PASS without a name the window stays open: the X, Esc, a click outside and the Team button do not close it 
+PASS it says why, and the cursor is in the name field 
+PASS with a name typed, the X closes the window and the name is saved, even without leaving the field first 
+PASS once named: no flashing, and the window closes 
+PASS the trainer is never held 
+PASS a TA machine is not held 
+PASS Japanese: the field and the message 
+PASS a machine with a team and no name: after a reload the Team window opens by itself, and stays until the name is typed 
+PASS once named, the window does not open by itself any more 
+PASS the trainer never gets the window by itself 
+PASS no page error on any machine 
+
+13/13
+exit 0

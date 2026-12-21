@@ -1,0 +1,912 @@
+[
+[
+"C:RG:subject",
+"Cyber Risk Governance",
+"A cyber risk and the governance that owns it"
+],
+[
+"C:RG:purpose",
+"Cyber Risk Governance",
+"Set strategy, appetite, policy and oversight; identify, assess, treat, monitor and escalate cyber risk."
+],
+[
+"S:RG-0",
+"Establish governance",
+"Strategy, risk appetite and tolerance, governance roles, board oversight structure, security program charter, budget and resourcing, top-level policy."
+],
+[
+"S:RG-1",
+"Identify risk",
+"Identify cyber risks and risk sources, critical infrastructure and ecosystem exposure."
+],
+[
+"S:RG-2",
+"Assess risk",
+"Risk assessment methodology, likelihood and impact, comparison against appetite, risk scoring, business impact of cyber risk."
+],
+[
+"S:RG-3",
+"Treat and integrate",
+"Risk treatment decisions and acceptance, ERM integration, resource allocation, embedding cyber risk in business decisions."
+],
+[
+"S:RG-4",
+"Monitor and escalate",
+"Risk monitoring, KRIs and KPIs, reporting to management and board, escalation, independent challenge, governance and policy review."
+],
+[
+"C:CA:subject",
+"Compliance & Assurance",
+"An obligation and the controls that meet it"
+],
+[
+"C:CA:purpose",
+"Compliance & Assurance",
+"Know legal, regulatory and contractual obligations; audit, test and evidence controls; correct deficiencies and attest."
+],
+[
+"S:CA-0",
+"Establish",
+"Compliance and assurance program, audit function and independence, audit universe and plan, testing program set-up."
+],
+[
+"S:CA-1",
+"Map obligations",
+"Identify legal, regulatory, contractual and disclosure obligations and map them to controls."
+],
+[
+"S:CA-2",
+"Assess and audit",
+"Control assessments, internal and independent audits, self-assessments, compliance checks."
+],
+[
+"S:CA-3",
+"Test controls",
+"Penetration tests, red teaming, scenario and plan exercises performed as assurance activities."
+],
+[
+"S:CA-4",
+"Correct",
+"Track and remediate findings, corrective action plans, POA&M."
+],
+[
+"S:CA-5",
+"Attest and improve",
+"Validate corrective actions, accept residual gaps, continuous control monitoring, regulatory reporting and disclosure, program improvement."
+],
+[
+"C:OC:subject",
+"Organizational Change",
+"A change to the organization (new product, service, technology, merger, outsourcing, restructuring)"
+],
+[
+"C:OC:purpose",
+"Organizational Change",
+"Bring cyber risk into organizational and business change before, during and after it happens."
+],
+[
+"S:OC-0",
+"Establish",
+"Process to bring security into business, product, project and organizational change; project and portfolio governance."
+],
+[
+"S:OC-1",
+"Plan change",
+"Identify planned new products, services, technologies, acquisitions, outsourcing or restructuring."
+],
+[
+"S:OC-2",
+"Assess cyber impact",
+"Assess cyber risk of the change before approval or deployment, including mergers and acquisitions and new technology."
+],
+[
+"S:OC-3",
+"Approve and integrate",
+"Approve with conditions, integrate acquired or changed entities, update security posture and plans."
+],
+[
+"S:OC-4",
+"Review",
+"Post-change review, project portfolio monitoring, lessons learned."
+],
+[
+"C:AM:subject",
+"Asset Management",
+"An asset (hardware, software, system, service)"
+],
+[
+"C:AM:purpose",
+"Asset Management",
+"Know every asset, its dependencies, criticality and owner, and manage it through its lifecycle to end-of-life."
+],
+[
+"S:AM-0",
+"Establish",
+"Asset management policy, ownership and accountability, inventory standards and tooling."
+],
+[
+"S:AM-1",
+"Inventory",
+"Maintain inventories of hardware, software, systems, services, external and supplier-hosted assets."
+],
+[
+"S:AM-2",
+"Map dependencies",
+"Map dependencies, interconnections, data flows, architecture and network diagrams."
+],
+[
+"S:AM-3",
+"Classify criticality",
+"Classify and prioritise assets by criticality, business value and impact."
+],
+[
+"S:AM-4",
+"Manage lifecycle",
+"Acquisition, maintenance, technology refresh, end-of-life and secure retirement of assets."
+],
+[
+"S:AM-5",
+"Validate",
+"Verify inventory accuracy and completeness, review dependency maps."
+],
+[
+"C:VM:subject",
+"Attack Surface & Vulnerability Management",
+"A weakness or exposure (vulnerability, missing patch, unnecessary exposure)"
+],
+[
+"C:VM:purpose",
+"Attack Surface & Vulnerability Management",
+"Find, assess, prioritise, treat and verify weaknesses and reduce what is exposed to attack."
+],
+[
+"S:VM-0",
+"Establish",
+"Vulnerability, patch and exposure management policy, standards, roles, tools, disclosure program."
+],
+[
+"S:VM-1",
+"Identify",
+"Scope and sources: asset scope, advisories, disclosure intake, patch intelligence, external exposure inventory."
+],
+[
+"S:VM-2",
+"Discover",
+"Find weaknesses and exposures: scanning, discovery of exposed services, code and configuration review, bug bounty."
+],
+[
+"S:VM-3",
+"Assess",
+"Severity, exploitability, impact, asset context, patch applicability and impact analysis, end-of-life risk."
+],
+[
+"S:VM-4",
+"Prioritize",
+"Risk-rank findings, remediation timelines by severity, backlog tracking."
+],
+[
+"S:VM-5",
+"Treat",
+"Alternatives: patch or upgrade, mitigate with compensating controls, reduce exposure, or accept the risk."
+],
+[
+"S:VM-6",
+"Verify",
+"Rescan and retest to confirm closure, patch compliance reporting, time-to-remediate metrics, escalation of overdue items."
+],
+[
+"C:CC:subject",
+"Configuration & Change",
+"A system configuration or a change to it"
+],
+[
+"C:CC:purpose",
+"Configuration & Change",
+"Set secure baselines and control every technical change from request to verification and drift detection."
+],
+[
+"S:CC-0",
+"Establish",
+"Change and configuration management policy, procedures, CAB, IT operations procedures, tooling."
+],
+[
+"S:CC-1",
+"Baseline",
+"Secure configuration baselines, hardening standards, golden images, authorized software lists."
+],
+[
+"S:CC-2",
+"Classify change",
+"Request, record and classify changes (standard, normal, emergency), thresholds."
+],
+[
+"S:CC-3",
+"Analyse and test",
+"Impact and security analysis, testing in non-production, segregated environments, fall-back plans."
+],
+[
+"S:CC-4",
+"Authorize",
+"Approval by appropriate authority, separation of duties, deviation and exception approval."
+],
+[
+"S:CC-5",
+"Implement",
+"Controlled implementation, restricted change access, enforcement of baselines, maintenance."
+],
+[
+"S:CC-6",
+"Detect drift",
+"Configuration compliance monitoring, unauthorized change and drift detection, automated response to unauthorized change."
+],
+[
+"S:CC-7",
+"Verify",
+"Post-change verification that impacted controls work, periodic verification of configuration records and compliance of running services."
+],
+[
+"C:SD:subject",
+"Secure Software Lifecycle",
+"A software build or system under development or acquisition"
+],
+[
+"C:SD:purpose",
+"Secure Software Lifecycle",
+"Build security into requirements, design, coding, testing, remediation and release of software and systems."
+],
+[
+"S:SD-0",
+"Establish",
+"Secure SDLC policy, coding standards, developer training, acquisition and development governance."
+],
+[
+"S:SD-1",
+"Specify requirements",
+"Security and privacy requirements definition and approval."
+],
+[
+"S:SD-2",
+"Design securely",
+"Secure architecture and design principles, threat modelling, design review."
+],
+[
+"S:SD-3",
+"Build",
+"Secure coding, protected development environments and repositories, third-party and open-source component control."
+],
+[
+"S:SD-4",
+"Test",
+"SAST, DAST, IAST, fuzzing, code review, security testing before release."
+],
+[
+"S:SD-5",
+"Remediate",
+"Fix flaws found in development before release."
+],
+[
+"S:SD-6",
+"Release with integrity",
+"Code signing, integrity verification, release approval, escrow, secure deployment and app distribution."
+],
+[
+"C:NP:subject",
+"Network & Platform Protection",
+"A network, endpoint or platform"
+],
+[
+"C:NP:purpose",
+"Network & Platform Protection",
+"Architect, segment, harden and defend networks, endpoints, mobile and server platforms and communication channels."
+],
+[
+"S:NP-0",
+"Establish",
+"Network and platform security standards and responsibilities."
+],
+[
+"S:NP-1",
+"Architect and segment",
+"Network architecture, segmentation, trust zones, secure remote-access design."
+],
+[
+"S:NP-2",
+"Harden platforms",
+"Endpoint, mobile, server and cloud platform protection, MDM, allowlisting, least functionality."
+],
+[
+"S:NP-3",
+"Defend against malware",
+"Anti-malware, e-mail and web filtering, sandboxing."
+],
+[
+"S:NP-4",
+"Control traffic",
+"Firewalls, perimeter, wireless, DNS, DDoS protection, NAC, secure channels."
+],
+[
+"S:NP-5",
+"Monitor and check",
+"Monitor network services against requirements; check platform, mailbox and permission configurations; minimise exclusions."
+],
+[
+"S:NP-6",
+"Verify",
+"Audit or verify firewall rules and network controls."
+],
+[
+"C:PE:subject",
+"Physical & Environmental",
+"A facility, secure area or piece of equipment"
+],
+[
+"C:PE:purpose",
+"Physical & Environmental",
+"Protect sites, secure areas, equipment and utilities from physical and environmental threats."
+],
+[
+"S:PE-0",
+"Establish",
+"Physical security policy and roles."
+],
+[
+"S:PE-1",
+"Define perimeters",
+"Define perimeters and secure areas, site selection."
+],
+[
+"S:PE-2",
+"Assess threats",
+"Environmental and physical threat assessment."
+],
+[
+"S:PE-3",
+"Control physical access",
+"Entry controls, visitor management, secure areas, clear desk."
+],
+[
+"S:PE-4",
+"Protect equipment",
+"Equipment siting, utilities, cabling, maintenance, off-site equipment, environmental controls."
+],
+[
+"S:PE-5",
+"Monitor",
+"Physical monitoring, access log review, alarms, maintenance log review."
+],
+[
+"S:PE-6",
+"Verify",
+"Assess and test that physical and environmental controls work as intended."
+],
+[
+"C:IA:subject",
+"Identity & Access",
+"An identity and its access rights"
+],
+[
+"C:IA:purpose",
+"Identity & Access",
+"Provision identities, authorize least-privilege access, authenticate, govern privilege, review and revoke."
+],
+[
+"S:IA-0",
+"Establish",
+"IAM policy, access control standards, authentication requirements, identity governance roles."
+],
+[
+"S:IA-1",
+"Provision identity",
+"Identity proofing, unique IDs, account creation, joiner process, default accounts."
+],
+[
+"S:IA-2",
+"Authorize access",
+"Business need, least privilege, segregation of duties, approvals, role design, access policy enforcement."
+],
+[
+"S:IA-3",
+"Authenticate",
+"Passwords, MFA, adaptive authentication, sessions, credential and authenticator protection."
+],
+[
+"S:IA-4",
+"Govern privilege",
+"Privileged and service accounts, PAM, separate admin accounts, elevation control."
+],
+[
+"S:IA-5",
+"Review and revoke",
+"Access reviews, monitoring of access use, mover and leaver revocation, recertification."
+],
+[
+"C:IL:subject",
+"Information Lifecycle",
+"A data set or piece of information"
+],
+[
+"C:IL:purpose",
+"Information Lifecycle",
+"Discover, classify, handle, protect, monitor, retain and dispose of information; protect privacy and prevent leakage."
+],
+[
+"S:IL-0",
+"Establish",
+"Data governance, data protection and privacy policy, handling standards, roles."
+],
+[
+"S:IL-1",
+"Discover data",
+"Data inventory and discovery, data location and flow records."
+],
+[
+"S:IL-2",
+"Classify",
+"Classification and labelling by sensitivity, privacy impact assessment."
+],
+[
+"S:IL-3",
+"Handle and protect",
+"Masking, tokenization, DLP, data access restrictions, secure transfer, media handling, privacy controls (encryption itself belongs to Cryptography)."
+],
+[
+"S:IL-4",
+"Monitor",
+"Monitor data use and leakage, data integrity checks."
+],
+[
+"S:IL-5",
+"Retain and dispose",
+"Retention schedules, secure deletion, sanitization, destruction."
+],
+[
+"S:IL-6",
+"Verify",
+"Assess and test that data protection and handling controls work as intended."
+],
+[
+"C:CK:subject",
+"Cryptography & Key Management",
+"A cryptographic key, certificate or algorithm in use"
+],
+[
+"C:CK:purpose",
+"Cryptography & Key Management",
+"Choose approved cryptography and manage keys and certificates from generation to destruction."
+],
+[
+"S:CK-0",
+"Establish",
+"Cryptography policy and standards, approved algorithms, crypto inventory, post-quantum planning."
+],
+[
+"S:CK-1",
+"Generate",
+"Key and certificate generation, randomness, key strength."
+],
+[
+"S:CK-2",
+"Distribute",
+"Key and certificate issuance and distribution, trust stores, PKI."
+],
+[
+"S:CK-3",
+"Apply and store",
+"Encrypt data at rest, in transit and in use; protect stored keys (HSM, KMS), key custody and access."
+],
+[
+"S:CK-4",
+"Rotate and renew",
+"Key lifespans, rotation, certificate renewal, monitoring of crypto strength."
+],
+[
+"S:CK-5",
+"Revoke and destroy",
+"Revocation, compromised key replacement, secure key destruction."
+],
+[
+"S:CK-6",
+"Verify cryptographic controls",
+"Assess and test that cryptographic standards, key management and compensating controls work as intended; audit certificate services."
+],
+[
+"C:FP:subject",
+"Fraud Prevention",
+"A customer transaction or customer account interaction"
+],
+[
+"C:FP:purpose",
+"Fraud Prevention",
+"Authenticate customers, monitor and flag fraudulent transactions, investigate and protect customers."
+],
+[
+"S:FP-0",
+"Establish",
+"Fraud management program, customer authentication standards, fraud roles."
+],
+[
+"S:FP-1",
+"Authenticate customer",
+"Customer login and transaction authentication, transaction signing, call-centre verification, customer device checks."
+],
+[
+"S:FP-2",
+"Monitor transactions",
+"Real-time transaction and account monitoring, anomaly rules, impossible-travel and payment alerts."
+],
+[
+"S:FP-3",
+"Flag and block",
+"Block or hold suspicious transactions, require additional authorization."
+],
+[
+"S:FP-4",
+"Investigate",
+"Investigate suspicious transactions and fraud cases."
+],
+[
+"S:FP-5",
+"Notify and educate customers",
+"Customer notifications and alerts, customer security awareness, reporting channels, recovery."
+],
+[
+"S:FP-6",
+"Verify fraud controls",
+"Assess and test that customer authentication, transaction monitoring and blocking controls work as intended."
+],
+[
+"C:TI:subject",
+"Threat Intelligence",
+"A piece of threat intelligence"
+],
+[
+"C:TI:purpose",
+"Threat Intelligence",
+"Collect, analyse and share threat intelligence and act on it."
+],
+[
+"S:TI-0",
+"Establish",
+"Threat intelligence program and policy, team, sources plan, sharing agreements."
+],
+[
+"S:TI-1",
+"Collect",
+"Feeds, ISAC membership, peer and government sources, geopolitical information."
+],
+[
+"S:TI-2",
+"Analyse",
+"Evaluate credibility and relevance, threat profiles, actor TTPs, threat modelling, prediction."
+],
+[
+"S:TI-3",
+"Disseminate",
+"Share intelligence internally by role and externally with sector, authorities and partners."
+],
+[
+"S:TI-4",
+"Act and review",
+"Use intelligence to update controls, standards and plans; review the intelligence process."
+],
+[
+"C:SA:subject",
+"Situational Awareness",
+"A security event or signal"
+],
+[
+"C:SA:purpose",
+"Situational Awareness",
+"Log, monitor, correlate and alert on events across the environment."
+],
+[
+"S:SA-0",
+"Establish",
+"Logging and monitoring standards, SOC set-up, monitoring roles, log management."
+],
+[
+"S:SA-1",
+"Log",
+"Generate, collect, protect and retain audit and security logs; time synchronisation."
+],
+[
+"S:SA-2",
+"Monitor",
+"Continuous monitoring of networks, endpoints, users, privileged activity, connections, physical and cloud environments."
+],
+[
+"S:SA-3",
+"Correlate and analyse",
+"Baselines, correlation, anomaly and insider detection, event analysis."
+],
+[
+"S:SA-4",
+"Alert",
+"Alert thresholds and triggers, automated alerting to responders."
+],
+[
+"S:SA-5",
+"Tune",
+"Review and tune detection rules, thresholds, baselines and coverage as threats and tools change."
+],
+[
+"S:SA-6",
+"Verify",
+"Test intrusion-monitoring tools, prove event detection processes reliable, review log management standards and practices."
+],
+[
+"C:IR:subject",
+"Incident Response",
+"A security incident"
+],
+[
+"C:IR:purpose",
+"Incident Response",
+"Triage, declare, contain, eradicate, notify and learn from incidents."
+],
+[
+"S:IR-0",
+"Establish",
+"Incident response plan and policy, CSIRT, roles, playbooks, retainers, reporting channels."
+],
+[
+"S:IR-1",
+"Triage",
+"Initial analysis, categorisation, scoping and impact analysis of reported or detected events."
+],
+[
+"S:IR-2",
+"Declare and escalate",
+"Declaration criteria, classification, escalation to management and board."
+],
+[
+"S:IR-3",
+"Contain and eradicate",
+"Containment, isolation, eradication, automated response, coordination with recovery."
+],
+[
+"S:IR-4",
+"Notify and report",
+"Internal and external notification, regulator, customer and law-enforcement reporting."
+],
+[
+"S:IR-5",
+"Learn",
+"Post-incident review, root cause, lessons learned, plan updates, incident metrics."
+],
+[
+"C:FL:subject",
+"Forensics & Legal Discovery",
+"Digital evidence"
+],
+[
+"C:FL:purpose",
+"Forensics & Legal Discovery",
+"Be forensically ready; collect, preserve, analyse and present evidence lawfully."
+],
+[
+"S:FL-0",
+"Establish",
+"Forensic readiness policy, capability, qualified staff or providers, legal hold process."
+],
+[
+"S:FL-1",
+"Identify evidence",
+"Determine what evidence exists and is needed, where it is."
+],
+[
+"S:FL-2",
+"Collect",
+"Forensically sound collection in line with jurisdiction."
+],
+[
+"S:FL-3",
+"Preserve custody",
+"Secure storage, integrity, chain of custody, legal hold and e-discovery preservation."
+],
+[
+"S:FL-4",
+"Analyse and present",
+"Forensic analysis, documentation, presentation for legal action, review of readiness."
+],
+[
+"S:FL-5",
+"Verify forensic readiness",
+"Review and test forensic readiness, evidence handling and chain of custody; improve them from experience."
+],
+[
+"C:SR:subject",
+"Service Resilience & Capacity",
+"A critical service's ability to keep operating"
+],
+[
+"C:SR:purpose",
+"Service Resilience & Capacity",
+"Set availability and resilience requirements, plan capacity and redundancy, and monitor performance."
+],
+[
+"S:SR-0",
+"Establish",
+"Resilience strategy and program for critical services, availability management roles."
+],
+[
+"S:SR-1",
+"Identify critical services",
+"Identify critical business services, functions and their supporting resources."
+],
+[
+"S:SR-2",
+"Set resilience requirements",
+"Availability and resilience requirements, impact tolerances, points of failure."
+],
+[
+"S:SR-3",
+"Build capacity and redundancy",
+"Capacity planning, redundancy, alternate telecom and processing, resilience by design."
+],
+[
+"S:SR-4",
+"Monitor and review",
+"Capacity and performance monitoring, resilience reviews, failure trend analysis."
+],
+[
+"C:RC:subject",
+"Recovery Preparedness",
+"A recovery capability for a service or data set"
+],
+[
+"C:RC:purpose",
+"Recovery Preparedness",
+"Set recovery objectives, plan continuity, protect recovery assets, test, restore and return to service."
+],
+[
+"S:RC-0",
+"Establish",
+"BC/DR program, roles, crisis management structure."
+],
+[
+"S:RC-1",
+"Set recovery objectives",
+"BIA, RTO and RPO, recovery priorities, scenario analysis."
+],
+[
+"S:RC-2",
+"Plan continuity",
+"Continuity, DR, contingency and crisis plans, alternate processes, manual workarounds."
+],
+[
+"S:RC-3",
+"Protect recovery assets",
+"Backups, replication, alternate sites, isolation of backups."
+],
+[
+"S:RC-4",
+"Test recovery",
+"Backup restore tests, DR and BCP exercises, failover tests."
+],
+[
+"S:RC-5",
+"Restore",
+"Execute recovery, restore systems and data, resume operations."
+],
+[
+"S:RC-6",
+"Validate and return",
+"Verify integrity of restored data and systems, reconciliation, authorize return to normal."
+],
+[
+"C:PS:subject",
+"Personnel Security",
+"A person in the workforce"
+],
+[
+"C:PS:purpose",
+"Personnel Security",
+"Screen, contract, hold accountable and offboard the workforce; staff security roles and skills."
+],
+[
+"S:PS-0",
+"Establish",
+"Security roles and responsibilities, workforce security policy, staffing, succession, qualifications."
+],
+[
+"S:PS-1",
+"Screen",
+"Background verification before hire and on role change."
+],
+[
+"S:PS-2",
+"Contract",
+"Terms and conditions, NDAs, codes of conduct, acceptable use."
+],
+[
+"S:PS-3",
+"Hold accountable",
+"Compliance with policy, disciplinary process, performance linkage."
+],
+[
+"S:PS-4",
+"Offboard",
+"Termination and role-change responsibilities, asset return."
+],
+[
+"S:PS-5",
+"Verify personnel security",
+"Monitor and test that screening, agreements, accountability and offboarding controls operate as intended."
+],
+[
+"C:SE:subject",
+"Security Education & Culture",
+"A learning need of a role or audience"
+],
+[
+"C:SE:purpose",
+"Security Education & Culture",
+"Build awareness, role-based skills and a security culture across the workforce and leadership."
+],
+[
+"S:SE-0",
+"Establish",
+"Awareness and training program, culture objectives, ownership."
+],
+[
+"S:SE-1",
+"Assess needs",
+"Identify audiences and role-specific training needs, high-risk groups."
+],
+[
+"S:SE-2",
+"Design",
+"Design and update content for threats, policies and lessons learned."
+],
+[
+"S:SE-3",
+"Deliver",
+"Deliver awareness, role-based, board and specialist training; situational awareness bulletins."
+],
+[
+"S:SE-4",
+"Measure and refresh",
+"Measure effectiveness (e.g. phishing tests), completion, culture metrics; refresh."
+],
+[
+"C:TP:subject",
+"Third-Party & Supply Chain",
+"A supplier or service-provider relationship"
+],
+[
+"C:TP:purpose",
+"Third-Party & Supply Chain",
+"Identify, assess, contract, monitor and exit third-party and supply-chain relationships."
+],
+[
+"S:TP-0",
+"Establish",
+"TPRM and supply-chain risk program, policy, roles, supplier security requirements."
+],
+[
+"S:TP-1",
+"Identify",
+"Inventory third parties, discover unapproved relationships, identify fourth and nth parties."
+],
+[
+"S:TP-2",
+"Rank and due diligence",
+"Risk-rank by criticality; pre-contract security, financial and operational assessment; supply-chain risk assessment."
+],
+[
+"S:TP-3",
+"Contract",
+"Contractual security, data, audit, notification, location, SLA and exit terms."
+],
+[
+"S:TP-4",
+"Monitor",
+"Ongoing monitoring, assurance reports, audits, third-party access and connection monitoring."
+],
+[
+"S:TP-5",
+"Respond and exit",
+"Act on supplier incidents and issues, joint response, termination, exit strategy, data return."
+]
+]

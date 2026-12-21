@@ -1,0 +1,20 @@
+PASS the diagram is drawn: PAEs left, twenty regulations right, lines between 
+  PAEs 2 lines 9 width 900 rgb(192, 0, 0)
+    ['0', 'Fraud & impersonation on Authorise payment 14', True]
+    ['1', 'Payee detail tampering on Payment instructions 2', True]
+PASS lines are the USM red 
+PASS regulation counts in the diagram equal the table 
+PASS a regulation has lines exactly when it is touched 
+PASS every line ends on a PAE and a regulation of the diagram; no pair twice 
+PASS no regulation has more statements on one line than it has addressed 
+PASS pointing at a regulation shows only its lines 
+PASS the championship rule is stated under the diagram 
+PASS folded, the overview stays folded after Map 
+PASS moving away restores all lines 
+PASS a click on a regulation in the diagram chooses and maps it 
+PASS the diagram stays after the click 
+PASS as of Day 1: no diagram (nothing is secured) 
+PASS Japanese: axis titles and the explanation are in Japanese 
+PASS no page error 
+SUMMARY 15 of 15
+exit 0

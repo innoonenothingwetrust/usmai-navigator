@@ -1,0 +1,41 @@
+PASS start: the Scoreboard shows game scores, Day 4 scores and MVP points
+PASS owner: the block "Start again" is at the bottom of the Scoreboard, closed
+PASS a judge machine that is not the owner sees the Scoreboard without the block
+PASS opened: three lines with what is in the shared store now
+PASS first click asks for a second one and removes nothing
+PASS without a second click within 6 seconds the line goes back; nothing removed
+PASS game scores removed: every score record is marked with the same time; a record remembers the removal
+PASS the MVP points and the Day 4 records are untouched
+PASS Scoreboard: no game score left; Day 4 and MVP as before
+PASS the line says when and what was removed, and offers "Put them back"
+PASS another machine (judge) no longer shows the game scores either
+PASS put back: the score records are exactly as they were; the Scoreboard too
+PASS a third quick click right after a removal does not undo it
+PASS a moment later "Put them back" works
+PASS MVP points removed (the voided one too): marked, remembered; the Scoreboard has no player
+PASS put back: the MVP records are as they were (the voided award still void); the MVP table too
+PASS Day 4 removed: sheets and votes marked with one time; the removal remembers the round as it was
+PASS the round is empty again
+PASS Scoreboard: no Day 4 board, no Day 4 score, no Top Protector; game scores and MVP as before
+PASS the line: removed, 4 sheets, 2 showdown votes and the round; "Put them back"
+PASS another machine: no Day 4 board and no Day 4 score either
+PASS the trainer's Scores view is as before any Day 4: no reviews, order to draw, round not locked
+PASS put back: sheets (the rejected one still rejected), votes and round exactly as they were
+PASS the Scoreboard and the Day 4 board are as at the start
+PASS a removal that stops partway says so; what was removed stays marked; the rest is still counted
+PASS clicking again completes it: all six carry the time of the first try
+PASS a putting back that stops partway says so and can be clicked again
+PASS clicking again completes the putting back: all six as they were
+PASS a new score saved after a removal counts; "Put them back" is no longer offered for the old ones
+PASS a second removal is its own: putting back restores the new score only; the rehearsal scores stay removed
+PASS once a team is named again the old Day 4 can no longer be put back; the line shows the new round
+PASS an empty round shows no Day 4 board; a drawn order shows it
+PASS nothing in the store: the lines say "nothing there" and offer nothing (Day 4: the drawn order)
+PASS the block is not shown when the Scoreboard is projected on the full screen
+PASS Japanese: the block is in Japanese
+PASS Japanese, Scores view: "from N teams", the sentence under the table and the names after "No sheet yet from" are in Japanese
+errs [] []
+PASS no page error on either machine
+
+37 of 37 passed
+exit 0

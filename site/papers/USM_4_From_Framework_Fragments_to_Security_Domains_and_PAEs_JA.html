@@ -1,0 +1,331 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 4 フレームワークの断片からセキュリティドメインとPAEへ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;--f-body:"IBM Plex Sans","Hiragino Sans","Yu Gothic UI","Meiryo UI",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m4/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m4/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">ホワイトペーパー 4 本中 4</p>
+<h1 class="title">USM 4 フレームワークの断片からセキュリティドメインとPAEへ</h1>
+<p class="slogan"><u>ひとつ</u>のモデルで、サイバーセキュリティの<u>すべて</u>を</p>
+<p class="by">ジャック・レミ・フランクール · 初版　2026年11月</p>
+<p class="pdf"><a href="USM_4_From_Framework_Fragments_to_Security_Domains_and_PAEs_JA.pdf" target="_blank" rel="noopener">PDF版を開く</a></p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol><li class="h1"><a href="#preface">1 序文</a></li><li class="h1"><a href="#the-model-in-one-page">2 モデルを一頁で</a></li><li class="h1"><a href="#what-is-ingested-is-fragments">3 取り込まれるのは断片である</a></li><li class="h1"><a href="#from-fragments-to-subjects">4 断片から主題へ</a></li><li class="h1"><a href="#from-subjects-to-security-domains">5 主題からセキュリティドメインへ</a></li><li class="h1"><a href="#from-domains-to-paes">6 ドメインからPAEへ</a></li><li class="h1"><a href="#why-the-domains-are-limited-by-what-is-ingested">7 ドメインはなぜ取り込まれたものに限界づけられるか</a></li><li class="h1"><a href="#conclusions">8 結論</a></li></ol></nav>
+</header>
+<h1 id="preface">1 序文</h1>
+<p>セキュリティドメインはどこから来るのか。</p>
+<p>どのフレームワークもセキュリティを独自のドメイン —
+機能、ファミリー、条項、評価要素、戦術 —
+に分割し、同じ分け方をするものは二つとない。複数のフレームワークにまたがって働く実務者は、それぞれの分け方を学び、手作業で突き合わせる。統一セキュリティモデル（USM）は、もう一つの分け方を加えるのではない。そのセキュリティドメインは選ばれたものではない。それは、すべての記述を一つのモデルに置き、保護を生み出す唯一のループによって順序づけたときに、フレームワークの記述がなるものである。本書はその論証を全体として示す。フレームワークの記述とは何か、モデルにリフトされたときそれは何になるか、一つの主題についての記述がどのようにセキュリティドメインに並ぶか、一つのステージの中の記述がどのように保護保証表現（PAE）に完成するか、そしてドメインとそのPAEがなぜ出典の入れたものしか保持できないか。モデルの全体はUSM
+1に、セキュリティドメインはUSM
+2に述べられており、§2はこの論証に必要な部分を再掲する。</p>
+<p>断片 → 主題 → セキュリティドメイン → PAE。限界は断片の山である。</p>
+<p>四部作のホワイトペーパー。<em>USM 1
+統一セキュリティモデルとその保護保証表現（PAE）</em>はモデル —
+4つの概念、5つのアクター、3つのレベル、原則的な関係性 —
+とその表現の単位であるPAEを述べる。<em>USM 2
+セキュリティドメイン</em>はPAEをセキュリティドメインに編成する。セキュリティドメインとは原則的なセキュリティチェーンであり、それぞれが一つの主題を保護システムのループに沿って追う。<em>USM
+3
+セキュリティフレームワークの正規化</em>は、出典の記述がどのように原則的なPAEになるか、この方法がなぜニューロシンボリックであるか、完全性とは何を意味しうるかを説明する。<em>USM
+4
+フレームワークの断片からセキュリティドメインとPAEへ</em>（本書）は、フレームワークの断片から主題へ、セキュリティドメインへ、その中のPAEへと至る論証を全体として示し、ドメインがなぜ取り込まれたものによって限界づけられるかを示す。四つの論文は互いに依存する。セキュリティドメインはモデルから組み立てられ、この方法はあらゆる出典をセキュリティドメインに射影し、第四の論文はその射影が出典の入れたものしか保持できない理由を示す。各論文は単独でも読めるが、他の論文を参照として用いる。</p>
+<h1 id="the-model-in-one-page">2 モデルを一頁で</h1>
+<p>USMは、あらゆるサイバーセキュリティの記述を四つの概念で表現する —
+価値：創出され、保存され、転送されるもの。リスク：それを脅かすもの。セキュリティ：それを保護するもの。保証：それが保護されているという確信。これらは五つのアクターが担う。デジタルシステム、脅威ベクトル、セキュリティポリシー、セキュリティシステム、保証プログラムである。各アクターは他のアクターに対して刻み込まれた振る舞いを持ち、それは番号を付けた関係として表現される（図1）。</p>
+<figure id="_Toc400001"><img src="m4/media/fig_l1.png" alt="The five USM actors at the system level and their relationships 1, 2.1, 2.2, 3.1, 3.2, 3.6, 3.7, 3.8, 4.1 and 4.2." loading="lazy"><figcaption>図1：システムレベルの統一セキュリティモデル：五つのアクターと番号を付けた関係。右側の三つのアクターが保護システムを形成する</figcaption></figure>
+<p>右側の三つのアクターは一つのシステム、すなわち保護システムを形成する。デジタルシステムの鏡像である。そのループがセキュリティ側全体のエンジンである。ポリシーが指示し（3.1
+価値を保護する、3.2
+セキュリティシステムに資源を配分する）、セキュリティシステムが提供し（3.6
+セキュリティを確保する、3.8 検知する、3.9
+是正する）、保証プログラムが検証し（4.1
+検証する）、その結果をポリシーに表明する（4.2）。境界から出ていくものが保護であり、それはデジタルシステムから出ていくものが価値であるのと同じである。提供されたセキュリティは、受け取った保護ではない。どのポリシーも義務づけない内部統制は資源のない努力であり、誰も検証しない内部統制は主張にすぎない。</p>
+<p>モデルは三つの解像度で読まれる。L1では五つのアクターが一度ずつ現れる。L2ではデジタルシステムとセキュリティシステムが人間、プロセス、資産に開き、L3では各資産がそのコード、データ、ハードウェアに開く。関係番号はレベルによって変わらず、それこそが集約と分離を機械的にするものである（図2）。</p>
+<figure id="_Toc400002"><img src="m4/media/fig_levels.png" alt="The three PAE levels side by side with aggregation upward and decomposition downward." loading="lazy"><figcaption>図2：三つの解像度で見る一つのモデル：L1
+システム、L2 人間・プロセス・資産、L3 コード・データ・ハードウェア</figcaption></figure>
+<p>表現の単位は保護保証表現（PAE）である。一つの対象、一つの脅威、一つのセキュリティ要素、一つの保証を、対象のレベルで四つの概念によって書いたものである。PAEは、一つの物事についてループ全体を担う最小の記述である。何が危険にさらされているか、何がそれを脅かすか、何が脅威に応えるか、その答えが機能するとどうやって知るか。四つの役割に満たない記述はPAEではない。それはPAEの断片である。</p>
+<h1 id="what-is-ingested-is-fragments">3 取り込まれるのは断片である</h1>
+<p>サイバーセキュリティの知識は、内部統制カタログ、規制、監督ガイドライン、検査ハンドブック、脅威ライブラリに、異なる機関が異なる読者のために、それぞれ独自の語彙、構造、スコープで書いている。四つの概念を念頭に読めば、それらのどれもが要求事項を一つの側面から見ていることがわかる（表1）。内部統制カタログは何を守るか、どう守るかを述べる。価値とセキュリティである。検査ハンドブックは何を守るか、検査官が何をテストするかを述べる。価値と保証である。脅威ライブラリは攻撃者が何をするか、何がそれを止めるか、どう模倣するかを述べる。リスク、セキュリティ、保証である。四つの概念すべてを明示する種類の文書はなく、したがってそのどれの中の記述も、完全なPAEではない。</p>
+<table id="_Toc500001">
+<caption>表1：各種類の文書が明示するものと、推定に委ねるもの</caption>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>文書の種類</th>
+<th>明示するもの</th>
+<th>明示しないもの</th>
+<th>典型的な記述</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>内部統制カタログ、規制</td>
+<td>価値 · セキュリティ</td>
+<td>リスク · 保証</td>
+<td>「システムの脆弱性を定期的にスキャンする。」何を守るか、どう守るか。脅威は内部統制の不在を言い換えたものであり、証明は名指されない。</td>
+</tr>
+<tr class="even">
+<td>検査ハンドブック、評価手順</td>
+<td>価値 · 保証</td>
+<td>リスク · セキュリティ</td>
+<td>「スキャンが実施され、発見事項が追跡されているかを判断する。」何を守るか、検査官が何をテストするか。内部統制はテストから含意される。</td>
+</tr>
+<tr class="odd">
+<td>脅威ライブラリ</td>
+<td>リスク · セキュリティ · 保証</td>
+<td>価値</td>
+<td>「攻撃者は外部公開アプリケーションを悪用する。パッチ適用で緩和し、技法を模倣してテストする。」攻撃者が何をするか、何がそれを止めるか、どう証明するか。危険にさらされる価値は汎用的である。</td>
+</tr>
+</tbody>
+</table>
+<p>これが第一の前提であり、モデルについてではなく文書についての事実である。カタログは組織に何をすべきかを告げるために書かれ、何から守るかを告げるためではない。ハンドブックは検査官に何を見るべきかを告げるために書かれ、どの内部統制がそれを生むかを告げるためではない。したがって各記述は断片
+— 四つのリンクから成るチェーンのうちの一つ、二つ、または三つ —
+であり、すべての出典の山は断片の山である（図3）。断片は出典ごとに集まる。出典は語彙を共有しないからである。そして四つのリンクすべてを持つ断片はない。四つの概念すべてを明示する出典はないからである。</p>
+<figure id="_Toc400003"><img src="m4/media/fig_m_pile.png" alt="The pile of fragments: a grey terrain with twenty-one named source documents, each the centre of a cluster of hundreds of small chain fragments coloured gold, red, blue or orange for the notions the statement states, never all four." loading="lazy"><figcaption>図3：断片の山：各出典が一つのクラスター、各記述が一つ、二つ、または三つのリンクの断片
+— 決して四つではない</figcaption></figure>
+<p>断片の山が入力であり、唯一の入力である。以下に続くものはどれも、山に知識を加えない。リフト、ドメイン、PAEは、山を並べ直す方法であり、それによって山が含むものが見えるようになり、山に欠けているものもまた見えるようになる。</p>
+<h1 id="from-fragments-to-subjects">4 断片から主題へ</h1>
+<p>断片は、それが四つの役割のどれを満たすかを読み取り、それぞれをそれが名指す要素の上に、その要素のレベルで置くことによってモデルにリフトされる。サーバーにパッチを当てる内部統制は、そのセキュリティをセキュリティプロセスに、その価値をL2の技術資産に着地させる。ライブラリを悪用する技法は、その脅威をL3のコード部品に着地させる。プログラムを承認するポリシーは、L1のシステム全体に着地する。リフトは図4に描かれている。断片は山からその対象のレベルまで上昇し、各リンクはその概念の要素に着地する
+—
+脅威はそれが脅かすものに、価値は守られるものに、セキュリティはそれに対抗するものに、保証はそれが機能することを証明するものに。</p>
+<figure id="_Toc400004"><img src="m4/media/fig_m_lift.png" alt="The pile below and, above it, a cylinder of three strata holding the L1, L2 and L3 figures of the USM; red, gold, blue and orange beams rise from fragments in the pile to the threat, value, security and assurance elements of each level." loading="lazy"><figcaption>図4：リフト：各断片はその対象のレベルまで上昇し、その概念の要素に着地する</figcaption></figure>
+<p>リフトされると、断片は山の中では共有していなかったものを共有する。すべての断片は、何か保護的なことを言うためには、それが何についてのものか、その主題
+— 脆弱性、バックアップ、アイデンティティ、変更、インシデント —
+を名指さなければならない。主題とは、その記述が状態を変え、または観察する当のものだからである。カタログの「脆弱性をスキャンする」、ハンドブックの「スキャンが実施されているかを判断する」、脅威ライブラリの「攻撃者はパッチ未適用のソフトウェアを悪用する」は、三つの語彙と一つの主題を用いている。モデルの中ではそれらは同じ対象と同じ脅威に着地し、したがってどの出典から来たかにかかわらず主題ごとに集まる。主題は断片が共有する第一の座標であり、ドメインが組み立てられる座標である。</p>
+<h1 id="from-subjects-to-security-domains">5
+主題からセキュリティドメインへ</h1>
+<p>一つの主題についての断片が、すべて同じことを主題に対して行うわけではない。あるものは能力を存在させる
+— ポリシー、標準、役割、ツール。あるものは主題を見つける —
+台帳、スキャン、開示の窓口。あるものはそれを判断する —
+分析、格付け、優先順位。あるものはそれに働きかける —
+パッチ、緩和、受容されたリスク。あるものは成果を証明する —
+検証、測定、報告。これらは著者が選んだ五種類の記述ではない。保護システムのループを一つの主題に適用したものである。確立はポリシーが指示すること、識別・評価・実行はセキュリティシステムが提供すること、検証は保証プログラムが検証することである。ループによって順序づけられると、一つの主題についての断片は因果的に順序づけられたステージに収まり、各ステージは次のステージの条件となる。見つかっていないものは評価できず、評価されていないものは対応できず、対応されていないものは検証できない。</p>
+<p>その順序づけられた集合が原則的なセキュリティチェーンであり、そのチェーンがセキュリティドメインである。一つの主題、五つのパターンステップ、主題が必要とするだけのステージ。ドメインは組織が運営するプログラムの名前であり、チェーンはその形である。図5はその一つを示す。アタックサーフェスと脆弱性管理は、弱点または露出を七つのステージを通して追い、そのうち二つが識別の下に（見つける能力、次に発見そのもの）、二つが評価の下に（分析、次に優先順位）ある。ステージが主題を別のドメインに引き渡すところ
+— 発見された脆弱性を修正のために構成と変更へ —
+では、その引き継ぎは二つのドメインの間の関係であって、どちらのステージでもない。</p>
+<figure id="_Toc400005"><img src="m4/media/fig_vmchain.png" alt="The seven stages of the Attack Surface and Vulnerability Management security domain with pattern steps and PAE counts." loading="lazy"><figcaption>図5：セキュリティドメイン：アタックサーフェスと脆弱性管理、五つのパターンステップの下の七つのステージ、そして構成と変更への引き継ぎ</figcaption></figure>
+<p>四つのルールがドメインを原則的に保つ。一つの主題を追うこと。すべてのPAEはちょうど一つのステージに属すること。選択肢はステージではないこと
+—
+パッチ適用、緩和、露出の低減、リスクの受容は、一つの脆弱性に対応する四つの方法であって、四つのステージではない。そして引き継ぎはステージではなく関係であること。これらのルールの下では、ドメインは設計されるのではなく、見出される。どのドメインも追っていない主題についての断片の新しい一群をリフトに与えれば、断片は自らのステージに収まっていく。ドメインはそのようにして生まれ、それが唯一の生まれ方である。</p>
+<table id="_Toc500002">
+<caption>表2：セキュリティドメインを一つ開く：アタックサーフェスと脆弱性管理、そのステージと例となるPAE</caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 14%" />
+<col style="width: 70%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ステージ</th>
+<th>ステップ</th>
+<th>原則的なPAEの例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VM-0 確立</td>
+<td>確立</td>
+<td>PAE-VM-0015 Establish and maintain capabilities for ongoing
+vulnerability management · PAE-VM-0010 Define standards and procedures
+for prioritizing vulnerability and penetration-test findings</td>
+</tr>
+<tr class="even">
+<td>VM-1 識別</td>
+<td>識別</td>
+<td>PAE-VM-0044 Define the breadth and depth of vulnerability scanning
+coverage · PAE-VM-0076 Receive vulnerability disclosures from sharing
+forums, third parties and internal sources</td>
+</tr>
+<tr class="odd">
+<td>VM-2 発見</td>
+<td>識別</td>
+<td>PAE-VM-0082 Perform automated vulnerability scans of externally
+exposed assets at least monthly · PAE-VM-0030 Perform systematic
+vulnerability scans or reviews</td>
+</tr>
+<tr class="even">
+<td>VM-3 評価</td>
+<td>評価</td>
+<td>PAE-VM-0043 Correlate scan output to detect multi-vulnerability and
+multi-hop attack vectors · PAE-VM-0078 Determine the validity of
+disclosed vulnerabilities</td>
+</tr>
+<tr class="odd">
+<td>VM-4 優先順位付け</td>
+<td>評価</td>
+<td>PAE-VM-0033 Prioritize issues identified through vulnerability
+scanning or penetration testing · PAE-VM-0111 Prioritize and track
+missing patches across all environments</td>
+</tr>
+<tr class="even">
+<td>VM-5 対応</td>
+<td>実行</td>
+<td>PAE-VM-0001 Apply patches within risk- and criticality-based target
+time frames · PAE-VM-0018 Formally accept the risk of a vulnerability
+when mitigation is not selected · PAE-VM-0032 Prioritize and remediate
+emergency or zero-day vulnerabilities</td>
+</tr>
+<tr class="odd">
+<td>VM-6 検証</td>
+<td>検証</td>
+<td>PAE-VM-0101 Validate that remediated vulnerabilities are fully
+addressed · PAE-VM-0071 Measure the time between flaw identification and
+flaw remediation</td>
+</tr>
+</tbody>
+</table>
+<h1 id="from-domains-to-paes">6 ドメインからPAEへ</h1>
+<p>一つのドメインの一つのステージの中で、断片は互いを完成させる。同じ原子的要求事項を述べる断片
+—
+カタログの「毎月スキャンする」、規制の「リスクに基づく頻度でスキャンする」、ハンドブックの「スキャンが実施されているかを判断する」
+—
+は一つの表現に統合され、一つの出典が述べずにおいたものを別の出典が補う。カタログの内部統制がハンドブックのテストと脅威ライブラリの攻撃者に出会う。その結果がPAEである。一つの対象、一つの脅威、一つのセキュリティ要素、一つの保証が、一つのレベル、一つのドメインの一つのステージにある。その来歴は、それを完成させた断片であり、それぞれが自らの言葉のまま保持されるため、PAEはそれを述べるすべての出典に答えることができる。図6はドメインをそのときの姿として描く。横に五つのステップ、縦にPAE、各PAEは連結された四つの概念である。</p>
+<figure id="_Toc400006"><img src="m4/media/fig_chaingrid.png" alt="Five pattern steps across and, under each, PAEs drawn as four linked icons: a security domain is a grid, stages across and PAEs down." loading="lazy"><figcaption>図6：グリッドとしてのセキュリティドメイン：横にパターンステップ、縦にPAE、各PAEは連結された四つの概念
+— 対象、脅威、セキュリティ、保証</figcaption></figure>
+<p>表3は同じドメインの二つのPAEを完成させたものである。両者は対象クラスと脅威クラスを共有し、モデルが可視化する一点で異なる。セキュリティ要素がどこに接続するかである。パッチ適用は脅威が働く前に脅かされる資産に接続するため、予防的であり、資産のセキュリティを確保する（3.6）。スキャンは脅威そのものに接続する
+— 悪用経路を検知するのであって、資産を遮蔽するのではない —
+ため、検知的であり、脅威を指す（3.8）。同じ読み方が他の種類も与える。是正的統制は脅威の後に損なわれた要素に接続する（3.9）。ポリシー行為はポリシーの働きである（3.1、3.2）。保証行為は保証プログラムの働きである（4.1）。内部統制の種類は出典が付けるラベルではない。それは断片がどこに着地するかの帰結である。</p>
+<table id="_Toc500003">
+<caption>表3：同じドメインの二つのPAEを完成させる：一つは予防的、一つは検知的</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 41%" />
+<col style="width: 41%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>PAE-VM-0001 Apply patches within risk-based time
+frames</strong></th>
+<th><strong>PAE-VM-0082 Scan externally exposed assets at least
+monthly</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>位置</td>
+<td>VM-5 対応（実行）。レベルL2、価値側（V<em>）。</em></td>
+<td>VM-2 発見（識別）。レベルL2、価値側（V<em>）。</em></td>
+</tr>
+<tr class="even">
+<td>対象</td>
+<td>既知の脆弱性を抱える技術資産（VA）。</td>
+<td>外部に公開された技術資産（VA）。</td>
+</tr>
+<tr class="odd">
+<td>脅威</td>
+<td>攻撃者による既知の脆弱性の悪用。2.1 VAを脅かす。</td>
+<td>攻撃者による未発見の脆弱性の悪用。2.1 VAを脅かす。</td>
+</tr>
+<tr class="even">
+<td>セキュリティ</td>
+<td>パッチ適用プロセス、予防的：3.6
+VAを守る。セキュリティ要素はパッチではなくプロセスである。</td>
+<td>スキャンプロセス、検知的：3.8.1
+VAへの脅威を検知する。資産ではなく脅威を指す。</td>
+</tr>
+<tr class="odd">
+<td>保証</td>
+<td>パッチが目標時間内に適用されていることの検証（4.1）：パッチ記録の検査、インタビュー、テスト。</td>
+<td>スキャンが所定の頻度で実行され、公開資産を網羅していることの検証（4.1）：スキャン記録の検査。</td>
+</tr>
+<tr class="even">
+<td>完成させた出典</td>
+<td>カタログが内部統制を明示し、検査ハンドブックがテストを明示する。脅威は内部統制から推定され、そう印される。</td>
+<td>カタログが内部統制を明示し、脅威ライブラリが攻撃者と技法を明示し、ハンドブックがテストを明示する。</td>
+</tr>
+</tbody>
+</table>
+<p>この例はまた、完成が何を行い、何を行わないかを示す。PAE-VM-0001の脅威は、その背後のどの出典も明示していない。それは内部統制から推定される
+— パッチは悪用を塞ぐために存在する —
+のであり、レジストリはそれを推定と印す。PAE-VM-0082の脅威は明示されている。脅威ライブラリがそれを語るからである。どちらのPAEも表現としては完全であるが、観察として完全なのは一方だけである。この区別は保たれ、それが次節の要である。</p>
+<h1 id="why-the-domains-are-limited-by-what-is-ingested">7
+ドメインはなぜ取り込まれたものに限界づけられるか</h1>
+<p>上記のすべては、山の並べ直しである。したがって、ドメインとそのステージとそのPAEは、三つの点で山によって限界づけられる。</p>
+<ul>
+<li><p>主題。ドメインは出典が書いている主題しか保持しない。どの出典も追わない主題は、どれほど重要であってもドメインを持たない。それについて最初に書く出典が、ドメインを連れてくる。</p></li>
+<li><p>ステージ。ドメインの中で、ステージは出典が踏むステップしか保持しない。出典が決して検証しないドメインは薄い検証のステージを持つが、その薄さは出典についての事実であって、検証が不要だという判断ではない。どの出典もドメインを名指しで検証しないところでは、レジストリは派生保証PAEを保持する。山が実際に含む一つの汎用的な要求事項から特殊化され、派生と印されたものであり、著者の意見で埋められるのではなく、ギャップが見えたままになる。</p></li>
+<li><p>概念。PAEの中で、概念はいずれかの出典が明示したものしか保持しない。どの出典も明示しないものは推定し、そう印すことはできる
+—
+カタログの内部統制からその脅威を、ハンドブックのテストからその内部統制を
+—
+が、観察することはできない。脅威が推定されたPAEはその列において仮説であり、四つの概念すべてが明示されたPAEは、三種類の文書が一つの要求事項の上でたまたま出会った場所である。</p></li>
+</ul>
+<p>したがってこの限界は方法の弱点ではなく、その誠実さである。出典が入れたものしかレジストリにはなく、記述に遡れないものはレジストリから出ていかない。薄い検証のステージを持つドメイン、脅威が推定されたPAE、ドメインをまったく持たない主題
+—
+それぞれが山についての事実であり、数えられるものとなり、それぞれがそれを変えるであろう出典の種類を名指す。推定された脅威には脅威ライブラリ、推定された証明には保証標準、欠けている主題には新しい実務の体系である。この表現は山が完全である限りにおいて完全であり、山に供給することが、それをより完全にする唯一の方法である。</p>
+<h1 id="conclusions">8 結論</h1>
+<ol type="1">
+<li><p>フレームワークの記述はPAEの断片であって、PAEではない。各種類の文書は四つの概念の一部を明示し、決してすべてを明示しない。山は断片の山である。</p></li>
+<li><p>モデルにリフトされると、断片は主題ごとに集まる。主題はあらゆる保護的な記述が名指さなければならない唯一のものであり、ドメインが組み立てられる座標である。</p></li>
+<li><p>保護システムのループを通して追われた主題がセキュリティドメインである。そのステージが因果的に順序づけられるのはループがそうだからであり、ドメインは設計されるのではなく見出される。</p></li>
+<li><p>PAEとは、一つのステージの断片が完成させるものである。一つの対象、一つの脅威、一つのセキュリティ要素、一つの保証。その内部統制の種類は、セキュリティ要素がどこに接続するかである。</p></li>
+<li><p>ドメインとそのPAEは山によって限界づけられる。主題、ステージ、概念は出典が入れたものしか保持しない。推定されたものは印され、欠けているものは数えられる。出典が入れたものしかレジストリにはない。</p></li>
+</ol>
+<p>このシリーズ。USM 1はモデルとPAEを、USM
+2はセキュリティドメインを、USM
+3はあらゆる出典をそこに載せる方法を、そして本書はドメインとそのPAEがなぜ山によって限界づけられるかを述べた。レジストリはここから続く。</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

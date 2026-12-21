@@ -1,0 +1,72 @@
+PASS title 
+PASS mode work 
+PASS mode chains 
+PASS mode threats 
+PASS mode graph 
+PASS mode build 
+PASS mode theory 
+PASS mode manual 
+PASS mode cases 
+PASS mode games 
+PASS link #PAE-IA-0008 opens PAE page 
+PASS link #g-V.attack opens ATT&CK coverage 
+PASS link #game-E8 opens game E8 
+PASS link #build opens Build canvas 
+PASS link #case-uc3 opens use case 3 
+PASS PAE page: four parts and frameworks 
+PASS 22 security domains listed 
+PASS threat map has cells 
+PASS smoke: no page error 
+PASS Workbench lists Protection plans 
+PASS Workbench page says no "program" 
+PASS PAE page offers Add to plan 
+PASS Matrix offers the Quality Management Plan 
+PASS threat class page offers a protection plan 
+PASS …and it opens a plan in the Workbench 
+PASS example project: Day 3 reads 9 of 9 
+PASS project page: no step "Programs for this target" 
+PASS plan: no page error 
+PASS html lang is ja 
+PASS Japanese: no rejected form on the nine mode pages 
+PASS Japanese mode names 
+PASS Japanese Workbench names the protection plan 
+PASS PAE titles read in Japanese (12 sampled) 
+PASS the four lines of a PAE stay in English 
+PASS Japanese canvas shows AV and AR, not VER or REP 
+PASS back to English: AV and AR there too (v629), no VER or REP 
+PASS English palette, readout and panels: AV and AR, no VER or REP 
+PASS the saved model still carries the ids VER and REP 
+PASS English icon key is the English sheet 
+PASS Japanese icon key is the Japanese sheet 
+PASS ja: no page error 
+PASS guide: 111 figures, each file present 
+PASS guide: 91 headings, unique ids 
+PASS guide: dated 5 December 2026, v701 
+PASS guide: "program" only where it is not the plan 
+PASS guide: PDF present 
+PASS Manual: contents list 91 sections 
+PASS Manual: caption and date line say 5 Dec 2026 
+PASS Manual: the guide is shown in the frame 
+PASS Manual: outline ids = guide heading ids 
+PASS Manual: every "open at this view" id is a heading 
+PASS Japanese guide: its own 106 pictures (guide_ja/), all present, and the same 88 section ids 
+PASS Japanese guide: it says which pictures are in Japanese 
+PASS Japanese guide: no rejected form, no unresolved label 
+PASS Japanese guide: written in Japanese 
+PASS Japanese guide: PDF present 
+PASS Manual in English shows the English guide 
+PASS switching to Japanese in the Manual shows the Japanese guide 
+PASS Japanese Manual: contents, title and date line in Japanese 
+PASS Japanese Manual: 91 sections listed 
+PASS Japanese Manual: PDF link is the Japanese PDF 
+PASS Japanese: Manual opened from the Workbench lands on its section 
+PASS Japanese guide in the frame has its pictures 
+PASS back to English: the English guide, same section 
+PASS manual: no page error 
+PASS Theory: four white papers 
+PASS Theory: fifteen training modules 
+PASS Theory: a paper is shown 
+PASS Theory in Japanese: the Japanese edition 
+PASS theory: no page error 
+SUMMARY 70 of 70 | failed: []
+exit 0

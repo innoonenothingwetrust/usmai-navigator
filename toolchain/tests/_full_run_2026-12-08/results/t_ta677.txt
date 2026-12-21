@@ -1,0 +1,11 @@
+PASS the trainer sets a machine to TA, then to Not chosen: the laptop is read-only, then a team machine again 
+PASS a laptop that switched TA view on itself (trainer code), then set to TA and to Gold by the trainer: it leaves TA view 
+PASS …and stays out after a reload 
+PASS Forget on a TA machine also ends its TA view (the TA setting is removed with the record) 
+PASS a TA view the trainer did not touch stays on (also after a reload) 
+PASS after the trainer ended it, the TA can switch TA view on again with the code, and it holds 
+PASS Release: first click asks to click again; the window redraws; the second click still releases the lead 
+PASS no page error on any machine 
+
+8/8
+exit 0

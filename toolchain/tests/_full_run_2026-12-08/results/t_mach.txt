@@ -1,0 +1,29 @@
+PASS every machine records when it first joined (since), and keeps it 
+PASS each machine reads its own name in its Team box: Gold 8-1, Gold 8-2, Red 8-1, Machine 8-n 
+   rows: [['T7', 'Machine 7-1 LEAD · — · ud3s · #XYTU · today 06:57 · also in Team 8'], ['T8', 'Gold 8-1 LEAD · Kenji · flth · #XYTU · today 06:58'], ['T8', 'Gold 8-2 · Taro · 7uj3 · #XYTU · today 06:58'], ['T8', 'Red 8-1 · Aoi · areh · #XYTU · today 06:58'], ['T8', 'Machine 8-1 · — · ud3s · #XYTU · today 06:58 · also in Team 7'], ['T8', 'Machine 8-2 · Ren · m24z · #XYTU · today 06:58']]
+PASS the trainer sees the five machines of Team 8 by name, in the order gold, red, no colour 
+PASS each row says when the machine last opened the Navigator ("today hh:mm") 
+PASS the machine seen on two teams says so on both 
+PASS the trainer sets Ren to Red: Ren becomes Red 2 (Aoi joined first and stays Red 1) 
+PASS Ren's own Team box follows: Team 8 Red 2 
+PASS the panel of the trainer stayed open on Members 
+PASS after a reload Taro is still Gold 2 
+PASS the trainer is offered to forget the machines with no name and no colour: 1 (E on Team 8; on Team 7 E is the lead and is kept) 
+PASS Forget on Aoi (machine closed): the record is gone and Ren is now Red 1 
+PASS the first click removes nothing and asks to click again 
+PASS the second click removes the unnamed record of Team 8 and nothing else (the lead of Team 7 stays) 
+PASS names, colours and the code of the trainer are untouched 
+PASS the lead of the team has no Forget button; the two others have 
+PASS a machine forgotten by mistake comes back the next time it opens the page, under the same name 
+   accounts: ['Kenji · Ren · Taro · 4 machines · account #XYTU · today 06:59']
+PASS the Accounts list gives the day with the time 
+   T3: ['Machine 3-1 · — · oooo · #SYTU · 3 Nov 10:10', 'Machine 3-2 · — · yyyy · #SYTU · yesterday 06:59']
+PASS yesterday and older days are written out 
+   ja: すべて開く · すべて閉じる |  | 審査員 | · 0 | 全チームのプロジェクトを表示 · チームには参加しません |  | まだいません：アカウントの行で「審査員」を選びます。 |  | チーム 1 | · 0 | · | マシンの参加なし | リード | まだ参加なし | 保留 |  | このチームにはまだアカウントがなく、マシンも参加していません。 |  | チーム 2 | · 0 | · | マシンの参加なし | リード | まだ参加なし | 保留 |  | このチームにはまだアカウントがなく、マシンも参加していません。 |  | チーム 3 | · 2 | · | ✗ リードなし | · | 昨日 06:59 | リード | まだ参加なし | 保留 | マシン 3-1 | · | — | · | oooo | · | #SYTU | · | 11月3日 10:10 | 未選択 | ゴールド | レッド | ブルー | オレンジ | TA | リードにする | 削除 | マシン 3-2 | · | — | · | yyyy | · | #SYTU | · | 昨日 06:59 | 未選択 | ゴールド | レッド | ブルー | オレンジ
+PASS in Japanese the names, the day and Forget are translated 
+PASS no page error on trainer 
+PASS no page error on A 
+PASS no page error on B 
+PASS no page error on D 
+23 of 23 pass
+exit 0

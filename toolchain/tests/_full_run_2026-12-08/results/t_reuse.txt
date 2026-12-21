@@ -1,0 +1,18 @@
+PASS the overview is listed in the Graph sidebar 
+PASS the page opens by its link 
+PASS one chip per framework, ATT&CK left out 
+PASS nothing chosen: a hint, no bars 
+   rows: ['CIS v8 38% 60 of 156 PAEs already covered · 96 new', 'NIST 800-171 35% 104 of 295 PAEs already covered · 191 new', 'OCC 34% 33 of 96 PAEs already covered · 63 new', 'NIST IR 8374 30% 23 of 76 PAEs already covered · 53 new', 'EBA ICT 29% 61 of 211 PAEs already covered · 150 new']
+PASS bars for every other framework 
+PASS each bar: percent, covered of total, new; the numbers add up 
+PASS sorted by share covered 
+PASS headline: 2 complied with, distinct PAEs 
+PASS a bar opens the New list by security domain 
+PASS Already covered lists the shared PAEs 
+PASS the choice is remembered after a reload 
+PASS Post to Workbench puts the result in a notebook 
+PASS Clear the choice empties it 
+PASS Japanese: heading and a bar line are translated 
+PASS no page error 
+SUMMARY 15 of 15
+exit 0

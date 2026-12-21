@@ -1,0 +1,19 @@
+PASS Linked: AV 4.1 validate SPr 
+PASS Linked: SA 3.3 enable SPr · 2 other valid relation 
+PASS No canonical USM relationship links Verifier and V 
+PASS Frozen 
+PASS Hide reveal 
+PASS Slide end state 
+PASS How the frameworks flow into the 22 security domai 
+PASS Figures · 5 
+PASS Nothing to undo 
+PASS Saved in the Workbench as “Payments platform — my  
+PASS Added space on the right. Scroll the canvas to mov 
+PASS open tab, link #game-E8 -> m-games
+PASS open tab, link #build -> m-build
+PASS open tab, link #game-D4-P -> m-games
+PASS open tab, link #PAE-IA-0008 -> m-chains
+PASS open tab, link #case-uc3 -> m-cases
+errors []
+SUMMARY 17 of 17
+exit 0

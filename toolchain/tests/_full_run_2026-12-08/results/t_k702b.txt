@@ -1,0 +1,29 @@
+build v712
+   lead: Team 1 · lead · shared ✓ ⌄ | member: Team 1 · member · sandbox ⌄
+PASS  lead of Team 1 · Threat Registry refined by "encryption": the line reads "Refined to 50 … See the list ↓ Post to Workbench"
+PASS  NEW · lead · the menu reads "Post this list to the Workbench" and offers a new notebook
+PASS  NEW · lead · posted: "Posted to “encryption”", one more notebook in this browser
+PASS  NEW · lead · the notebook is in the team's document of the shared storage (wb/T1): a List block “encryption” with 50 PAEs
+PASS  member of Team 1 · Expressions, the search "encryption" lists 50 PAEs with "Post to Workbench" under the count
+PASS  NEW · member · posted, and the notebook is in the member's own document of the shared storage (wb/T1__device): a List block with the same 50 PAEs as the lead's
+PASS  … the team's document (wb/T1) is not touched by the member's post
+PASS  member · notebooks filled to 195,000 bytes for the test, through the page (a notebook "FILL" with one long note); the member's stored document follows (195474 bytes)
+PASS  NEW · member · the list "security" (806 PAEs, about 11 KB) would take the notebooks past 200,000 bytes: the menu reads "This list does not fit in your notebooks"
+PASS  NEW · … and says what to do: "The notebooks of a team are saved together, and yours are nearly full. In the Workbench, delete a list or a notebook you no longer need, or narrow this list. Then post again."
+PASS  NEW · … it offers no notebook to post into, posts nothing and shows no "Posted" message; the notebooks are as they were
+PASS  … the menu closes like any other
+PASS  NEW · member · Japanese: the same menu reads このリストはノートブックに入りきりません, with no English left in its note
+PASS  NEW · member · a list of 50 PAEs still fits: the menu is the usual one ("Post this list to the Workbench")
+PASS  NEW · … it is posted; the member's notebooks are 195921 bytes and the document in the shared storage 196395 bytes, under the 262,144 of the platform
+PASS  NEW · member · Threat Registry refined by "security" (806 threats): its Post answers the same way
+PASS  member · a PAE page posts as before, full notebooks or not ("Post this PAE to the Workbench")
+   lead after the fill: 1258 195000 True | Team 1 · lead · shared ✓ ⌄
+PASS  NEW · lead · with notebooks filled the same way (195000 bytes), the list "security" is not posted and the menu says why
+PASS  trainer (in no team) · the same filled notebooks (195000 bytes): the menu is the usual one
+PASS  NEW · trainer · the long list is posted (806 PAEs): no limit for a seat that saves no team document
+PASS  trainer · nothing of the trainer's notebooks is written to the shared storage (as before)
+PASS  no page error on the page of the trainer
+PASS  no page error on the page of the lead
+PASS  no page error on the page of the member
+24 of 24 passed
+exit 0

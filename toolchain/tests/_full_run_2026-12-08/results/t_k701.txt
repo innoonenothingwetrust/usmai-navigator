@@ -1,0 +1,64 @@
+PASS no Digital System on the canvas: Day 1 is 7 of 8, the red line is "A Digital System at the root (DS composed of VPr)" 
+PASS NEW · the Issues tab and the Issues button read "✗ Issues · 2" (v700: "✓ Issues · 0") 
+PASS NEW · group "In a Digital System · 2", one line per top Value Process: "VPr (Process A) is not composed in a Digital System" 
+PASS NEW · the rule under the group: one Digital System at the root, every Value Process composed in it 
+PASS NEW · the line opens "Do: place a Digital System and compose this process in it." with one button, "＋ Add a Digital System", and no list to choose from 
+PASS NEW · "＋ Add a Digital System": one Digital System is on the canvas and both Value Processes are composed in it; the message says so 
+PASS NEW · it stands above them, 160 up and half-way between them (600, 30); the row of canvas buttons lies over the top of the canvas, so the canvas first gets room at the top (240, as its +▲ button gives); no icon sits on another 
+PASS NEW · Issues · 0 with the tick, Day 1 is 8 of 8 
+PASS … the new Digital System is selected and the cursor is in its name 
+PASS Undo (the arrow at the top) takes it back: no Digital System, the canvas at its size, two lines again, 7 of 8 
+PASS NEW · the Value Processes 30 below the top edge: room at the top and the Digital System 160 above them (600, -70) 
+PASS … Undo takes the Digital System and the room back 
+PASS NEW · a row with room above it (240 or more to the top edge): the Digital System 160 above them (600, 270), the canvas keeps its size 
+PASS NEW · the Value Processes in a column (the root at the left, as the example projects are drawn): the Digital System stands left of them, 200 out and half-way down (-50, 372); the canvas gets room at the left (300, as its ◀+ button gives) 
+PASS … and both Value Processes are composed in it 
+PASS … Undo takes the Digital System and the room back 
+PASS NEW · a column with room at its left: the Digital System 200 left of them (250, 372), the canvas keeps its size 
+PASS NEW · something already stands on the spot (a person at 600, 270): the Digital System takes a free place beside it, no icon sits on another; Issues · 0 
+PASS NEW · one Value Process only: the Digital System stands 160 above it; one line is left, "DS is composed of only one Value Process" (the rule of two or more) 
+PASS a second Digital System: Day 1 is 7 of 8, the red line is "2 Digital Systems · the root is one" 
+PASS NEW · "✗ Issues · 1": "DS (Legacy platform) is a second Digital System: the value model has one, at its root", under "In a Digital System · 1" with the rule 
+PASS NEW · the line opens "Do: remove it: nothing is composed in it. …" with the button "Remove this Digital System"; the sentence names the tick "External · third party" for a provider 
+PASS NEW · "Remove this Digital System": it is gone, the root is selected, Issues · 0, 8 of 8 
+PASS … Undo brings it back 
+PASS NEW · two Digital Systems with one Value Process each: 7 of 8; three lines: each is "composed of only one Value Process" (as before), and the second one "is a second Digital System" (the first placed is the root) 
+PASS NEW · its line opens "Do: keep one Digital System: move what is composed in it into the other one. …" with the button "Move its 1 Value Process into DS · System" 
+PASS NEW · the button: Process B is composed in the root, nothing is left in the second one; one line left, and it now offers "Remove this Digital System" 
+PASS NEW · then "Remove this Digital System": Issues · 0, 8 of 8 
+PASS NEW · everything composed in the second one placed: that one is the root, the empty first one is listed ("DS (System) is a second Digital System") 
+PASS an External Digital System beside the Digital System is not a second one: 8 of 8, Issues · 0 
+PASS complete: Issues · 0, Day 1 8/8 
+PASS one asset whole, its person on the asset: Issues · 1, Day 1 7/8 
+PASS one asset whole, nobody controls it: Issues · 1, Day 1 7/8 
+PASS every asset whole, a person on each: Issues · 2, Day 1 6/8 
+PASS one component missing: Issues · 1, Day 1 7/8 
+PASS two components of one kind: Issues · 1, Day 1 7/8 
+PASS a component nobody controls: Issues · 1, Day 1 7/8 
+PASS a person on an asset that has its components: Issues · 1, Day 1 7/8 
+PASS a person who operates and controls: Issues · 1, Day 1 7/8 
+PASS a lowest process nobody operates: Issues · 1, Day 1 7/8 
+PASS a lowest process no asset enables: Issues · 1, Day 1 7/8 
+PASS a process with one sub-process: Issues · 1, Day 1 7/8 
+PASS a Value Process outside the Digital System: Issues · 2, Day 1 7/8 
+PASS NEW · no Digital System: Issues · 2, Day 1 7/8 
+PASS NEW · no Digital System and one Value Process only: Issues · 1, Day 1 6/8 
+PASS NEW · a second Digital System with nothing in it: Issues · 1, Day 1 7/8 
+PASS NEW · two Digital Systems, one Value Process in each: Issues · 3, Day 1 7/8 
+PASS over the 17 models: Issues · 0 exactly when Day 1 is 8 of 8 
+PASS NEW · Japanese, no Digital System: two lines （name）はデジタルシステムの中に構成されていません, the rule in Japanese, the button ＋ デジタルシステムを追加 
+PASS NEW · Japanese: the message after the button 
+PASS NEW · Japanese, a second Digital System: the line, what to do and the button その価値プロセス 1 個を DS · System に移す 
+PASS NEW · Japanese: the message, then the button このデジタルシステムを削除 and its sentence 
+PASS NEW · Japanese: the message after the removal 
+PASS NEW · Japanese, an asset with no component: the three buttons read ＋ 価値コードを追加, ＋ 価値データを追加, ＋ 価値ハードウェアを追加 (v700 wrote "＋ Value Code を追加") 
+PASS NEW · Japanese: the message after adding one reads 価値コードを Asset Y に追加しました 
+PASS the example project (bank, Day 3): Day 1 8 of 8, Issues · 0 
+PASS free Build, no Digital System: Issues · 0 as before (a picture may have none) 
+PASS free Build, two Digital Systems: Issues · 0 as before 
+PASS free Build, a Value Process outside the Digital System that is there: listed as before, with the rule sentence as before and the list "Composed in" 
+PASS NEW · the Day 4 sheet of a team that reviews a project with no Digital System reads "the tool finds 2 rule breaks on this canvas" (v700: 0) 
+PASS no page error on any machine 
+
+61 of 61 passed
+exit 0

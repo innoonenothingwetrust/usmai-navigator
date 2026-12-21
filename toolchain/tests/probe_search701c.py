@@ -1,0 +1,28 @@
+"""probe_search701c.py OUTDIR [WORD]: the Workbench route in v701: start a notebook, type the plain word in the Ask line, add the answer to notes, export the notebook."""
+import sys,json,re,os; sys.path.insert(0,'/home/claude/tests')
+OUT=sys.argv[1]; W=sys.argv[2] if len(sys.argv)>2 else 'encryption'; sys.argv=sys.argv[:1]; os.makedirs(OUT,exist_ok=True)
+from seats import *
+T=lambda pg,sel: pg.evaluate("(s)=>{const e=document.querySelector(s); return e?e.innerText.replace(/\\n+/g,' | ').trim():null}",sel)
+with sync_playwright() as p:
+    R=Room(p); pg=R.seat('trainer',owner=True,uid='u_owner',w=1440,h=900)
+    pg.evaluate("document.getElementById('m-work').click()"); pg.wait_for_timeout(1000)
+    b=pg.evaluate("(()=>{const b=[...document.querySelectorAll('#detail button')].find(x=>/Start a notebook/.test(x.textContent)); if(b){b.click(); return b.textContent.trim()} return null})()"); pg.wait_for_timeout(900)
+    print('clicked:',b); pg.screenshot(path=f'{OUT}/wbc_1_new_notebook.png')
+    ti=pg.evaluate("(()=>{const i=document.getElementById('wb-title'); return i?[i.value,i.placeholder]:null})()"); print('title box:',ti)
+    if ti is not None:
+        pg.fill('#wb-title','Encryption'); pg.keyboard.press('Enter'); pg.wait_for_timeout(600)
+    print('ask line present:',pg.evaluate("!!document.getElementById('wb-ask')"),'| placeholder:',pg.evaluate("(document.getElementById('wb-ask')||{}).placeholder"))
+    print('scope pills near the ask line:',pg.evaluate("[...document.querySelectorAll('[data-wb-askscope],[data-ask-scope]')].map(b=>b.textContent.trim())"))
+    pg.click('#wb-ask'); pg.keyboard.type(W,delay=20); pg.keyboard.press('Enter'); pg.wait_for_timeout(1300)
+    pg.screenshot(path=f'{OUT}/wbc_2_answer.png')
+    print('answer sheet:',(T(pg,'#askpop') or '')[:520])
+    print('buttons on the answer sheet:',pg.evaluate("[...document.querySelectorAll('#askpop button')].map(b=>(b.dataset.wbAct||'')+':'+b.textContent.trim().slice(0,40)).filter(x=>/pin|Add|all|notes/i.test(x)).slice(0,10)"))
+    pin=pg.evaluate("(()=>{const b=document.querySelector('#askpop [data-wb-act=\"pin-ask\"]'); if(b){const t=b.textContent.trim(); b.click(); return t} return null})()"); pg.wait_for_timeout(1300)
+    print('clicked:',pin); pg.screenshot(path=f'{OUT}/wbc_3_in_notebook.png')
+    books=pg.evaluate("(()=>{try{const s=JSON.parse(localStorage.getItem('usm-wb')); return s.books.map(b=>[b.title,b.blocks.map(x=>[x.k,x.q||'',x.r?{n:x.r.n,nAll:x.r.nAll,ids:(x.r.ids||[]).length,scope:x.r.scope,labels:x.r.labels}:null])])}catch(e){return String(e)}})()")
+    print('notebooks now:',json.dumps(books,ensure_ascii=False)[:700])
+    print('the block on the table:',(T(pg,'#wb-table, .wb-table, #detail') or '')[:600])
+    ex=pg.evaluate("(()=>{const b=document.querySelector('[data-wb-act=\"export\"]'); if(b){b.click(); return b.textContent.trim()} return null})()"); pg.wait_for_timeout(800)
+    dl=pg.evaluate("window.__DL?{filename:window.__DL.filename,len:window.__DL.data.length,n:(window.__DL.data.match(/PAE-[A-Z]{2}-\\d{4}/g)||[]).length,uniq:new Set(window.__DL.data.match(/PAE-[A-Z]{2}-\\d{4}/g)||[]).size,head:window.__DL.data.slice(0,1100)}:null")
+    print('export button:',ex,'| file:',json.dumps(dl,ensure_ascii=False)[:1700] if dl else None)
+    print('page errors:',pg.errs[:5]); R.close()

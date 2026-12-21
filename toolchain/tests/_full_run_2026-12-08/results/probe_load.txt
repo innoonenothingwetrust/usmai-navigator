@@ -1,0 +1,3 @@
+BAD []
+SUMMARY 52 of 52
+exit 0

@@ -1,0 +1,20 @@
+page v712 · views 23
+   arrows on black: 202 in 4 views {'m-build · example': 11, 'm-build · the threat selected': 11, 'm-work · bank example day 3': 90, 'm-bia · with the bank example': 90} · by family {'1': 108, '2': 16, '3': 52, '4': 10} · of structure 16
+PASS  A1 NEW black, the 23 views of the census: every arrow with a number has its line and its head in the colour of its family (186 arrows: 1.x gold 108, 2.x red 16, 3.x blue 52, 4.x orange 10)
+PASS  A2 NEW black: an arrow of structure ("Decomposes into", "Composed of": no number) is grey and dashed, line and head (16 arrows)
+PASS  A3 NEW black: arrow by arrow, the line, the head, the width and the dashes are those of v704, this morning (202 arrows compared)
+PASS  A4 black: arrow by arrow, the action word and the number are those of v710 (202 arrows compared): the action white, the number in its colour, the blue numbers white
+PASS  A5 the reference: in v710 the same arrows were white, line and head (202 arrows)
+   connectors of a PAE view on black: 12 in {'m-chains': 3, 'm-graph': 3, 'm-graph · network': 3, 'm-chains · a PAE open': 3}
+PASS  B1 NEW black, the PAE view: its connectors are in their USM colour (2.x red, 3.x blue, 4.x orange), at full strength, blue and orange 2 px wide, red 2.6 px (12 connectors in 4 views)
+PASS  B2 the reference: in v710 they were white, at 45%, 55% and 70% of strength, 1.4 and 2 px wide
+PASS  C1 NEW black: every other shape of every drawing is drawn as in v710, by stroke, fill, width and strength (3463 shapes in 23 views; set aside, a game that draws at random: ['m-games'])
+PASS  C2 NEW black, the census of the text against v710 (11166 pieces): no piece of text changes colour
+PASS  D1 white: every arrow is as in v710, and in the colour of its family, line, head and words (202 arrows)
+PASS  D2 white: the connectors of the PAE view are unchanged: their colour, 1.4 and 2 px, at 45%, 55% and 70% of strength (12 connectors)
+PASS  D3 white: every other shape of every drawing is drawn as in v710 (3463 shapes; set aside: ['m-games'])
+PASS  D4 white, the census of the text against v710 (11164 pieces): no piece of text changes colour
+PASS  G no page error
+14 checks, 0 failed
+exit 0
+exit 0

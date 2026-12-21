@@ -1,0 +1,25 @@
+PASS listed in the Graph sidebar 
+PASS opens by its link, with the warning heading 
+PASS nothing chosen: hint, no list 
+PASS headline: statements, PAEs, lines 
+PASS ISO 27001: 167 canonical PAEs as in the framework list 
+PASS 25 statements shown, then Show more 
+PASS a line has PAE + act, security element, validation, evidence 
+PASS no tick without a Comply once choice; the hint points to it 
+PASS Show more adds 25 
+PASS spreadsheet: name, heading line, 12 columns 
+PASS spreadsheet: every statement and every line 
+PASS spreadsheet: each PAE line has act, validation and evidence 
+PASS framework remembered after reload 
+PASS with PCI DSS complied: PAEs already in place counted (33 as in Comply once) 
+PASS ticks on the lines 
+PASS Only what is new hides the ticked lines 
+PASS a PAE id opens the PAE page 
+PASS Back returns to the list, framework kept 
+PASS Print lays out every statement, then restores the page 
+PASS NIST 800-53 opens (largest) 
+PASS no sideways scroll 
+PASS Japanese: heading, warning, columns 
+PASS no page error 
+SUMMARY 23 of 23
+exit 0

@@ -1,0 +1,19 @@
+PASS the seeded model has a person operating two decomposed processes (arrows from before the rule) 
+PASS Issues lists the two arrows: "is decomposed, so VPe (Operations team) cannot operate it here" 
+PASS Check has a line for each: "operates …, which is decomposed: link the person to the lowest sub-process" 
+PASS clicking the issue offers "Move it to the lowest sub-processes" and "Only remove the arrow" 
+PASS Move down: the person now operates the two lowest sub-processes and the arrow to the parent is gone 
+PASS the message says so 
+PASS Ctrl+Z takes the whole move back in one step 
+PASS Only remove the arrow: that arrow goes, nothing is added 
+PASS a new person dropped on the decomposed process Transactions is refused, with the reason 
+PASS an asset dropped on the decomposed process Onboarding is refused, with the reason 
+PASS a person dropped on a lowest sub-process is linked as before (1.2) 
+PASS an asset dropped on a lowest sub-process is linked as before (1.1) 
+PASS no page error 
+PASS example bank|3: no issue under the new rule, and its days are still complete 
+PASS example hospital|3: no issue under the new rule, and its days are still complete 
+PASS example plant|3: no issue under the new rule, and its days are still complete 
+PASS examples: no page error 
+17 of 17 pass
+exit 0

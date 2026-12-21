@@ -1,0 +1,15 @@
+PASS Accounts: each code is followed by the people named on its machines and the number of machines 
+PASS the TA of an account is named first and marked TA 
+PASS the trainer types a label for an account: it is saved with the team names (wb/_names, field _albl) and shown 
+PASS a team machine has no label field and no Accounts list 
+PASS the list: each team is a group; its line names the TA and the lead 
+PASS each machine shows the code of its account 
+PASS a click on the band of a team closes its group; the other stays open 
+PASS the group stays closed when the window refreshes, and after reopening the window 
+PASS "Close all" and "Open all" 
+PASS "How this works" is an underlined line with no triangle 
+PASS Japanese: the Members list is translated 
+PASS no page error on any machine 
+
+12/12
+exit 0

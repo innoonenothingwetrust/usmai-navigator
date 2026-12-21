@@ -1,0 +1,19 @@
+PASS light/en: the version is shown beside the title and equals the build comment 
+PASS light/en: plain muted text, no box 
+PASS light/en: still there on Graph, Build, Manual, Theory 
+PASS light/en: no page error 
+PASS light/ja: the version is shown beside the title and equals the build comment 
+PASS light/ja: plain muted text, no box 
+PASS light/ja: still there on Graph, Build, Manual, Theory 
+PASS light/ja: no page error 
+PASS dark/en: the version is shown beside the title and equals the build comment 
+PASS dark/en: plain muted text, no box 
+PASS dark/en: still there on Graph, Build, Manual, Theory 
+PASS dark/en: no page error 
+PASS dark/ja: the version is shown beside the title and equals the build comment 
+PASS dark/ja: plain muted text, no box 
+PASS dark/ja: still there on Graph, Build, Manual, Theory 
+PASS dark/ja: no page error 
+PASS narrow window (900 px): the version is still visible 
+17/17
+exit 0

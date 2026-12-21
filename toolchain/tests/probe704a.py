@@ -1,0 +1,18 @@
+import sys, json, re, os; sys.path.insert(0, '/home/claude/tests')
+from seats import *
+OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+with sync_playwright() as p:
+    R = Room(p); pg = R.seat('trainer', owner=True, uid='u_owner', w=1440, h=900)
+    T = lambda sel: pg.evaluate("(s)=>{const e=document.querySelector(s); return e?e.innerText.replace(/\\s+/g,' ').trim():null}", sel)
+    pg.evaluate("document.getElementById('m-graph').click()"); pg.wait_for_timeout(1500)
+    pg.click('#q'); pg.fill('#q', ''); pg.keyboard.type('encryption', delay=12); pg.wait_for_timeout(600)
+    print('sug:', pg.evaluate("[...document.getElementById('sug').children].slice(0,8).map(e=>e.tagName+':'+e.innerText.replace(/\\s+/g,' ').slice(0,80))"))
+    pg.screenshot(path=OUT + '/g1_dropdown.png')
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(1500)
+    print('title:', T('#detail h3.req'), '| stats:', T('#detail .stats'), '| rows', pg.evaluate("document.querySelectorAll('#detail .gfr').length"), '| more:', T('#detail #gfp .gmore'))
+    print('groups:', pg.evaluate("[...document.querySelectorAll('#detail .ggs .gg')].map(g=>g.querySelector('.ggh').innerText.replace(/\\s+/g,' ').trim()+' | rows '+g.querySelectorAll('.gi').length+' | '+(g.querySelector('.gmore')?g.querySelector('.gmore').innerText:'') )"))
+    print('trail:', T('#gtrail'), '| errors', pg.errs[:3])
+    pg.mouse.move(700, 500); pg.screenshot(path=OUT + '/g2_results_white.png')
+    pg.evaluate("document.getElementById('detail').scrollTop = 700"); pg.wait_for_timeout(400); pg.screenshot(path=OUT + '/g3_results_groups_white.png')
+    pg.evaluate("document.getElementById('themebtn').click()"); pg.wait_for_timeout(500); pg.evaluate("document.getElementById('detail').scrollTop = 0"); pg.wait_for_timeout(300); pg.screenshot(path=OUT + '/g2_results_black.png')
+    R.close()

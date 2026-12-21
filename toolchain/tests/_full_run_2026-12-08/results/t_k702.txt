@@ -1,0 +1,61 @@
+build v712
+PASS  Expressions, nothing searched: no Post line under the count
+PASS  Expressions, a security domain open (no search, no filter): no Post line, as before
+PASS  the search "encryption" lists 50 PAEs ("50 matches · all words")
+PASS  NEW · under the count, one "Post to Workbench"
+PASS  NEW · its menu reads "Post this list to the Workbench" and offers a new notebook named with the word
+PASS  NEW · a new notebook "encryption" holds ONE List block titled “encryption” with exactly the 50 PAEs of the list
+PASS  NEW · the message reads: Posted to “encryption”, with "Open the Workbench"
+PASS  the list on screen is untouched by the post (50 rows, the same PAE open)
+PASS  "Find, or ask in these results" with "key" narrows the list
+PASS  NEW · posted into the same notebook: a second List block “encryption” · “key” with the narrowed PAEs only
+PASS  a statement picked in the search box while a security domain is open is read inside that domain (the count line says "n of m · the domain")
+PASS  … when it leaves nothing in that domain, the list is empty and has no Post line
+PASS  a framework picked while a security domain is open: 33 PAEs of that domain
+PASS  NEW · the filtered list has its "Post to Workbench" too
+PASS  NEW · it posts a List block titled "Framework: … · the security domain" holding exactly the PAEs of the list
+PASS  with no security domain open, the statement CP-9 lists its PAEs in every domain ("n of 3092 PAEs")
+PASS  NEW · posted: a List block titled "Statement: …" (no domain in the title) with exactly those PAEs
+PASS  a long result ("security", no security domain open): 806 matches, the list shows its first 400 and says so
+PASS  NEW · its Post holds every match (806 PAEs), not only the 400 on screen; the first 400 are the ones on screen
+PASS  a search with no match: no Post line
+PASS  Threat Registry, no refinement: the map, no "Refined to" line, no list under the map, no Post: as before
+PASS  the word in the search box refines the map: "Refined to 50 · Words encryption"
+PASS  NEW · the line carries "See the list ↓" and "Post to Workbench" after "Clear all"
+PASS  NEW · under the map: "Threat Registry · grouped by target", the 50 threats in 17 targets (the counts add up to 50)
+PASS  NEW · a group of 6 or fewer shows all its threats, a longer one its first 5 and "Show all N"
+PASS  NEW · every target name is in its USM colour: gold, or blue for a security element; the group name at the right in the same colour
+PASS  NEW · "See the list ↓" brings the list into view, its title just under the head of the page
+PASS  NEW · "Show all N" opens the whole group
+PASS  NEW · a row of the list opens its PAE, with "← Back to threat Registry" and the pager "1 / 50" (Previous threat, Next threat)
+PASS  NEW · "Next threat" on the PAE page goes to the second threat of the list, "2 / 50" (the arrows follow the list)
+PASS  "Back" returns to the refined map with its list
+PASS  NEW · "Post to Workbench" on the line posts ONE List block “encryption” with the same 50 PAEs as the search of Expressions
+PASS  with the source "Adversarial" added: "Refined to 41", the list adds up to 41
+PASS  NEW · posting it gives a List block titled "Adversarial · “encryption”" with 41 PAEs, all among the 50
+PASS  a target picked while refined: the page is as before (its path with ONE Post for the target, "Refined to N" with no new link, the list by threat class)
+PASS  … the threat class names of that list stay red
+PASS  … and its Post still reads "Post this target to the Workbench"
+PASS  "Clear all": the plain map again, no line, no list, no Post
+PASS  NEW · a refinement without a word (source "Accidental", 131 threats): the same line with the two links, and the list by target adding up to 131
+PASS  NEW · it posts a List block "Accidental" with 131 PAEs
+PASS  NEW · narrowed further by the box of the left panel ("backup"): "Refined to 5", the list adds up to 5, and it posts a List block titled "Accidental · “backup”" with those PAEs
+PASS  … the box emptied: "Refined to 131" again
+PASS  NEW (the correction) · a threat class page: its list "grouped by target" writes the target names in gold or blue (they were red)
+PASS  a cell page (a target and a threat class): as before, the list "grouped by Gold value", one Post for the cell
+PASS  the notebooks made by the posts are in the Workbench store (8 notebooks; the one of the Threat Registry is named "encryption" with one List block)
+PASS  the box "Notebooks" lists them; the notebook "encryption" opens ("encryption", 1 block, the date)
+PASS  NEW · in the Workbench the block reads: List “encryption” 50 PAEs · every industry
+PASS  … it shows its first 8 PAEs and the link "all 50"; the link shows the 50, the same PAEs as the list of the Threat Registry
+PASS  NEW · Export gives the notebook as Markdown with the heading "### “encryption” (50 PAEs)" and the 50 PAEs
+PASS  a PAE page: "Post this PAE to the Workbench", as before
+PASS  a Graph node (a security domain): its Post reads "Post this security domain to the Workbench", as before
+PASS  a white paper: its Post reads "Post this passage to the Workbench", as before
+PASS  no page error in the English run
+PASS  Japanese · Expressions: the Post line reads ワークベンチに投稿
+PASS  NEW · Japanese · its menu reads このリストをワークベンチに投稿
+PASS  NEW · Japanese · Threat Registry: the line ends リストを見る ↓ ワークベンチに投稿, the list is 脅威レジストリ · 対象別
+PASS  Japanese · no English left on the two new links
+PASS  no page error in the Japanese run
+58 of 58 passed
+exit 0

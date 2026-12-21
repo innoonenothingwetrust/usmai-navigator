@@ -1,0 +1,322 @@
+[
+[
+"T:INF.PD",
+"Personal & customer data",
+"Data about individuals: PII, NPI, customer personal data, biometric data, individuals' privacy, personal identifiers."
+],
+[
+"T:INF.CD",
+"Confidential & business data",
+"Sensitive or confidential information in general: data assets, production data, data at rest or in use, databases and data platforms, stored information, data held in external systems or abroad, removable/storage media and the data on them, data on retired equipment, licensed or proprietary IP, test data."
+],
+[
+"T:INF.TR",
+"Data in transit & communications",
+"Information while it moves: data in transit, e-mail and messaging, voice, file exchange, encrypted traffic, information shared or released externally, internal communications channels."
+],
+[
+"T:INF.LG",
+"Logs, records & evidence",
+"Audit trails and logs, digital evidence, event data, change records and history, business records, event-timeline integrity, release or assessment evidence, accountability of user actions."
+],
+[
+"T:INF.BK",
+"Backups & recovery data",
+"Backup data, restored data, recovery and restoration assets (including OT recovery assets), recovery coordination data."
+],
+[
+"T:IAM.CR",
+"Credentials & authenticators",
+"Passwords, authenticators, MFA devices, one-time passwords, soft tokens, PIV and physical-access credentials, API, service, shared and group credentials, cached or default credentials, biometric authentication."
+],
+[
+"T:IAM.AC",
+"Accounts & identities",
+"User, service, system, shared, default, dynamic, orphaned, leaver and new accounts; digital and machine identities; identifiers and identity attributes; groups and roles; identity infrastructure (directories)."
+],
+[
+"T:IAM.AR",
+"Access rights & sessions",
+"Authorized access, access rights and authorizations, application/system/asset access, remote access, federated access, user, customer and authentication sessions, access enforcement and flow-control rules, separation of duties."
+],
+[
+"T:IAM.PA",
+"Privileged access",
+"Privileged accounts, users, roles, commands and access; administrative activity; delegated or change privileges; privileged systems; the management plane; remote administration."
+],
+[
+"T:TEC.AS",
+"Asset inventory & attack surface",
+"Knowing and limiting what exists: technology, enterprise, ICT, hardware and software assets as an inventory; component inventory; shadow IT; internet-facing assets; attack surface; unnecessary services; user-installed software; authorized device population; retired systems."
+],
+[
+"T:TEC.SY",
+"Systems & production environment",
+"Systems in general: information systems, critical and high-impact systems, production environment and systems, technology infrastructure, mainframes, core processing, operational systems, system components and functions, security functions of a system."
+],
+[
+"T:TEC.EP",
+"Endpoints & servers",
+"Endpoints, user endpoint devices, workstations (incl. unattended), servers, virtual endpoints, information-processing and peripheral equipment, browsers and e-mail clients on endpoints."
+],
+[
+"T:TEC.MB",
+"Mobile & personal devices",
+"Mobile and personal devices, travel devices, enterprise data on personal or mobile devices and channels."
+],
+[
+"T:TEC.NW",
+"Network & interconnections",
+"Network services, infrastructure, devices, zones, ports and protocols; perimeter; internal, wired and wireless networks; interconnections and external connections; DNS and name resolution; network traffic and activity; remote-access infrastructure; telecommunications services."
+],
+[
+"T:TEC.CL",
+"Cloud & virtual infrastructure",
+"Cloud workloads, services and data; virtual infrastructure and images; container platforms; hybrid hosting; cloud and outsourced hosting environments."
+],
+[
+"T:TEC.AP",
+"Applications & APIs",
+"Business, critical and key applications; APIs; mobile applications; internet-facing applications and services; running applications; microservices; productivity, collaboration and enterprise software; end-user developed solutions; analytics platforms."
+],
+[
+"T:TEC.SW",
+"Software development & code",
+"Software products and projects under development: source code, build artifacts, release candidates, development process, tooling, standards and life cycle, security requirements, system design and architecture, test planning and environments, executable and distributed software, software quality."
+],
+[
+"T:TEC.OT",
+"OT & IoT systems",
+"OT, ICS and IoT devices and networks."
+],
+[
+"T:TEC.CF",
+"Configurations & changes",
+"Baseline configurations, configuration settings, items and integrity; system and network-device configuration; system changes, major changes, change approvals, decisions, governance and records of the change process; operational baselines."
+],
+[
+"T:TEC.KY",
+"Cryptographic keys & certificates",
+"Cryptographic keys, cryptographic protection, certificates and certificate trust, PKI trust stores."
+],
+[
+"T:SVC.CS",
+"Critical services & operations",
+"Critical services, operations, business functions and processes; business services and the systems behind them; technology operations and services; mission and essential functions; organizational operations; batch processing; affected operations."
+],
+[
+"T:SVC.TX",
+"Transactions, payments & customer accounts",
+"Financial transactions, payment systems, cards and terminals, online banking and online financial services, transaction integrity and data, settlement, cash operations, high-risk transactions, customer accounts."
+],
+[
+"T:SVC.RS",
+"Resilience & capacity",
+"Enterprise resilience, service capacity, system availability, performance and resilience, business-service availability, alternate sites and their readiness, contingency capacity, alternate and emergency telecom, financial resilience, critical service dependencies."
+],
+[
+"T:SVC.CR",
+"Continuity & recovery plans",
+"Response and recovery plans, contingency plans and their accuracy, currency, roles and readiness; recovery capability and objectives (RTO); restoration priorities; restored systems and services; recovery coordination; crisis organization, operations and communications; BCM workforce capability."
+],
+[
+"T:GOV.GS",
+"Governance, strategy & program",
+"Governance oversight, IT and ICT governance, technology, cyber and resilience strategy, enterprise architecture, security organization, leadership and accountability model, the protection program, security resources and investment, policy framework and policy set, ISMS, security objectives, management accountability."
+],
+[
+"T:GOV.CH",
+"Projects & organizational change",
+"Technology projects and programs, project deliverables, new products, new or emerging technology deployments, acquisitions, strategic initiatives."
+],
+[
+"T:GOV.RK",
+"Risk management",
+"Enterprise, cyber, technology, ICT and IT-system risk; risk governance and frameworks; risk assessment and methodology; identified, residual and excess risk; risk appetite and tolerance; risk treatment, response and decisions; risk posture and measurement; independent risk function."
+],
+[
+"T:GOV.CO",
+"Compliance & disclosure",
+"Regulatory standing, compliance and accountability; compliance obligations and status; policy compliance; investor disclosure accuracy; disclosure and breach-notification obligations; privacy compliance; regulator and law-enforcement relationships."
+],
+[
+"T:GOV.AS",
+"Assurance & control effectiveness",
+"Audit assurance, coverage and methodology; assurance program; control effectiveness and control environment; protection and security controls; corrective actions; assessments (plan, scope, rigor, objectivity, results, findings); assessor competence; security metrics and program performance; POA&M; independent verification; exercise effectiveness."
+],
+[
+"T:SOC.DT",
+"Detection & monitoring",
+"Detection capability, security events, monitoring program, coverage, insight and results, suspicious activity, detection rules and context, intrusion-monitoring and security tools, compromise indicators."
+],
+[
+"T:SOC.TI",
+"Threat intelligence",
+"Threat intelligence, threat landscape, threat model, threat awareness, threat-analysis capability."
+],
+[
+"T:SOC.IR",
+"Incident response",
+"Incident response capability, plan, organization, resources, integration, performance and maturity; incident knowledge, information, candidates and communications; incident handling; lessons learned; insider-threat response; affected and post-incident systems; the response-to-recovery handoff."
+],
+[
+"T:SOC.VM",
+"Vulnerability management",
+"Vulnerability findings, management, prioritization and risk decisions; patch management and deployment; flaw remediation and remediation tracking; scanning tools, coverage and accuracy; residual vulnerability risk; system weaknesses."
+],
+[
+"T:PPL.WF",
+"Workforce & culture",
+"Workforce, trusted workforce and insider access, security-aware workforce, security culture and awareness, skilled security roles and capability, high-risk and probationary personnel, workforce accountability, welfare and continuity, developer capability."
+],
+[
+"T:PPL.CS",
+"Customers, stakeholders & reputation",
+"Customers, affected individuals and stakeholders, stakeholder trust, information and relationships, reputation, brand and customer trust, personnel and customer safety."
+],
+[
+"T:EXT.TP",
+"Third-party services & relationships",
+"Critical third-party services, third-party relationships, governance, inventory, access and data; outsourced services, IT operations and software; external service providers; prospective third parties; third-party exit; third-party risk and incident visibility; provider-dependent services."
+],
+[
+"T:EXT.SC",
+"Supply chain & acquired technology",
+"Supply chain and fourth parties, ICT and software supply chain, acquired and delivered components, externally sourced software and technology, open-source software, high-risk procurements, critical component supply, component integrity and trust chain, hardware integrity."
+],
+[
+"T:EXT.EC",
+"Sector & ecosystem",
+"Ecosystem stability, sector partners, sector resilience and trust relationships, sector role awareness, cross-sector dependencies, external partnerships and dependencies, critical infrastructure."
+],
+[
+"T:FAC.PH",
+"Facilities & physical equipment",
+"Facilities and equipment, secure areas and facilities, data centres, offices, operating centres, cabling, equipment racks, telecommunications equipment, sensitive physical records."
+],
+[
+"TC:UA",
+"Unauthorized access & account takeover",
+"Someone without authorization gets in: stolen, guessed, weak or default credentials used; accounts taken over; sessions hijacked; access not removed is used."
+],
+[
+"TC:PE",
+"Privilege misuse & escalation",
+"Excessive or standing privileges are abused; privileges escalate; administrators act outside their role; separation of duties is bypassed."
+],
+[
+"TC:MW",
+"Malware & ransomware",
+"Malicious code, ransomware, malicious mobile code, macros or infected media run or spread."
+],
+[
+"TC:EX",
+"Vulnerability exploitation",
+"Known, unpatched, zero-day or design flaws are exploited, including flaws in unsupported software and insecure code."
+],
+[
+"TC:SE",
+"Phishing & social engineering",
+"Phishing, spoofed domains or senders, pretexting and other deception of people."
+],
+[
+"TC:FR",
+"Fraud & impersonation",
+"Fraudulent transactions or accounts, impersonation of customers, staff or the institution, account or payment fraud."
+],
+[
+"TC:DX",
+"Data theft & disclosure",
+"Data is exfiltrated, leaked, exposed or disclosed to people who should not see it, including privacy harm from misuse of personal data."
+],
+[
+"TC:TM",
+"Tampering & unauthorized modification",
+"Data, code, logs, configurations, firmware or transactions are altered without authorization; integrity is undermined."
+],
+[
+"TC:IN",
+"Interception & eavesdropping",
+"Traffic or communications are intercepted, sniffed, redirected or manipulated in transit (man-in-the-middle)."
+],
+[
+"TC:DS",
+"Denial of service",
+"Deliberate attempts to exhaust or flood services or resources (DoS, DDoS)."
+],
+[
+"TC:SC",
+"Supply chain compromise",
+"Compromised, counterfeit or malicious components, software, updates, libraries or suppliers introduce attacker access or flaws."
+],
+[
+"TC:IM",
+"Insider misuse",
+"Employees, contractors or trusted third-party staff deliberately abuse legitimate access or position."
+],
+[
+"TC:PH",
+"Physical intrusion, loss & theft",
+"Unauthorized physical entry; theft or loss of devices, media, equipment or records."
+],
+[
+"TC:UD",
+"Undetected malicious activity",
+"Attacks, intrusions, anomalies, lateral movement or persistence go unnoticed; detection gaps or missed alerts."
+],
+[
+"TC:CF",
+"Misconfiguration & uncontrolled change",
+"Insecure defaults, misconfiguration, configuration drift, and unauthorized, untested or badly managed changes."
+],
+[
+"TC:OU",
+"Outage & capacity failure",
+"Systems or services fail or are disrupted; capacity is exhausted; single points of failure or dependencies break (not deliberate attacks)."
+],
+[
+"TC:DL",
+"Data loss & corruption",
+"Data is lost, corrupted, inaccurate or cannot be restored; backups are missing or fail."
+],
+[
+"TC:EN",
+"Environmental & physical hazards",
+"Fire, flood, power or utility failure, extreme environmental conditions, natural disasters, pandemics."
+],
+[
+"TC:TP",
+"Third-party failure",
+"A supplier or service provider fails, under-performs, becomes insolvent, concentrates risk, has weak security, or cannot be exited."
+],
+[
+"TC:HE",
+"Human error & skill gaps",
+"Mistakes, unawareness, insufficient training, skills, staffing or competence."
+],
+[
+"TC:AU",
+"Unknown or unmanaged assets",
+"Assets, software, data or connections are unknown, unowned, unclassified or outside management; inventories are incomplete."
+],
+[
+"TC:GV",
+"Weak governance & unmanaged risk",
+"Missing ownership, oversight, accountability, strategy, policy, resources or risk decisions; risk accepted or left without authority; programs misaligned."
+],
+[
+"TC:CO",
+"Non-compliance & misreporting",
+"Legal or regulatory obligations are missed; required notifications or disclosures are late, incomplete or inaccurate."
+],
+[
+"TC:IC",
+"Ineffective or untested controls",
+"Controls or plans are not tested, assessed or verified; tests are unrealistic; findings, test or exercise lessons are not acted on; assurance is weak or not independent."
+],
+[
+"TC:RF",
+"Failed response & recovery",
+"Incidents are handled slowly or inconsistently; escalation fails; plans are missing, outdated or unavailable; restoration fails or misses objectives; lessons from real incidents are unused."
+]
+]

@@ -1,0 +1,16 @@
+PASS member: empty canvas: brief, Day tab and pill agree (0 of 7) 
+PASS member: one Value Process: the brief says "1 on the canvas" 
+PASS member: three Value Processes: "Two or more" ticks in the brief at once, and brief = Day tab = pill 
+PASS member: Undo twice: the brief goes back to "1 on the canvas" and loses the tick 
+PASS member: Redo: the brief follows 
+PASS member: after deleting the selected icon the three still agree 
+PASS member: no page error 
+PASS trainer: empty canvas: brief, Day tab and pill agree (0 of 7) 
+PASS trainer: one Value Process: the brief says "1 on the canvas" 
+PASS trainer: three Value Processes: "Two or more" ticks in the brief at once, and brief = Day tab = pill 
+PASS trainer: Undo twice: the brief goes back to "1 on the canvas" and loses the tick 
+PASS trainer: Redo: the brief follows 
+PASS trainer: after deleting the selected icon the three still agree 
+PASS trainer: no page error 
+14 of 14 pass
+exit 0

@@ -1,0 +1,30 @@
+PASS the room: Team 1 lead and member, Team 2 lead, Team 3 with no lead 
+PASS "Take the lead" can be read on white and on black, in English and in Japanese (contrast 4.5 or more) 
+PASS ... the line itself is still red with white lettering 
+PASS ... and it still does its work: the machine is the lead of its team 
+PASS "Actual size" can be read on white and on black, in English and in Japanese 
+PASS ... and it still does its work: back to the normal scale, "See everything" is offered again 
+PASS trainer, Day 4: on the canvas the icon panel and its divider are there; on Scores both are gone and the view starts under the header 
+PASS a team machine, Day 4 Review (another team's lead, and the presenting lead): the view starts under the header, no empty band 
+PASS ... back on its own canvas the icon panel and the divider are there again 
+PASS trainer's Team window: the label of a lead machine with no colour ("Machine 1-1 LEAD") is whole, in English and in Japanese 
+PASS trainer's Team window: a lead that typed its name AFTER joining: the heading, the line Lead and the machine's own line all read that name 
+PASS trainer's Team window: a lead whose record holds the name while its machine's line holds none: the heading and the line Lead read the name, not the machine's code 
+PASS Japanese, the Day 4 sheet: the heading reads 私たちのシート · 価値 and the button to the next pass 脅威 → 
+PASS ... on the Close pass: 私たちのシート · まとめ, the button back ← 検証, the heading 規制への射影 
+PASS ... and back in English it reads Our sheet · Close 
+PASS Japanese, the trainer views a team's project: 相手のPAE（順に読む）, ← 全チーム, チーム 1 として作業, 相手のプロジェクトを消去 
+PASS Japanese, a member machine: its status button is whole 
+PASS before the lock, with nobody presenting, a team reads as before: the three steps, the waiting line, "The trainer has not named the performing team yet" 
+PASS the trainer locks the round 
+PASS after the lock, the team that presented: the five pass names in their colours (Validation orange, Close in the ink of the page) 
+PASS ... the heading says "1 sheet", not "1 sheets" 
+PASS ... "The round is locked"; no steps, no waiting line 
+PASS ... in Japanese: the same colours on 価値 脅威 セキュリティ 検証 まとめ, "1 シート", ラウンドは締め切り済み 
+PASS after the lock, a team nobody wrote about: "No sheet was sent about your team.", "The round is locked", no steps, no waiting line 
+PASS the icon key on the black background: "Open full size" and the sub-title can be read on the white card of the legend (contrast 4.5 or more) 
+PASS Japanese, a notebook of the Workbench: 空のテーブルです。 and the heading 回答 
+PASS no page error on any machine 
+
+27 of 27 passed
+exit 0

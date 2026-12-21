@@ -1,0 +1,601 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 1 統一セキュリティモデルとその保護保証表現（PAE）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;--f-body:"IBM Plex Sans","Hiragino Sans","Yu Gothic UI","Meiryo UI",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m1/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m1/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">ホワイトペーパー 4 本中 1</p>
+<h1 class="title">USM 1 統一セキュリティモデルとその保護保証表現（PAE）</h1>
+<p class="slogan"><u>ひとつ</u>のモデルで、サイバーセキュリティの<u>すべて</u>を</p>
+<p class="by">ジャック・レミ・フランクール · 第3版　2026年11月</p>
+<p class="pdf"><a href="USM_1_The_Unified_Security_Model_and_its_Protection_Assurance_Expressions_JA.pdf" target="_blank" rel="noopener">PDF版を開く</a></p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol><li class="h1"><a href="#preface">1 序文</a></li><li class="h1"><a href="#the-unified-security-model">2 統一セキュリティモデル</a></li><li class="h2"><a href="#systems-people-processes-and-assets">2.1 システム：人間、プロセス、資産</a></li><li class="h2"><a href="#three-levels">2.2 三つのレベル</a></li><li class="h1"><a href="#canonical-relationships">3 原則的な関係性</a></li><li class="h2"><a href="#reading-order">3.1 順路</a></li><li class="h2"><a href="#ten-rulings-that-complete-the-model">3.2 モデルを補完する10の鉄則</a></li><li class="h2"><a href="#aggregation-and-decomposition">3.3 集約と分離</a></li><li class="h1"><a href="#protection-assurance-expressions">4 保護保証表現</a></li><li class="h2"><a href="#robustness-what-validation-proves">4.1 堅牢性：検証が証明するもの</a></li><li class="h2"><a href="#the-three-levels-of-a-pae">4.2 PAEの三つのレベル</a></li><li class="h2"><a href="#rules-for-writing-paes">4.3 PAEを書く上での原則</a></li><li class="h2"><a href="#type-and-actual-paes">4.4 種類のPAEと実際のPAE</a></li></ol></nav>
+</header>
+<h1 id="preface">1 序文</h1>
+<p>デジタルプロテクション（サイバー対策の実行）が困難な理由とは？</p>
+<p>2026年内の世界の情報セキュリティに向けた想定出資金額は2,482億（米）ドルとされている<a
+href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>にも関わらず、データ侵害の対応に伴うコストは平均499万ドルにものぼり、攻撃の特定・封じ込めには平均247日間要するというのが現状である<a
+href="#fn3" class="footnote-ref" id="fnref3"
+role="doc-noteref"><sup>3</sup></a>。一方で、攻撃者はものの数分で攻撃を仕掛けることができる。例えば、2025年の記録では、最初の踏み台（他のコンピュータへのアクセスの中継拠点として用いられるコンピュータ）が確立されてから不正アクセスが行われるまでの時間が平均29分であった他、最速では27秒で行われた<a
+href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a>。</p>
+<p>このようなギャップ（対策の効力不足）は、内部統制が不十分だから現れるのではない。共通した言語的認識が不足しているからである。サイバーセキュリティにまつわる知識や知見は、幾重にも重なる何千もの標準、規制法、フレームワーク、脅威カタログをもとに構築されており、これらの文献が用いる表現や構成、スコープ（実用的とされる領域）はそれぞれに異なる。どの機関・組織も人々にお金を出してまでこれらの文献を読み、解釈し、これらの文献について互いに話し合うよう促しているが、このような取り組みの成果は依然として計算処理には適さない。人々が各々異なる解釈をしながら文献を読んでいるために、ソフトウェアがその文章を確実に推論することはできないのである。</p>
+<p>統一セキュリティモデル（Unified Security Model :
+USM）は、この問題をその根本的原因から対処するものである。4つの概念、5つのアクター、3つのレベル、そして番号付けされた一式の関係性から成り、サイバーセキュリティに関するいかなる状況でも表現が可能な最も簡潔なオントロジー（概念や関係性を明示的に表現する仕様）である。USMの最小構成単位は保護保証表現（Protection
+Assurance Expression :
+PAE）であり、PAEは一つの対象、一つの脅威、一つのセキュリティ要素、一つの保証を、4つの概念で書き表したものである。</p>
+<p>USMは2020年、ITU-Tスタディグループ17によって初めて発行されたものであり<a
+href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a>、以降、保護保証表現（Protection
+Assurance Expression）<a href="#fn6" class="footnote-ref" id="fnref6"
+role="doc-noteref"><sup>6</sup></a>へと成熟していった。本書は同モデルの第3版である。第1版はITU-Tが2020年に発行した技術報告書であり、第2版は2021年にITUカレイドスコープが発行した文書である<a
+href="#fn7" class="footnote-ref" id="fnref7"
+role="doc-noteref"><sup>7</sup></a>。PAEが初出したのは2025年10月に発行された『統一セキュリティモデルの保護保証表現（<em>Protection
+Assurance Expressions of the Unified Security
+Model</em>）』という文献であり、本版は同書の関係性の番号付けを修正したものである。本書では、USMとその表現の最小構成単位について説明する。また、著者は以下を提言したいと思う：</p>
+<p>ひとつのモデルで、サイバーセキュリティのすべてを。</p>
+<p>四部作のホワイトペーパー。<em>USM 1
+統一セキュリティモデルとその保護保証表現（PAE）</em>（本書）はモデル —
+4つの概念、5つのアクター、3つのレベル、原則的な関係性 —
+とその表現の単位であるPAEを述べる。<em>USM 2
+セキュリティドメイン</em>はPAEをセキュリティドメインに編成する。セキュリティドメインとは原則的なセキュリティチェーンであり、それぞれが一つの主題を保護システムのループに沿って追う。<em>USM
+3
+セキュリティフレームワークの正規化</em>は、出典の記述がどのように原則的なPAEになるか、この方法がなぜニューロシンボリックであるか、完全性とは何を意味しうるかを説明する。<em>USM
+4
+フレームワークの断片からセキュリティドメインとPAEへ</em>は、フレームワークの断片から主題へ、セキュリティドメインへ、その中のPAEへと至る論証を全体として示し、ドメインがなぜ取り込まれたものによって限界づけられるかを示す。四つの論文は互いに依存する。セキュリティドメインはモデルから組み立てられ、この方法はあらゆる出典をセキュリティドメインに射影し、第四の論文はその射影が出典の入れたものしか保持できない理由を示す。各論文は単独でも読めるが、他の論文を参照として用いる。</p>
+<h1 id="the-unified-security-model">2 統一セキュリティモデル</h1>
+<p>USMにおいては、たった4つの概念でサイバーセキュリティのすべてを表現できるとされる。各概念が一以上のアクター（相互作用をする人またはシステム）に属する形をとり、アクターは各概念の配色の記号で表される（表1）。また、各アクターには他のアクターに対する特定の振る舞いが刷り込まれており、この振る舞いは番号付けされた関係性によって表現される（第3章）。</p>
+<table id="_Toc500001">
+<caption>表1：4つの概念と5つのアクター</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 37%" />
+<col style="width: 26%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>概念</th>
+<th>意味する事柄</th>
+<th>アクター</th>
+<th>記号</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>価値</td>
+<td>創出され、保管され、移行するものは何か</td>
+<td>デジタルシステム（DS）</td>
+<td>塗りつぶされた六角形</td>
+</tr>
+<tr class="even">
+<td>リスク</td>
+<td>価値を脅かすもの、あるいは価値の保護を妨げるものは何か</td>
+<td>脅威ベクトル（TV）</td>
+<td>菱形</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">セキュリティ</td>
+<td rowspan="2">価値をリスクから保護するものは何か</td>
+<td>セキュリティポリシー（SPo）</td>
+<td>塗りつぶされた丸</td>
+</tr>
+<tr class="even">
+<td>セキュリティシステム（SS）</td>
+<td>白抜きの六角形</td>
+</tr>
+<tr class="odd">
+<td>保証</td>
+<td>価値が保護されているという確証</td>
+<td>保証プログラム（AP）、検証者および報告者として働く</td>
+<td>五角形</td>
+</tr>
+</tbody>
+</table>
+<p>図1はシステムレベルにおける当モデルを表している。ここで分かる要点は二つあり、これらの要点はそのまま原則となる。まず一つ目に、弱点と脆弱性は異なるアクターではないということ。つまり、弱点は悪意のない脅威として表現され、その脅威ベクトルの源は内部統制の欠如または欠陥である。また二つ目に、セキュリティ側は価値側とまったく同じように脅かされるという点。これは、脅威ベクトルがデジタルシステム（2.1）と同様にセキュリティシステム（2.2）をも対象とし得るということを意味する。</p>
+<p>図1の右側の3つのアクターは保護システムという一つのシステムを形成しており、これはデジタルシステムの鏡像である。セキュリティポリシーがこれを指示し（3.1、3.2）、セキュリティシステムがセキュリティを提供し（3.6から3.9まで）、そして保証プログラムがそのセキュリティを検証した上で（4.1）その結果をポリシーに対して表明する（4.2）。保護システムがその境界の外側に向けて提供するのは保護であり、これに対してデジタルシステムが提供するのは価値である。指示
+→ 提供 → 検証 →
+表明、というループがセキュリティ側全体の原動力である。</p>
+<figure id="_Toc400001"><img src="m1/media/fig_l1.png" alt="The five USM actors at the system level and their relationships 1, 2.1, 2.2, 3.1, 3.2, 3.6, 3.7, 3.8, 4.1 and 4.2." loading="lazy"><figcaption>図1：システムレベル（L1）における統一セキュリティモデル</figcaption></figure>
+<h2 id="systems-people-processes-and-assets">2.1
+システム：人間、プロセス、資産</h2>
+<p>保護システム内において、デジタルシステムと同じように構築され、運用されるのはセキュリティシステムである。セキュリティシステムは人間、プロセス、および資産から成り、この二つのシステム（デジタルとセキュリティ）のオントロジーの間に相違点はなく、双方ともに5つの原則に従っている（表2、図2）。図式に関しては、価値側では一貫して表記の頭にアルファベットの『V』が入る他、記号はすべて塗りつぶされた形を使用している。また、セキュリティ側では表記の頭にアルファベットの『S』、記号はすべて白抜きである。また、両側において、サブ（副）プロセスはその輪郭の中にさらに小さい三角が入れ子構造（ネスト）で収まる形で表される。また、それぞれのシステムに境界があり、境界内にあるものは信頼できるものとし、境界外にあるものは信頼できないものとする他、すべての事柄は境界の外から始まるため、必要とされるセキュリティと保証に応じてそれらの事柄を検証しなければならない。</p>
+<table id="_Toc500002">
+<caption>表2：価値側とセキュリティ側のシステム構造</caption>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 41%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>原則</th>
+<th>それぞれのシステム</th>
+<th>デジタルシステム</th>
+<th>セキュリティシステム</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>それぞれのシステムは一つ以上のプロセスから構成される</td>
+<td>DS → VPr</td>
+<td>SS → SPr</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>それぞれのプロセスは一人以上の人間によって運用される</td>
+<td>VPeがVPrを運用する（1.2）</td>
+<td>SPeがSPrを運用する（3.4）</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>それぞれのプロセスは一つ以上の資産によって支えられる</td>
+<td>VAがVPrを支える（1.1）</td>
+<td>SAがSPrを支える（3.3）</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>それぞれの資産は、それを支えるちょうど3つの資産的コンポーネント（コード、データ、ハードウェア）へと分離（デカップリング）される</td>
+<td>VC、VD、VHがVAを支える（1.1）</td>
+<td>SC、SD、SHがSAを支える（3.3）</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>それぞれの資産と、その各コンポーネントは、一人以上の人間によってコントロールされる</td>
+<td>VPeがVAまたはVC、VD、VHをコントロールする（1.3）</td>
+<td>SPeがSAまたはSC、SD、SHを管理する（3.5）</td>
+</tr>
+</tbody>
+</table>
+<p><em>プロセスがさらにサブプロセスへと分離された場合、原則3はその最下層のサブプロセスに適用される。</em></p>
+<p>プロセスは、それを支える資産が特定できるまでサブプロセスへと分離される。つまり、VPrはVPr.1、VPr.2等々へ分離され、VPr.1はVPr.1.1へと分離される。番号は必ず親となるプロセスを示す。また、子プロセスのスコープは皆、合わせて親プロセスのスコープと同じである。資産は必ず最下層のサブプロセスに付随し、分離された親プロセスに付随することはない。また、サブプロセスは人間、プロセス、および資産のレベルに属する。L3のレベルでは、プロセスはそのままに、資産のみが各コンポーネントへと置き換えられる。</p>
+<figure id="_Toc400002"><img src="m1/media/fig_structure.png" alt="Digital System and Security System: a system composed of a process, decomposed into sub-processes; the person operates the lowest sub-process and controls the asset; the code, data and hardware components enable the asset, and the asset enables the lowest sub-process." loading="lazy"><figcaption>図2：デジタルシステムとセキュリティシステムのシステム構造</figcaption></figure>
+<h2 id="three-levels">2.2 三つのレベル</h2>
+<p>すべての表現は3つの粒度のレベルで書くことができ、各レベルはすべて同じモデルをより細かく表現したものである（2025年版のPAEシステム、PAEプロセス、PAEコンポーネントに相当する）：</p>
+<ul>
+<li><p>L1
+システム：全体としてのデジタルシステムおよびセキュリティシステム。</p></li>
+<li><p>L2
+人間、プロセス、資産：各システムを、それに属する人間、プロセス、および資産に置き換えたもの。</p></li>
+<li><p>L3
+コード、データ、ハードウェア：各資産を、それに属する3つのコンポーネントへと置き換えたもの。</p></li>
+</ul>
+<p>L1にて『システムを脅かす』としか記述できない脅威は、L3では特定のサブプロセスを支える特定の資産のデータコンポーネントを脅かす脅威となる。また、データの状態は、そのデータコンポーネントが属する資産に従うため、保存データ、転送中データ、使用中のデータと、それぞれに対応する別個の要式をモデル内で新しく適用する必要はない。</p>
+<p>セキュリティポリシーは、どのレベルにおいても一つのアクターであり、レベルごとに精緻化される。即ち、L1では目標、L2では要件、L3では仕様を述べ、そのエッジ（関係性を表す線）の番号は変わらない（3.1、3.2、4.2）。また、サブプロセスと同様、入れ子構造（ネスト）で表されており、L1は塗りつぶされた丸、L2は中心が塗りつぶされた二重丸、そしてL3は中心が塗りつぶされた三重丸で表される。</p>
+<h1 id="canonical-relationships">3 原則的な関係性</h1>
+<p>各関係性には一つの番号が振られており、その関係性が登場するどのレベルにおいても、その番号が変わることはない（表3）。1.1〜1.3および3.3〜3.5の関係性はL1では二つのシステムの内部に折り畳まれ、二つに分かれている3.8.1/3.8.2と3.9.1/3.9.2の関係性はL1ではそれぞれ合わせて3.8および3.9として描かれる。頭の数字は作用する概念を示しており、1は価値、2はリスク、3はセキュリティ、4は保証を意味する。この番号がレベルに応じて変わることはないため、表現はその番号によってL3からL2、L1へと集約される。</p>
+<table id="_Toc500003">
+<caption>表3：三つのレベルにおける原則的な関係性</caption>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>番号</th>
+<th>関係性</th>
+<th>L1 システム</th>
+<th>L2 人間、プロセス、資産</th>
+<th>L3 コード、データ、ハードウェア</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1</strong></td>
+<td>創出し、保管する</td>
+<td>DS → 価値</td>
+<td>VPr → 価値</td>
+<td>VPr → 価値</td>
+</tr>
+<tr class="even">
+<td><strong>1.1</strong></td>
+<td>支える</td>
+<td>DS内部</td>
+<td>VA → 最下層のVPr</td>
+<td>VC, VD, VH → VA → 最下層のVPr</td>
+</tr>
+<tr class="odd">
+<td><strong>1.2</strong></td>
+<td>運用する</td>
+<td>DS内部</td>
+<td>VPe（運用者） → VPr</td>
+<td>L2と同じ</td>
+</tr>
+<tr class="even">
+<td><strong>1.3</strong></td>
+<td>コントロールする</td>
+<td>DS内部</td>
+<td>VPe（管理者） → VA</td>
+<td>VPe（管理者） → VC, VD, VH</td>
+</tr>
+<tr class="odd">
+<td><strong>2.1</strong></td>
+<td>脅かす</td>
+<td>TV → DS</td>
+<td>TV → V</td>
+<td>TV → V<em>; CTV, DTV, HTVは各コンポーネントへの脅威</em></td>
+</tr>
+<tr class="even">
+<td><strong>2.2</strong></td>
+<td>脅かす</td>
+<td>TV → SS</td>
+<td>TV → S</td>
+<td>TV → S<em>; CTV, DTV, HTVは各コンポーネントへの脅威</em></td>
+</tr>
+<tr class="odd">
+<td><strong>3.1</strong></td>
+<td>保護する（ポリシー行為）</td>
+<td>SPo → DS</td>
+<td>SPo → V</td>
+<td>L2と同じ</td>
+</tr>
+<tr class="even">
+<td><strong>3.2</strong></td>
+<td>資源を配分する（ポリシー行為）</td>
+<td>SPo → SS</td>
+<td>SPo → S</td>
+<td>L2と同じ</td>
+</tr>
+<tr class="odd">
+<td><strong>3.3</strong></td>
+<td>支える</td>
+<td>SS内部</td>
+<td>SA → 最下層のSPr</td>
+<td>SC, SD, SH → SA →
+最下層のSPr；バンドはプロセスがセキュリティを確保する対象と一致する</td>
+</tr>
+<tr class="even">
+<td><strong>3.4</strong></td>
+<td>運用する</td>
+<td>SS内部</td>
+<td>SPe（運用者） → SPr</td>
+<td>L2と同じ</td>
+</tr>
+<tr class="odd">
+<td><strong>3.5</strong></td>
+<td>管理する</td>
+<td>SS内部</td>
+<td>SPe（管理者） → SA</td>
+<td>SPe（管理者） → SC, SD, SH</td>
+</tr>
+<tr class="even">
+<td><strong>3.6</strong></td>
+<td>セキュリティを確保する（予防的）</td>
+<td>SS → DS</td>
+<td>SPr → V</td>
+<td>最下層のSPr → VPe, VPr, VC, VD, VH</td>
+</tr>
+<tr class="odd">
+<td><strong>3.7</strong></td>
+<td>セキュリティを確保する（予防的）</td>
+<td>SS → SS</td>
+<td>SPr → S</td>
+<td>最下層のSPr → SPe, SPr, SC, SD, SH</td>
+</tr>
+<tr class="even">
+<td><strong>3.8.1</strong></td>
+<td>検知する（検知的）</td>
+<td>SS → TV（DSへの脅威）</td>
+<td>SPr → TV（V<em>への脅威）</em></td>
+<td>最下層のSPr → CTV, DTV, HTV</td>
+</tr>
+<tr class="odd">
+<td><strong>3.8.2</strong></td>
+<td>検知する（検知的）</td>
+<td>SS → TV（SSへの脅威）</td>
+<td>SPr → TV（S<em>への脅威）</em></td>
+<td>最下層のSPr → CTV, DTV, HTV</td>
+</tr>
+<tr class="even">
+<td><strong>3.9.1</strong></td>
+<td>是正する（是正的）</td>
+<td>SS → DS</td>
+<td>SPr → V</td>
+<td>最下層のSPr → VPe, VPr, VC, VD, VH</td>
+</tr>
+<tr class="odd">
+<td><strong>3.9.2</strong></td>
+<td>是正する（是正的）</td>
+<td>SS → SS</td>
+<td>SPr → S</td>
+<td>最下層のSPr → SPe, SPr, SC, SD, SH</td>
+</tr>
+<tr class="even">
+<td><strong>4.1</strong></td>
+<td>検証する</td>
+<td>AP → SS</td>
+<td>AP（検証者） → S</td>
+<td>L2と同じ</td>
+</tr>
+<tr class="odd">
+<td><strong>4.2</strong></td>
+<td>報告する</td>
+<td>AP → SPo</td>
+<td>AP（報告者） → SPo</td>
+<td>L2と同じ</td>
+</tr>
+</tbody>
+</table>
+<p><em>L2ではV</em> = {VPe, VPr, VA}、L3では {VPe, VPr, VC, VD, VH}
+となる。L2ではS <em>= {SPe, SPr, SA}、L3では {SPe, SPr, SC, SD, SH}
+となる。CTV、DTV、およびHTVはそれぞれコード、データ、およびハードウェアへの脅威ベクトルを示す。</em></p>
+<h2 id="reading-order">3.1 順路</h2>
+<p>番号は概念を示し、順路は表現が織りなすストーリーを語る。最初に価値が創出され、支えられ、そこからその価値が脅かされ、ポリシーによって価値が保護され、セキュリティシステムに資源が配分される。そこからセキュリティシステムが構築され、運用され、価値のセキュリティを確保するか、あるいは脅威を検知する。またそこから、セキュリティシステムそのものが脅かされ、セキュリティシステムのセキュリティが確保されるか、あるいは監視が行われる。最後に、保証がセキュリティを検証し、これがポリシーに報告される：</p>
+<p>1 → 1.1–1.3 → 2.1 → 3.1 → 3.2 → 3.3–3.5 → 3.6 → 3.8.1 → 3.9.1 → 2.2 →
+3.7 → 3.8.2 → 3.9.2 → 4.1 → 4.2</p>
+<p>すべての脅威には、それが通過する各過程においてそれぞれ対応策が存在する。2.1は3.1（ポリシー行為）、3.6（セキュリティの確保、脅威が発生する前）、3.8.1（検知、脅威発生中）または3.9.1（是正、脅威発生後）で対応され、2.2は3.2、3.7、3.8.2または3.9.2で対応される。</p>
+<h2 id="ten-rulings-that-complete-the-model">3.2 モデルを補完する10の鉄則</h2>
+<ul>
+<li><p><strong>セキュリティはセキュリティのセキュリティを確保する（3.7）。</strong>セキュリティシステムはデジタルシステムと同様に脅かされるため（2.2）、セキュリティはセキュリティ要素のセキュリティをも確保する（即ち、3.7、SPr
+→
+S<em>）。これにより、すべての脅威のエッジには対応するセキュリティ確保のエッジが存在することになる（価値側では2.1
+→ 3.6、セキュリティ側では2.2 → 3.7）。</em></p></li>
+<li><p><strong>検知は独立した関係性である（3.8）。</strong>セキュリティプロセスがどこに繋がっているかによって、どのような内部統制なのかが分かる。脅かされている対象と繋がっていれば、予防的な内部統制であるため、そのセキュリティを確保する（3.6または3.7）。脅威と繋がっていれば、検知的な内部統制であるため、脅威を検知する（3.8、SPr
+→
+TVであり、V<em>に対する脅威であれば3.8.1、S</em>に対する脅威であれば3.8.2になる）。</p></li>
+<li><p><strong>是正は独立した関係性である（3.9）。</strong>プロセスがいつ繋がるかは、どこに繋がるかと同じだけ重要である。封じ込め、復旧、または無効化などの是正的な内部統制は、脅威が具現化した後に脅かされた要素と繋がり、これをもとの状態に戻す（3.9、SPr
+→
+損傷した要素、V<em>であれば3.9.1、S</em>であれば3.9.2）。したがって、予防は脅威の前、検知は脅威の最中、是正は脅威の後に行われ、すべての脅威のエッジにはそれぞれセキュリティを確保する対応部分、検知する対応部分、是正する対応部分が存在する。</p></li>
+<li><p><strong>ポリシー行為とは、働きの中にあるポリシーである（3.1、3.2）。</strong>特定の要件のセキュリティ要素が、内部統制を適用するのではなく、内部統制を定義したり、承認したり、割り当てたり、計画したり、トレーニングを行ったり、資源を配分したり、見直したりすることで、内部統制を存在させる場合、これはセキュリティポリシーである。それをどの委員会、職務、プロセスが実行するかは問わない。3.1はV<em>を保護し、3.2はS</em>に資源を配分する。</p></li>
+<li><p><strong>保証行為とは、働きの中にある保証プログラムである（4.1）。</strong>同じ原則により、特定の要件のセキュリティ要素そのものが検証（監査、内部統制のテスト、侵入テストまたは演習、再テスト、有効性の見直し、またはこれらの結果報告）である場合、これは保証プログラムである。それをどの機能が実行するかは問わない。4.1は対象となるセキュリティ要素を検証する。したがって、ポリシーが指示を行い（3.1、3.2）、セキュリティプロセスがセキュリティを提供し（3.6〜3.9）、保証プログラムがこれを検証する（4.1）ため、保護システムを構成する3つの要素はデータ上対称的となる。検証活動の計画やこれに対する出資はポリシー行為であり、調査結果に基づいた措置は是正的な内部統制となる。また、セキュリティシステム自体のモニタリング、スキャン、及びアクセスレビューは検知的な内部統制となる。保証行為そのものの保証は、境界の外から提供されるものである。</p></li>
+<li><p><strong>セキュリティの価値はセキュリティプロセスによって提供される。</strong>価値が価値プロセスによって創出されるように（1）、セキュリティを確保したり、脅威を検知したりするのはセキュリティプロセスである。即ち、L2ではSPr、L3では最下層のセキュリティサブプロセス、L1ではSSである。例えば、セキュリティを確保するのはファイアウォールそのものではなく、ファイアウォール上で実行されるフィルタリングプロセスである。セキュリティコンポーネントはセキュリティ資産を支え、資産はプロセスを支える（3.3）。また、セキュリティ側の人間がプロセスを運用し（3.4）、その資産とコンポーネントを管理する（3.5）。これらのいずれにも3.6、3.7、3.8、3.9、または4.1が属することはない。</p></li>
+<li><p><strong>ポリシーはレベルごとに精緻化される。</strong>セキュリティポリシーはL1、L2、L3すべてにおいて同じアクターであり、順に目標、要件、および仕様を提示する。即ち、プログラムを承認することが目標となり、アクセスコントロールの規則を定義することが要件、そして特定のアプリケーションのセキュリティ要件を明細化することが仕様となる。ポリシー行為は、ポリシーが保護する、あるいは資源を配分する要素が属するレベルに置かれる。また、サブプロセス同様、ポリシーはレベルごとに入れ子構造（ネスト）で表される。</p></li>
+<li><p><strong>脅威はレベルごとに精緻化される。</strong>脅威ベクトルもまた、L1、L2、L3すべてにおいて同じアクターであり、順にリスク、脅威、エクスプロイト（悪用）として解決される。即ち、L1ではシステム全体に対するリスク；L2では人間、プロセス、または資産に対する脅威；そしてL3ではコード、データ、またはハードウェアコンポーネントのエクスプロイト（悪用技法）になる。PAEはその対象のレベルで脅威を記すため、レジストリにはすでにこの三つの粒度が保持されている。この鉄則はそれらに名前を与え、描き方を定める。L1では塗りつぶされた菱形、L2では中心が塗りつぶされた白抜きの菱形、L3では二重の輪で表され、これはポリシーが入れ子構造で表されるのと同様である。リスクが概念であることと、アクターが脅威ベクトルであることに変わりはない他、2.1、2.2、3.8、3.9の番号も変わらない。</p></li>
+<li><p><strong>人間はレベルごとに分離されない。</strong>運用者と管理者は別部類の人間ではなく、同一のアクターが持つ異なる二つの関係性であるとされる。人間がプロセスを運用し（1.2、3.4）、資産をコントロールする他（1.3、3.5）、同一の人間が両方を行う場合もある。運用はプロセスを通じて、プロセスが許す範囲内で働く。コントロールは資産そのものを変化させ、それによってプロセスが許す範囲をも変化させる。いずれの役割も、単一のコンポーネントに属することはなく、コード、データ、およびハードウェアのそれぞれがプロセスを通じて運用され、誰かによってコントロールされる。それぞれの関係性は、レベルを下るにつれ、それぞれの対象を追う。即ち、運用はプロセスを対象とし、プロセスはL3では最下層のサブプロセスであるため、1.2および3.4は一つのエッジのままである。コントロールは資産を対象とし、資産はL3でコード、データ、およびハードウェアへと分かれるため、1.3および3.5はVC、VD、およびVH（SC、SD、およびSH）へと分かれる。人間はどのレベルでも一つのアクターのままであり、管理者がコントロールするコンポーネントはエッジが担い、新たなアクターが担うことはない。</p></li>
+<li><p><strong>セキュリティは保護ではない。</strong>セキュリティシステムが提供する（3.6〜3.9）のはセキュリティであり、保護とは保護システムから出ていくものである。そのため、ポリシーがセキュリティを命じ（3.1、3.2）、セキュリティプロセスがこれを提供し、保証プログラムがそのセキュリティを検証し（4.1）、その結果を表明（4.2）した場合にのみ、保護は成立する。提供されたセキュリティは、受け取った保護ではない。どのポリシーも命じていない内部統制は資源のない取り組みであり、誰も検証しない内部統制は主張にすぎない。したがって、本表現はあくまで（セキュリティの表現ではなく）保護保証表現であり、保証を4つ目の概念として据える。保証のない記述はセキュリティを説明するものであり、保護を意味するものではない（第4章）。</p></li>
+</ul>
+<p>したがって、両側が鏡写しになるのは、クラスではなく、レベルを見た場合である。価値データ（VD）に関するL3の表現では、最下層のセキュリティサブプロセスによってセキュリティが確保されており、このサブプロセスはセキュリティ資産がそのデータコンポーネントを通じて支えている（SD
+→ SA →
+SPr）。また、バンドのミラー（鏡写しになる部分）は3.3のエッジにあり、セキュリティ確保のエッジにはない。</p>
+<p><strong>コントロールはセキュリティではない。</strong>資産をコントロールするということは（価値側では1.3、セキュリティ側では3.5）、その資産に対する権限を持つことを意味する。つまり、管理者（アドミニストレーター、運用者、オーナー、またはカストディアン）が資産の構成を調整し、L3におけるコントロールの対象はコード、データ、およびハードウェア（VC・VD・VHまたはSC・SD・SH）になる。また、セキュリティ資産をコントロールするという関係性は、価値資産をコントロールする関係性と同じものである。特定の要素のセキュリティを確保するということは（3.6、3.7）、それにセキュリティを提供するということであるため、これはセキュリティプロセスしか成し得ない活動である。したがって、プロセスの運用者同様、管理者はそれ自体が対象となり得る。つまり、管理者が侵害されると、資産への直接の干渉がなくとも、その管理者がコントロールする資産も侵害される。脅威から管理者を経てコントロールされる資産まで辿る経路（2.1から管理者へ、そこから1.3でVA・VC・VDまたはVHへ；あるいは、2.2から3.5でSA・SC・SDまたはSHへ）は、PAEの追加リンクとしてレジストリに記録されており、そこでは管理者がコントロールする資産が挙げられている。なお、PAE独自のセキュリティの関係性と保証はそのままである。同リンクはコントロールされる資産に従い、PAEの側は脅かされる要素に従う。つまり、事業資産の構成を調整する人間は、配属部署に関係なく価値の管理者であり、セキュリティ資産（鍵、IDインフラ、セキュリティツール）の構成を調整する人間はセキュリティの管理者である。</p>
+<h2 id="aggregation-and-decomposition">3.3 集約と分離</h2>
+<p>L3からL2へと上ると、各資産はその構成コンポーネントから再び形成され、1.3（または3.5）の3つのエッジは一つになり、コード・データ・ハードウェアの脅威ベクトルはTVへとまとめられ、最下層のセキュリティサブプロセスはSPrの中に収まる。L2からL1へと上ると、1.1〜1.3の関係性はDSへと収まり、3.3〜3.5はSSの中へと収まる。その他すべては番号が変わらぬまま、3.7はSS
+→
+SS（セキュリティシステムが自らのセキュリティを確保する）となり、3.8.1および3.8.2は3.8、SS
+→
+TVへとまとめられ、3.9.1および3.9.2は3.9へとまとめられる。集約は報告を行うための上方向の順路であり、分離はコンプライアンスのための下方向の順路である（図5）。</p>
+<h1 id="protection-assurance-expressions">4 保護保証表現</h1>
+<p>保護保証表現（Protection Assurance Expression :
+PAE）は本モデルの構成単位であり、単一の対象、単一の脅威、単一のセキュリティ要素、および単一の保証を、一つのレベルのもと、以下の概念の順番で読むものである：</p>
+<p>対象 ← 脅威 ← セキュリティ ← 保証</p>
+<p>対象とは脅かされている要素のことであり、即ち価値要素（V<em>）、またセキュリティ側ではセキュリティ要素（S</em>）がこれにあたる。この対象を脅かすものが脅威である。また、セキュリティとはこの脅威に対応するポリシーまたはセキュリティプロセスを意味する。そして保証とは、この対応策が機能することの検証である。保証は端から端まで（エンドツーエンド）行われなければならない。即ち、証跡、キャプチャしたデータ、セキュリティが侵害・操作・回避に耐えうることを示す堅牢性テストを挙げる必要がある。これらがなければ、保護の主張はただの表明となり、保証にはならない。</p>
+<p>これは当理論の本質であるとともに、当表現の名前に『保護』と『保証』の両方の言葉が使われている理由でもある。保護には、保護システムの3つの要素すべてが必要となる。即ち、セキュリティを命じるポリシー、そのセキュリティを提供するセキュリティシステム、そして誰かが表明する前にこのセキュリティを検証する保証プログラムである：</p>
+<p>保護 = ポリシー ∧ セキュリティ ∧ 保証</p>
+<p>これら3つの要素の有無の組み合わせは8通りあり（表4）、うち一つでしか保護は成立しない。他の7つは、お馴染みの失敗例である。例えば、ポリシーのないセキュリティおよび保証は命令の下っていない取り組みであり、誰も資源を配分せず、報告先もないものとなる。セキュリティのないポリシーおよび保証は実態のない法令遵守であり、また、保証のないポリシーおよびセキュリティは単なる主張である。保証には、どのような証跡、データ、堅牢性テストが挙げられるかによって深さがあるため、保護には（内部統制の有無ではなく）検証の深さに応じたレベルが存在する。したがって、4つ目の概念が欠けているPAEはセキュリティ表現であり、保護表現ではない。</p>
+<p>ここから二つの帰結が生じる。ポリシーと保証プログラムは双方ともに保護システムを構成するものであるため、他の構成要素と同様に脅かされ（2.2）、資源を配分され（3.2）、検証される（4.1）。なお、この際、証跡は改ざんの危険性にある他、監査が妨げられる可能性や、ポリシーが古すぎる可能性がある。保証プログラムは自身を検証することはできないため、保証の保証は境界の外から持ち込まれるものとなり、信頼する前に検証しなければならないという、境界の規則が適用される。外部監査もまた、境界の外側に位置する保証プログラムである。</p>
+<table id="_Toc500004">
+<caption>表4：保護にはポリシー、セキュリティ、保証のすべてが必要である</caption>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 15%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ポリシー</th>
+<th>セキュリティ</th>
+<th>保証</th>
+<th>得られるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>検証が支える範囲での保護</td>
+</tr>
+<tr class="even">
+<td>●</td>
+<td>●</td>
+<td>–</td>
+<td>主張：命じられ、提供されたが、機能することが一度も示されていない状態</td>
+</tr>
+<tr class="odd">
+<td>●</td>
+<td>–</td>
+<td>●</td>
+<td>実態のない法令遵守：存在しない内部統制の指示とテストだけがある状態</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>●</td>
+<td>●</td>
+<td>命令の下っていない取り組み：誰も資源を配分せず、報告先もない、検証されたセキュリティ</td>
+</tr>
+<tr class="odd">
+<td>●</td>
+<td>–</td>
+<td>–</td>
+<td>書面だけのポリシー</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>●</td>
+<td>–</td>
+<td>その場限りのセキュリティ：指示もなければ、示されてもいない状態</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>–</td>
+<td>●</td>
+<td>一人芝居：検証するもののない検証活動</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>暴露</td>
+</tr>
+</tbody>
+</table>
+<h2 id="robustness-what-validation-proves">4.1 堅牢性：検証が証明するもの</h2>
+<p>検証が証明するのは、一般的な意味での『セキュリティ』ではない。検証が証明するのは堅牢性である。即ち、セキュリティ要素がそれ自体への攻撃に耐え、信頼できる振る舞いをするということである。堅牢性には、二つのグループに分かれた六つの属性がある。セキュリティは、侵害、操作、回避に耐える。そして、信頼性があり、再現性があり、フェイルセーフに振る舞う。この一覧は閉じている。七つ目の属性があるとすれば、それはこの六つのいずれかを別の名前で呼んだものである。</p>
+<p>各属性は、それと分かる種類の証跡によって支えられる（表5）。検証の深さ
+— 想定のみ、文書化済み、レビュー済み、テスト済み、完全に検証済み —
+と堅牢性の幅は二つの異なる問いであり、分けて扱われる。ある内部統制が侵害に対しては完全にテストされていながら、故障に対しては一度もテストされていないことがあり得る。保護はセキュリティと検証の積であるため、検証はそれが検証するセキュリティと同じだけ重要である。そして、存在しないものを検証することはできないため、まずセキュリティがなければならない。</p>
+<table id="_Toc500005">
+<caption>表5：堅牢性の六つの属性と、それぞれを支える証跡</caption>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 18%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>属性</th>
+<th>セキュリティは…</th>
+<th>それを支える証跡</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>侵害</td>
+<td>侵害に耐える</td>
+<td>セキュリティそのものに対する侵入テストまたはレッドチーム報告；堅牢化レビュー</td>
+</tr>
+<tr class="even">
+<td>操作</td>
+<td>操作に耐える</td>
+<td>その構成とログの完全性チェック；承認された変更記録；改ざん検知可能な保管</td>
+</tr>
+<tr class="odd">
+<td>回避</td>
+<td>回避に耐える</td>
+<td>代替経路を試みる迂回テスト；回り道がないことを示す網羅性レビュー</td>
+</tr>
+<tr class="even">
+<td>信頼性</td>
+<td>信頼できる</td>
+<td>長期の運用記録：稼働率、故障率、エラー率</td>
+</tr>
+<tr class="odd">
+<td>再現性</td>
+<td>再現できる</td>
+<td>同じテストを複数回、あるいは別の担当者が実施して同じ結果；文書化された手順</td>
+</tr>
+<tr class="even">
+<td>フェイルセーフ</td>
+<td>フェイルセーフである</td>
+<td>故障テスト：セキュリティを停止または破壊し、その結果を観察する</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-three-levels-of-a-pae">4.2 PAEの三つのレベル</h2>
+<p>L1では、PAEはUSMそのものである（図1）。具体的な弱点は可視化されない。デジタルシステムに対する脅威があると分かっても、どのプロセス、どの人間、あるいはどの資産が暴露されているのかは不明である。</p>
+<p>両システムをそれぞれに属する人間、プロセス、および資産に置き換えると、L2のPAEが出来上がる（図3）。バーは、関係性が行き着き得る要素の集合を表している（価値側ではV<em>、セキュリティ側ではS</em>）。セキュリティプロセスから伸びる一本の幹がその成果を運び、3.6でV<em>のセキュリティを確保し、3.7でS</em>のセキュリティを確保し、3.9.1または3.9.2で是正し、3.8.1または3.8.2で脅威を検知する。</p>
+<figure id="_Toc400003"><img src="m1/media/fig_l2.png" alt="PAE at the people, process and asset level with every canonical relationship from 1 to 4.2; the Threat Vector drawn as a hollow diamond around a solid core, labelled threat; the policy a ring around a core labelled SPo.1; the assurance program two hollow pentagons AV and AR." loading="lazy"><figcaption>図3：人間・プロセス・資産のレベル（L2）における保護保証表現：脅威は脅威として解決され（白抜きの菱形）、ポリシーは要件（SPo.1）、保証プログラムは検証者（AV）および報告者（AR）となる</figcaption></figure>
+<p>ここからそれぞれの資産を各々のコード・データ・ハードウェアコンポーネントに置き換えるとL3におけるPAEが出来上がり（図4）、VPrおよびSPrは最下層のサブプロセスを表す。コンポーネントはそれぞれが属する資産の中に描かれており、コンポーネントが資産を支え、資産が最下層のサブプロセスを支える（1.1、3.3）。また、脅威はコンポーネント固有のものとなり（コード、データ、およびハードウェアに対する脅威ベクトルはそれぞれCTV、DTV、HTV）、バンドのミラーも同様である。セキュリティ確保のエッジが及ぶ範囲は変わらず、3.6で価値側の人間・プロセス・コンポーネント（V<em>）のセキュリティを確保し、3.7でそれらのセキュリティ側の対応部分（S</em>）のセキュリティを確保する。図5はこの3つのレベルを並べたものである。</p>
+<figure id="_Toc400004"><img src="m1/media/fig_l3.png" alt="PAE at the code, data and hardware level, components drawn inside their assets; the Threat Vector drawn as two diamond rings around a solid core, labelled exploit; the policy two rings around a core labelled SPo.1.1; the assurance program two hollow pentagons AV and AR." loading="lazy"><figcaption>図4：コード・データ・ハードウェアのレベル（L3）における保護保証表現：脅威はエクスプロイトとして解決され（二重の輪）、ポリシーは仕様（SPo.1.1）、保証プログラムは検証者および報告者となる</figcaption></figure>
+<figure id="_Toc400005"><img src="m1/media/fig_levels.png" alt="The three PAE levels side by side with aggregation upward and decomposition downward." loading="lazy"><figcaption>図5：同一のモデルを三つの粒度で：集約（+）は報告のための上方向の順路、分離（/）はコンプライアンスのための下方向の順路</figcaption></figure>
+<h2 id="rules-for-writing-paes">4.3 PAEを書く上での原則</h2>
+<ul>
+<li><p><strong>原子性。</strong>一つの原子的な要求事項につき一つのPAE。複合的な動詞（『定義する』、『承認する』、『発行する』、『見直す』）と、列挙された対象は分ける。単一の計画の内容など、合わせて検証される属性は、合わせたままにする。</p></li>
+<li><p><strong>唯一性。</strong>対象、脅威、セキュリティ、および保証は特定の要件に応じて書かれるものであり、決して総称的なものではない。</p></li>
+<li><p><strong>一つの対象につき一つの脅威。</strong>要件が二つの脅威アクターを記す場合（例：『従業員または外部アクターによる…』）は、PAEが二つあることを意味する。</p></li>
+<li><p><strong>側。</strong>PAEの脅威が内部統制の弱点である場合、あるいはガバナンス、リスク管理、コンプライアンス、検知、またはインシデント対応などのセキュリティ要素が対象である場合、そのPAEはセキュリティ側（S<em>）にある。それ以外は価値側（V</em>）にある。</p></li>
+<li><p><strong>出来事の発端。</strong>脅威はその影響ではなく、その発端に応じて分類される。例えば、紛失したデバイスによってデータが暴露された場合、脅威は物理的な紛失であり、データの窃取ではない。</p></li>
+<li><p><strong>規範と例示。</strong>『例えば（“e.g.”）』という言葉に続く事柄は例示的なものである。『〜を含む（“including”）』という表現は、必須の範囲を拡大する。</p></li>
+</ul>
+<h2 id="type-and-actual-paes">4.4 種類のPAEと実際のPAE</h2>
+<p>対象、脅威、内部統制の種類に関して書かれるPAE（『バックアップを本番環境から分離する』）は種類のPAE（Type
+PAE）であり、特定の組織に限定されない共有の知識である。環境が読み込まれると、それらは実際のPAE（Actual
+PAE）になる。このバックアップシステム、あの本番ネットワーク、このテストとこの結果、というように。網羅性は実際のPAEの層で計算される。種類のPAEの層は、どのような組織でも再利用できるものである。</p>
+<p>次の論文。<em>USM 2
+セキュリティドメイン</em>はPAEをセキュリティドメインに編成する。セキュリティドメインとは原則的なセキュリティチェーンであり、それぞれが一つの主題を保護システムのループに沿って追う。</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Gartner, Forecast: Information Security, Worldwide,
+2024–2030, 2Q26 Update (June 2026, revised July 2026): US$248.2 billion
+in 2026, up 12.7% in constant currency. Summary:
+https://softwarestrategiesblog.com/2026/07/06/gartner-2q26-information-security-forecast-securing-ai-2030/<a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>IBM, Cost of a Data Breach Report 2026: global average
+cost US$4.99 million; mean time to identify and contain a breach 247
+days. https://www.ibm.com/reports/data-breach<a href="#fnref3"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>CrowdStrike, 2026 Global Threat Report (24 February
+2026): average eCrime breakout time 29 minutes in 2025, fastest observed
+27 seconds.
+https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/<a
+href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>ITU-T, XSTR-USM, Unified Security Model (USM) – a
+neutral integrated system approach to cybersecurity, Technical Report,
+ICT Security (2020). https://www.itu.int/pub/T-TUT-ICTS-2020<a
+href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li
+id="fn6"><p>https://www.itu.int/en/ITU-T/extcoop/dcgi/Pages/default.aspx<a
+href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Francoeur, J. R., Security Vulnerability Expressions: a
+technology for empowering novice practitioners around the world with
+security maturity capabilities, ITU Kaleidoscope 2021, Session 4:
+Policies and ontology for security management, paper S4.2 (6–10 December
+2021).
+https://www.itu.int/en/ITU-T/academia/kaleidoscope/2021/Documents/Presentations/S4.2_1570748301%20presentation.pdf<a
+href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

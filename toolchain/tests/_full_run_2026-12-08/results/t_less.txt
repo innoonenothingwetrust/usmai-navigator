@@ -1,0 +1,11 @@
+PASS the canvas has Make space and Less space 
+PASS Make space widens the layout by about a third 
+PASS Less space brings every icon back to where it stood among the others (within a rounding step) 
+PASS it says what it did 
+PASS every icon keeps its place: same order left to right and top to bottom 
+PASS pressed again and again it stops before icons sit on each other, and says so 
+PASS Ctrl+Z takes back one step of Less space 
+PASS Trim space, when shown, explains that it does not move the icons 
+PASS no page error 
+9 of 9 pass
+exit 0

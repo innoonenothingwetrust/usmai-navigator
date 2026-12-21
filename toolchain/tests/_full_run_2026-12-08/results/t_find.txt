@@ -1,0 +1,24 @@
+PASS a member has no Find box 
+PASS the trainer has a Find box at the top of the Team window 
+PASS before typing, every group of the list is closed 
+PASS "taro": Members opens by itself and shows only Taro, under Team 8 
+PASS the count says how many were found 
+PASS "gold": the two gold machines, in Team 3 and Team 8 
+PASS "team 8 red": every word must be there: Taro only (the team name counts) 
+PASS "team 3": one tile, the lead line of Team 3 and its machine 
+PASS the start of a word is enough: "ken" finds Kenji 
+PASS the four-letter mark of a machine finds it 
+PASS a number is a whole number: "8" finds Team 8 and its two machines, not a time or a mark that holds an 8 
+PASS "8-1" finds the machines numbered 8-1 (one per colour), none of Team 3 
+PASS nothing matches: it says so, and no row is shown 
+PASS when the list refreshes, the Find box keeps its words and the list stays filtered 
+PASS setting a colour on a found machine works; the filter stays 
+PASS cleared: everything is back and the lists fold as they were before 
+PASS opened by hand afterwards, Members shows all three machines 
+PASS in Japanese the box and its messages are in Japanese 
+PASS no page error on trainer 
+PASS no page error on A 
+PASS no page error on B 
+PASS no page error on C 
+22 of 22 pass
+exit 0

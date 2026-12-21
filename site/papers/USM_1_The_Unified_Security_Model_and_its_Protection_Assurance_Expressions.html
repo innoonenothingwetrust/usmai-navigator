@@ -1,0 +1,845 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 1 The Unified Security Model &amp; its Protection Assurance Expressions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4",Georgia,"Times New Roman",serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m1/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m1/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">White paper 1 of 4</p>
+<h1 class="title">USM 1 The Unified Security Model &amp; its Protection Assurance Expressions</h1>
+<p class="slogan"><u>One</u> Model, <u>All</u> Matters Cybersecurity</p>
+<p class="by">Jacques Remi Francoeur · Third edition, November 2026</p>
+<p class="pdf"><a href="USM_1_The_Unified_Security_Model_and_its_Protection_Assurance_Expressions.pdf" target="_blank" rel="noopener">Open the PDF edition</a></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li class="h1"><a href="#preface">1 Preface</a></li><li class="h1"><a href="#the-unified-security-model">2 The Unified Security Model</a></li><li class="h2"><a href="#systems-people-processes-and-assets">2.1 Systems: people, processes and assets</a></li><li class="h2"><a href="#three-levels">2.2 Three levels</a></li><li class="h1"><a href="#canonical-relationships">3 Canonical relationships</a></li><li class="h2"><a href="#reading-order">3.1 Reading order</a></li><li class="h2"><a href="#ten-rulings-that-complete-the-model">3.2 Ten rulings that complete the model</a></li><li class="h2"><a href="#aggregation-and-decomposition">3.3 Aggregation and decomposition</a></li><li class="h1"><a href="#protection-assurance-expressions">4 Protection Assurance Expressions</a></li><li class="h2"><a href="#robustness-what-validation-proves">4.1 Robustness: what validation proves</a></li><li class="h2"><a href="#the-three-levels-of-a-pae">4.2 The three levels of a PAE</a></li><li class="h2"><a href="#rules-for-writing-paes">4.3 Rules for writing PAEs</a></li><li class="h2"><a href="#type-and-actual-paes">4.4 Type and Actual PAEs</a></li></ol></nav>
+</header>
+<h1 id="preface">1 Preface</h1>
+<p><strong>Why is digital protection so hard to achieve?</strong></p>
+<p>The world is forecast to spend US$248.2 billion on information
+security in 2026<a href="#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>, yet the average breach still costs
+US$4.99 million and takes 247 days to identify and contain<a href="#fn3"
+class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.
+Attackers need minutes: in 2025 the average criminal intrusion broke out
+of its first foothold in 29 minutes, the fastest in 27 seconds<a
+href="#fn4" class="footnote-ref" id="fnref4"
+role="doc-noteref"><sup>4</sup></a>.</p>
+<p>The gap is not a shortage of controls. It is a shortage of shared
+meaning. Cybersecurity knowledge is written in thousands of overlapping
+standards, regulations, frameworks and threat catalogs, each with its
+own vocabulary, structure and scope. Every organization pays people to
+read them, interpret them and reconcile them with one another, and the
+result still resists computation: software cannot reliably reason over
+text that people themselves read differently.</p>
+<p>The Unified Security Model (USM) addresses this at the root. It is
+the smallest ontology sufficient to express any cybersecurity statement:
+four notions, five actors, three levels and a fixed set of numbered
+relationships. Its unit of expression is the Protection Assurance
+Expression (PAE): one target, one threat, one security element and one
+assurance, written in the four notions.</p>
+<p>The USM was first published by ITU-T Study Group 17 in 2020<a
+href="#fn5" class="footnote-ref" id="fnref5"
+role="doc-noteref"><sup>5</sup></a> and has since matured into
+Protection Assurance Expressions<a href="#fn6" class="footnote-ref"
+id="fnref6" role="doc-noteref"><sup>6</sup></a>. This paper is the third
+edition of the model: the first was the ITU-T technical report of 2020,
+the second the ITU Kaleidoscope paper of 2021<a href="#fn7"
+class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>;
+the paper <em>Protection Assurance Expressions of the Unified Security
+Model</em> of October 2025 introduced the PAE, and this edition corrects
+its relationship numbering. It describes the model and its unit of
+expression. The author makes the following claim:</p>
+<p><strong>One model, all matters cybersecurity.</strong></p>
+<p><strong>A four-paper series.</strong> <em>USM 1 The Unified Security
+Model &amp; its Protection Assurance Expressions</em> (this paper)
+states the model — four notions, five actors, three levels, the
+canonical relationships — and its unit of expression, the PAE; <em>USM 2
+Security Domains</em> organizes PAEs into security domains, canonical
+security chains each following one subject through the Protection System
+loop; <em>USM 3 Normalization of Security Frameworks</em> explains how a
+source statement becomes a canonical PAE, why the method is
+neurosymbolic, and what completeness can mean; <em>USM 4 From Framework
+Fragments to Security Domains and PAEs</em> gives the argument in full —
+from framework fragments to subjects, to security domains and to the
+PAEs within them — and why the domains are bounded by what is ingested.
+The papers depend on one another: the security domains are built from
+the model, the method projects every source onto the security domains,
+and the fourth paper shows why that projection can hold only what the
+sources put into it. Each can be read alone, with the others as
+reference.</p>
+<h1 id="the-unified-security-model">2 The Unified Security
+Model</h1>
+<p>The USM holds that all of cybersecurity can be expressed with four
+notions, and only four. Each notion is carried by one or more actors,
+drawn as icons in the notion’s color (Table 1), and each actor has
+imprinted behaviors toward the others, expressed as numbered
+relationships (Section 3).</p>
+<table id="_Toc500001">
+<caption>Table 1: The four notions and the five actors</caption>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 37%" />
+<col style="width: 26%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Notion</strong></th>
+<th><strong>What it stands for</strong></th>
+<th><strong>Actor</strong></th>
+<th><strong>Icon</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><span class="n-value">Value</span></strong></td>
+<td>What is created, stored and transferred</td>
+<td><strong><span class="n-value">Digital System (DS)</span></strong></td>
+<td><span class="n-value">solid hexagon</span></td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-risk">Risk</span></strong></td>
+<td>What threatens value or its protection</td>
+<td><strong><span class="n-risk">Threat Vector (TV)</span></strong></td>
+<td><span class="n-risk">diamond</span></td>
+</tr>
+<tr class="odd">
+<td rowspan="2"><strong><span class="n-security">Security</span></strong></td>
+<td rowspan="2">What protects value from risk</td>
+<td><strong><span class="n-security">Security Policy (SPo)</span></strong></td>
+<td><span class="n-security">solid circle</span></td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">Security System (SS)</span></strong></td>
+<td><span class="n-security">hollow hexagon</span></td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-assurance">Assurance</span></strong></td>
+<td>Confidence that value is protected</td>
+<td><strong><span class="n-assurance">Assurance Program (AP)</span></strong>, acting as
+Verifier and Reporter</td>
+<td><span class="n-assurance">pentagon</span></td>
+</tr>
+</tbody>
+</table>
+<p>Figure 1 shows the model at the system level. Two clarifications are
+now rules. Weaknesses and vulnerabilities are not a separate actor: a
+weakness is expressed as a benevolent threat, a <strong><span class="n-risk">Threat
+Vector</span></strong> whose source is a missing or failing control. And the
+security side is threatened exactly as the value side is: a
+<strong><span class="n-risk">Threat Vector</span></strong> can target the
+<strong><span class="n-security">Security System</span></strong> (2.2) as well as the
+<strong><span class="n-value">Digital System</span></strong> (2.1).</p>
+<p>The three actors on the right of Figure 1 form one system, the
+<strong>Protection System</strong>, the mirror of the
+<strong><span class="n-value">Digital System</span></strong>. The
+<strong><span class="n-security">Security Policy</span></strong> directs it (3.1, 3.2),
+the <strong><span class="n-security">Security System</span></strong> delivers security
+(3.6 to 3.9), and the <strong><span class="n-assurance">Assurance Program</span></strong>
+verifies that security (4.1) and asserts the result to the policy (4.2).
+What leaves the boundary is protection, as what leaves the
+<strong><span class="n-value">Digital System</span></strong> is value. The loop direct →
+deliver → verify → assert is the engine of the whole security side.</p>
+<figure id="_Toc400001"><img src="m1/media/fig_l1.png"
+alt="The five USM actors at the system level and their relationships 1, 2.1, 2.2, 3.1, 3.2, 3.6, 3.7, 3.8, 4.1 and 4.2." loading="lazy"><figcaption>Figure 1: The Unified Security Model at the system level (L1)</figcaption></figure>
+<h2 id="systems-people-processes-and-assets">2.1 Systems:
+people, processes and assets</h2>
+<p>Inside the Protection System, the <strong><span class="n-security">Security
+System</span></strong> is the part that is built and run like the
+<strong><span class="n-value">Digital System</span></strong>: it has people, processes
+and assets, and there is no ontological difference between the two; both
+follow the same five rules (Table 2, Figure 2). The value side uses the
+prefix V and solid icons, the security side the prefix S and hollow
+icons; on both sides a sub-process nests a smaller triangle inside its
+outline. Every system also has a boundary: what is inside is trusted and
+what is outside is not, and everything starts outside, to be verified in
+proportion to the security and assurance required.</p>
+<table id="_Toc500002">
+<caption>Table 2: System structure on the value and security sides</caption>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 41%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Rule</strong></th>
+<th><strong>Every system</strong></th>
+<th><strong><span class="n-value">Digital System</span></strong></th>
+<th><strong><span class="n-security">Security System</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>A System is composed of one or more Processes</td>
+<td><span class="n-value">DS</span> → <span class="n-value">VPr</span></td>
+<td><span class="n-security">SS</span> → <span class="n-security">SPr</span></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Each Process is operated by one or more Persons</td>
+<td><span class="n-value">VPe</span> operates <span class="n-value">VPr</span> (1.2)</td>
+<td><span class="n-security">SPe</span> operates <span class="n-security">SPr</span> (3.4)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Each Process is enabled by one or more Assets</td>
+<td><span class="n-value">VA</span> enables <span class="n-value">VPr</span> (1.1)</td>
+<td><span class="n-security">SA</span> enables <span class="n-security">SPr</span> (3.3)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Each Asset is decoupled into exactly three Asset Components — Code,
+Data, Hardware — which enable it</td>
+<td><span class="n-value">VC, VD, VH</span> enable <span class="n-value">VA</span> (1.1)</td>
+<td><span class="n-security">SC, SD, SH</span> enable <span class="n-security">SA</span> (3.3)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Each Asset, and each of its Components, is controlled by one or more
+Persons</td>
+<td><span class="n-value">VPe</span> controls <span class="n-value">VA</span> or <span class="n-value">VC, VD, VH</span>
+(1.3)</td>
+<td><span class="n-security">SPe</span> controls <span class="n-security">SA</span> or <span class="n-security">SC, SD,
+SH</span> (3.5)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Where a process has been decomposed, rule 3 applies to its lowest
+sub-process.</em></p>
+<p>Processes are decomposed into sub-processes until the assets that
+enable them can be identified: VPr into VPr.1, VPr.2 and so on; VPr.1
+into VPr.1.1, the number always showing the parent. The children of a
+process together have the same scope as their parent. Assets attach to
+the lowest sub-process, never to a parent that has been decomposed.
+Sub-processes belong to the people, process and asset level; at L3 the
+processes stay as they are and only the assets are replaced by their
+components.</p>
+<figure id="_Toc400002"><img src="m1/media/fig_structure.png"
+alt="Digital System and Security System: a system composed of a process, decomposed into sub-processes; the person operates the lowest sub-process and controls the asset; the code, data and hardware components enable the asset, and the asset enables the lowest sub-process." loading="lazy"><figcaption>Figure 2: System structure of the Digital System and the Security System</figcaption></figure>
+<h2 id="three-levels">2.2 Three levels</h2>
+<p>Every expression can be written at three levels of resolution, each
+the same model in more detail (the PAE-System, PAE-Process and
+PAE-Component of the 2025 edition):</p>
+<ul>
+<li><p><strong>L1 System:</strong> the <strong><span class="n-value">Digital
+System</span></strong> and the <strong><span class="n-security">Security
+System</span></strong> as wholes.</p></li>
+<li><p><strong>L2 People, process, asset:</strong> each system replaced
+by its people, processes and assets.</p></li>
+<li><p><strong>L3 Code, data, hardware:</strong> each asset replaced by
+its three components.</p></li>
+</ul>
+<p>A threat that can only be described as “the system is threatened” at
+L1 becomes, at L3, a threat to the data component of a specific asset
+that enables a specific sub-process. Data at rest, in transit and in use
+need no separate facet in the model: the state follows from the asset
+the data component belongs to.</p>
+<p>The <strong><span class="n-security">Security Policy</span></strong> is one actor at
+every level, refined with the level: it states
+<strong>objectives</strong> at L1, <strong>requirements</strong> at L2
+and <strong>specifications</strong> at L3, and its edges keep their
+numbers (3.1, 3.2, 4.2). It is drawn by the nesting convention used for
+sub-processes: a solid circle at L1, a ring around a solid core at L2,
+two rings around a smaller core at L3.</p>
+<h1 id="canonical-relationships">3 Canonical
+relationships</h1>
+<p>Each relationship has one number and keeps it at every level at which
+it appears (Table 3): relationships 1.1–1.3 and 3.3–3.5 fold into the
+two systems at L1, and the bifurcated pairs 3.8.1/3.8.2 and 3.9.1/3.9.2
+are drawn together there as 3.8 and 3.9. The first digit names the
+notion that acts: 1 Value, 2 Risk, 3 Security, 4 Assurance. Because the
+numbers do not change with the level, expressions aggregate from L3 to
+L2 to L1 by number.</p>
+<table id="_Toc500003">
+<caption>Table 3: The canonical relationships at the three levels</caption>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>#</strong></th>
+<th><strong>Relationship</strong></th>
+<th><strong>L1 System</strong></th>
+<th><strong>L2 People, Process, Asset</strong></th>
+<th><strong>L3 Code, Data, Hardware</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><span class="n-value">1</span></strong></td>
+<td>creates &amp; stores</td>
+<td>DS → Value</td>
+<td>VPr → Value</td>
+<td>VPr → Value</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-value">1.1</span></strong></td>
+<td>enables</td>
+<td>inside DS</td>
+<td>VA → lowest VPr</td>
+<td>VC, VD, VH → VA → lowest VPr</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-value">1.2</span></strong></td>
+<td>operates</td>
+<td>inside DS</td>
+<td>VPe (Operator) → VPr</td>
+<td>same as L2</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-value">1.3</span></strong></td>
+<td>controls</td>
+<td>inside DS</td>
+<td>VPe (Controller) → VA</td>
+<td>VPe (Controller) → VC, VD, VH</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-risk">2.1</span></strong></td>
+<td>threatens</td>
+<td>TV → DS</td>
+<td>TV → V*</td>
+<td>TV → V*; CTV, DTV, HTV on components</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-risk">2.2</span></strong></td>
+<td>threatens</td>
+<td>TV → SS</td>
+<td>TV → S*</td>
+<td>TV → S*; CTV, DTV, HTV on components</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">3.1</span></strong></td>
+<td>protects (policy act)</td>
+<td>SPo → DS</td>
+<td>SPo → V*</td>
+<td>same as L2</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">3.2</span></strong></td>
+<td>resources (policy act)</td>
+<td>SPo → SS</td>
+<td>SPo → S*</td>
+<td>same as L2</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">3.3</span></strong></td>
+<td>enables</td>
+<td>inside SS</td>
+<td>SA → lowest SPr</td>
+<td>SC, SD, SH → SA → lowest SPr; the band matches what the process
+secures</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">3.4</span></strong></td>
+<td>operates</td>
+<td>inside SS</td>
+<td>SPe (Operator) → SPr</td>
+<td>same as L2</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">3.5</span></strong></td>
+<td>controls</td>
+<td>inside SS</td>
+<td>SPe (Controller) → SA</td>
+<td>SPe (Controller) → SC, SD, SH</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">3.6</span></strong></td>
+<td>secures (preventive)</td>
+<td>SS → DS</td>
+<td>SPr → V*</td>
+<td>lowest SPr → VPe, VPr, VC, VD, VH</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">3.7</span></strong></td>
+<td>secures (preventive)</td>
+<td>SS → SS</td>
+<td>SPr → S*</td>
+<td>lowest SPr → SPe, SPr, SC, SD, SH</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">3.8.1</span></strong></td>
+<td>detects (detective)</td>
+<td>SS → TV (on DS)</td>
+<td>SPr → TV (on V*)</td>
+<td>lowest SPr → CTV, DTV, HTV</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">3.8.2</span></strong></td>
+<td>detects (detective)</td>
+<td>SS → TV (on SS)</td>
+<td>SPr → TV (on S*)</td>
+<td>lowest SPr → CTV, DTV, HTV</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">3.9.1</span></strong></td>
+<td>corrects (corrective)</td>
+<td>SS → DS</td>
+<td>SPr → V*</td>
+<td>lowest SPr → VPe, VPr, VC, VD, VH</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">3.9.2</span></strong></td>
+<td>corrects (corrective)</td>
+<td>SS → SS</td>
+<td>SPr → S*</td>
+<td>lowest SPr → SPe, SPr, SC, SD, SH</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-assurance">4.1</span></strong></td>
+<td>validates</td>
+<td>AP → SS</td>
+<td>AP (Verifier) → S*</td>
+<td>same as L2</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-assurance">4.2</span></strong></td>
+<td>reports</td>
+<td>AP → SPo</td>
+<td>AP (Reporter) → SPo</td>
+<td>same as L2</td>
+</tr>
+</tbody>
+</table>
+<p><em>V* = {VPe, VPr, VA} at L2 and {VPe, VPr, VC, VD, VH} at L3; S* =
+{SPe, SPr, SA} at L2 and {SPe, SPr, SC, SD, SH} at L3. CTV, DTV and HTV
+are threat vectors on code, data and hardware.</em></p>
+<h2 id="reading-order">3.1 Reading order</h2>
+<p>The numbers name the notion; the reading order tells the story of an
+expression. Value is created and enabled; it is threatened; the policy
+protects it and resources the security system; the security system is
+built and run, and secures the value or detects the threat; the security
+system is itself threatened, and secured or watched; finally assurance
+validates the security and reports to the policy:</p>
+<p><strong>1 → 1.1–1.3 → 2.1 → 3.1 → 3.2 → 3.3–3.5 → 3.6 → 3.8.1 → 3.9.1
+→ 2.2 → 3.7 → 3.8.2 → 3.9.2 → 4.1 → 4.2</strong></p>
+<p>Every threat has its answers, one for each moment of its life: 2.1 is
+answered by 3.1 (policy act), 3.6 (secure, before), 3.8.1 (detect,
+during) or 3.9.1 (correct, after), and 2.2 by 3.2, 3.7, 3.8.2 or
+3.9.2.</p>
+<h2 id="ten-rulings-that-complete-the-model">3.2 Ten rulings
+that complete the model</h2>
+<ul>
+<li><p><strong>Security secures security (3.7).</strong> Because the
+<strong><span class="n-security">Security System</span></strong> is threatened as the
+<strong><span class="n-value">Digital System</span></strong> is (2.2), security also
+secures security elements: 3.7, SPr → S*. Every threat edge now has a
+matching secure edge: 2.1 → 3.6 on the value side, 2.2 → 3.7 on the
+security side.</p></li>
+<li><p><strong>Detection is a relationship of its own (3.8).</strong>
+Where the security process connects says what kind of control it is.
+Connected to what is threatened, it is preventive and secures it (3.6 or
+3.7). Connected to the threat, it is detective and detects it: 3.8, SPr
+→ TV, numbered 3.8.1 when the threat is to V* and 3.8.2 when it is to
+S*.</p></li>
+<li><p><strong>Correction is a relationship of its own (3.9).</strong>
+When the process connects matters as much as where. A corrective
+control, such as containment, recovery or revocation, connects to the
+threatened element after the threat has materialized and returns it to
+its intended state: 3.9, SPr → the damaged element, numbered 3.9.1 on V*
+and 3.9.2 on S*. Preventive, detective and corrective are therefore
+before, during and after: every threat edge has a secure, a detect and a
+correct counterpart.</p></li>
+<li><p><strong>A policy act is the policy at work (3.1, 3.2).</strong>
+When the security element of a requirement defines, approves, assigns,
+plans, trains, resources or reviews — makes a control exist rather than
+applies it — it is the <strong><span class="n-security">Security Policy</span></strong>,
+whatever committee, role or process carries it out: 3.1 protects V*, 3.2
+resources S*.</p></li>
+<li><p><strong>An assurance act is the assurance program at work
+(4.1).</strong> By the same rule, when the security element of a
+requirement is itself verification — an audit, a control test, a
+penetration test or exercise, a retest, an effectiveness review, or the
+reporting of such results — it is the <strong><span class="n-assurance">Assurance
+Program</span></strong>, whatever function carries it out: 4.1 validates the
+security element at stake. The three members of the Protection System
+are then symmetrical in the data: the policy directs (3.1, 3.2), the
+security process delivers (3.6 to 3.9), the assurance program verifies
+(4.1). Planning or funding verification is a policy act; acting on
+findings is corrective; the security system’s own monitoring, scanning
+and access reviews are detective. An assurance act’s own assurance comes
+from outside the boundary.</p></li>
+<li><p><strong>Security value is delivered by the security
+process.</strong> Just as value is created by the value process (1),
+what secures or detects is a security process: SPr at L2, the lowest
+security sub-process at L3, the SS at L1. A firewall does not secure;
+the filtering process executed on it does. Security components enable
+the security asset and the asset enables the process (3.3); security
+people operate the process (3.4) and control its assets and components
+(3.5). None of them carries 3.6, 3.7, 3.8, 3.9 or 4.1.</p></li>
+<li><p><strong>The policy is refined by level.</strong> The
+<strong><span class="n-security">Security Policy</span></strong> is the same actor at L1,
+L2 and L3, stating objectives, requirements and specifications in turn:
+approving the program is an objective, defining the access-control rules
+a requirement, specifying the security requirements of an application a
+specification. A policy act is placed at the level of the element it
+protects or resources, and the policy is drawn nested by level, as
+sub-processes are.</p></li>
+<li><p><strong>The threat is refined by level.</strong> The
+<strong><span class="n-risk">Threat Vector</span></strong> is likewise the same actor at
+L1, L2 and L3, resolved in turn as a risk, a threat and an exploit: at
+L1 it is the risk to the system as a whole, at L2 the threat to a
+person, process or asset, at L3 the exploit of a code, data or hardware
+component — the technique. A PAE states its threat at the level of its
+target, so the registry already holds the three resolutions; the ruling
+names them and draws them: a solid diamond at L1, a hollow diamond
+around a solid core at L2, two rings at L3, as the policy is nested. The
+notion stays <strong><span class="n-risk">Risk</span></strong>, the actor stays the
+Threat Vector, and 2.1, 2.2, 3.8 and 3.9 keep their numbers.</p></li>
+<li><p><strong>People are not decomposed by level.</strong> Operator and
+Controller are not two kinds of person but two relationships of the same
+actor: a person operates a process (1.2, 3.4) and controls an asset
+(1.3, 3.5), and one person may do both. Operating works through the
+process, within what it permits; controlling changes the asset itself,
+and with it what the process permits. Neither role belongs to one
+component: code, data and hardware are each operated through a process
+and controlled by someone. Each relationship follows its own target down
+the levels. Operation lands on the process, which at L3 is the lowest
+sub-process, so 1.2 and 3.4 keep one edge; control lands on the asset,
+which at L3 decouples into code, data and hardware, so 1.3 and 3.5 fan
+out to VC, VD and VH (SC, SD and SH). The person stays one actor at
+every level, and the component a controller controls is carried by the
+edge, not by a new actor.</p></li>
+<li><p><strong>Security is not protection.</strong> What the Security
+System delivers (3.6 to 3.9) is security; protection is what leaves the
+Protection System, and it exists only when the policy has mandated the
+security (3.1, 3.2), the security process has delivered it, and the
+assurance program has verified it (4.1) and asserted the result (4.2).
+Security delivered is not protection received: a control that no policy
+mandates is unresourced effort, a control that nobody verifies is a
+claim. The expression is therefore a Protection Assurance Expression and
+not a security expression — it carries the assurance as its fourth
+notion, and a statement without it describes security, not protection
+(Section 4).</p></li>
+</ul>
+<p>The mirror between the two sides is therefore a mirror of level, not
+of class. An L3 expression on value data (VD) is secured by the lowest
+security sub-process, which is enabled by a security asset through its
+data component (SD → SA → SPr): the band mirror sits on the 3.3 edge,
+not on the secure edge.</p>
+<p><strong>Control is not security.</strong> To control an asset (1.3 on
+the value side, 3.5 on the security side) is to hold authority over it:
+the controller — an administrator, operator, owner or custodian —
+configures the asset, and at L3 the control lands on its code, data and
+hardware (VC, VD, VH, or SC, SD, SH). Controlling a security asset is
+the same relationship as controlling a value asset. To secure an element
+(3.6, 3.7) is to deliver security to it, which only a security process
+does. A controller is therefore a target in its own right, like a
+process operator: compromising the controller compromises the asset it
+controls without touching it. The path from the threat through the
+controller to the controlled asset — 2.1 to the controller, then 1.3 to
+VA, VC, VD or VH; or 2.2, then 3.5 to SA, SC, SD or SH — is recorded in
+the registry as an extra link on the PAE, naming the asset its
+controller controls. The PAE keeps its own security relationship and its
+assurance. The link follows the controlled asset, the PAE’s side follows
+the threatened element: a person who configures a business asset is a
+value controller, whatever their department; a person who configures a
+security asset — keys, identity infrastructure, security tooling — is a
+security controller.</p>
+<h2 id="aggregation-and-decomposition">3.3 Aggregation and
+decomposition</h2>
+<p>From L3 to L2, each asset re-forms from its components, the three 1.3
+(or 3.5) edges merge into one, the code, data and hardware threat
+vectors generalize to TV, and the lowest security sub-process folds into
+SPr. From L2 to L1, relationships 1.1–1.3 fold into the DS and 3.3–3.5
+into the SS; all others keep their numbers, 3.7 becomes SS → SS, the
+security system securing itself, 3.8.1 and 3.8.2 fold into 3.8, SS → TV,
+and 3.9.1 and 3.9.2 into 3.9. Aggregation is the path up for reporting;
+decomposition is the path down for compliance (Figure 5).</p>
+<h1 id="protection-assurance-expressions">4 Protection Assurance
+Expressions</h1>
+<p>A Protection Assurance Expression (PAE) is the unit of the model: one
+target, one threat, one security element and one assurance, at one
+level, read in the order of the notions:</p>
+<p><strong><span class="n-value">Target</span> ← <span class="n-risk">Threat</span> ←
+<span class="n-security">Security</span> ← <span class="n-assurance">Assurance</span></strong></p>
+<p>The target is the element at stake: a value element (V*) or, on the
+security side, a security element (S*). The threat is what endangers it.
+The security is the policy or the security process that answers the
+threat. The assurance is the verification that the answer works.
+Assurance must run end to end: it names the evidence, the data captured,
+and the robustness tests that show the security resists compromise,
+manipulation and circumvention. Without them a protection claim is an
+assertion, not an assurance.</p>
+<p>This is the essence of the theory and the reason the expression
+carries both words in its name. Protection needs all three parts of the
+Protection System: a policy that mandates the security, a security
+system that delivers it, and an assurance program that verifies it
+before anyone asserts it:</p>
+<p><strong><span class="n-security">Protection</span> = <span class="n-security">Policy</span> ∧
+<span class="n-security">Security</span> ∧ <span class="n-assurance">Assurance</span></strong></p>
+<p>The conjunction has eight cases (Table 4), and only one of them is
+protection. The other seven are the familiar failure modes: security and
+assurance without a policy is unmandated effort that nobody resources
+and nobody reports to; policy and assurance without security is paper
+compliance; policy and security without assurance is a claim. Because
+assurance has depth — what evidence, what data, which robustness tests —
+protection has a level, set by the depth of validation and not by the
+existence of the control. A PAE missing its fourth notion is therefore a
+security expression, not a protection expression.</p>
+<p>Two consequences follow. Because the policy and the assurance program
+are members of the Protection System, they are threatened (2.2),
+resourced (3.2) and validated (4.1) as its other members are: evidence
+can be tampered with, an audit can be captured, a policy can be stale.
+And because an assurance program cannot validate itself, assurance of
+assurance comes from outside the boundary, where the boundary rule
+applies: verified before trusted. External audit is another assurance
+program on the far side of the boundary.</p>
+<table id="_Toc500004">
+<caption>Table 4: Protection needs policy, security and assurance together</caption>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 15%" />
+<col style="width: 56%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong><span class="n-security">Policy</span></strong></th>
+<th><strong><span class="n-security">Security</span></strong></th>
+<th><strong><span class="n-assurance">Assurance</span></strong></th>
+<th><strong>What you have</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td><strong>Protection</strong>, at the level the validation
+supports</td>
+</tr>
+<tr class="even">
+<td>●</td>
+<td>●</td>
+<td>–</td>
+<td>A claim: mandated and delivered, never shown to work</td>
+</tr>
+<tr class="odd">
+<td>●</td>
+<td>–</td>
+<td>●</td>
+<td>Paper compliance: a mandate and a test of a control that is not
+there</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>●</td>
+<td>●</td>
+<td>Unmandated effort: validated security that nobody resources or
+reports to</td>
+</tr>
+<tr class="odd">
+<td>●</td>
+<td>–</td>
+<td>–</td>
+<td>A policy on paper</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>●</td>
+<td>–</td>
+<td>Ad hoc security: neither directed nor shown</td>
+</tr>
+<tr class="odd">
+<td>–</td>
+<td>–</td>
+<td>●</td>
+<td>Theatre: verification with nothing to verify</td>
+</tr>
+<tr class="even">
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Exposure</td>
+</tr>
+</tbody>
+</table>
+<h2 id="robustness-what-validation-proves">4.1 Robustness: what validation proves</h2>
+<p>Validation does not prove “security” in general. It proves robustness: that the security element resists attack on itself and behaves dependably. Robustness has six attributes in two groups. The security resists being compromised, manipulated and circumvented; and it behaves reliably, repeatably and fail safe. The list is closed: a seventh attribute would be one of these six under another name.</p>
+<p>Each attribute is supported by a recognisable kind of proof (Table 5). The depth of validation — assumed, documented, reviewed, tested, fully verified — and the breadth of robustness are two different questions and are kept apart: a control can be fully tested against compromise and never against failure. Protection is the product of security and validation, so validation is as critical as the security it verifies; and because nothing can be validated that does not exist, security comes first.</p>
+<table id="_Toc500005">
+<caption>Table 5: The six attributes of robustness and the proof that supports each</caption>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 18%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Attribute</strong></th>
+<th><strong>The security…</strong></th>
+<th><strong>Proof that supports it</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd"><td>Compromised</td><td>resists being</td><td>Penetration test or red-team report on the security itself; hardening review</td></tr>
+<tr class="even"><td>Manipulated</td><td>resists being</td><td>Integrity checks on its configuration and logs; approved change records; tamper-evident storage</td></tr>
+<tr class="odd"><td>Circumvented</td><td>resists being</td><td>Bypass test with alternate paths tried; coverage review showing no route around it</td></tr>
+<tr class="even"><td>Reliable</td><td>behaves</td><td>Operating records over time: uptime, failure and error rates</td></tr>
+<tr class="odd"><td>Repeatable</td><td>behaves</td><td>The same test run several times, or by different people, with the same result; a documented procedure</td></tr>
+<tr class="even"><td>Fail safe</td><td>behaves</td><td>Failure test: the security is switched off or broken and the outcome observed</td></tr>
+</tbody>
+</table>
+<h2 id="the-three-levels-of-a-pae">4.2 The three levels of a
+PAE</h2>
+<p>At L1 the PAE is the USM itself (Figure 1). No specific weakness is
+visible: a threat to the <strong><span class="n-value">Digital System</span></strong>
+says nothing about which process, person or asset is exposed.</p>
+<p>Replacing both systems with their people, processes and assets gives
+the PAE at L2 (Figure 3). A bar stands for the set of elements a
+relationship can reach: V* on the value side, S* on the security side.
+One trunk leaves the security process and carries its outcomes: 3.6
+secures V*, 3.7 secures S*, 3.9.1 or 3.9.2 corrects, and 3.8.1 or 3.8.2
+detects the threat.</p>
+<figure id="_Toc400003"><img src="m1/media/fig_l2.png"
+alt="PAE at the people, process and asset level with every canonical relationship from 1 to 4.2; the Threat Vector drawn as a hollow diamond around a solid core, labelled threat; the policy a ring around a core labelled SPo.1; the assurance program two hollow pentagons AV and AR." loading="lazy"><figcaption>Figure 3: Protection Assurance Expression at the people, process and asset level (L2): the threat resolved as a threat (hollow diamond), the policy as requirements (SPo.1), the assurance program as verifier (AV) and reporter (AR)</figcaption></figure>
+<p>Replacing each asset with its code, data and hardware components
+gives the PAE at L3 (Figure 4), where VPr and SPr stand for the lowest
+sub-processes. Components are drawn inside their asset: they enable the
+asset, and the asset enables the lowest sub-process (1.1, 3.3). Threats
+become specific to a component — code, data or hardware threat vectors
+(CTV, DTV, HTV) — and so does the band mirror. The secure edges keep
+their full reach: 3.6 secures the value person, process and components
+(V*), as 3.7 secures their security counterparts (S*). Figure 5 sets the
+three levels side by side.</p>
+<figure id="_Toc400004"><img src="m1/media/fig_l3.png"
+alt="PAE at the code, data and hardware level, components drawn inside their assets; the Threat Vector drawn as two diamond rings around a solid core, labelled exploit; the policy two rings around a core labelled SPo.1.1; the assurance program two hollow pentagons AV and AR." loading="lazy"><figcaption>Figure 4: Protection Assurance Expression at the code, data and hardware level (L3): the threat resolved as an exploit (two rings), the policy as specifications (SPo.1.1), the assurance program as verifier and reporter</figcaption></figure>
+<figure id="_Toc400005"><img src="m1/media/fig_levels.png"
+alt="The three PAE levels side by side with aggregation upward and decomposition downward." loading="lazy"><figcaption>Figure 5: One model at three resolutions: aggregation (+) up for reporting, decomposition (/) down for compliance</figcaption></figure>
+<h2 id="rules-for-writing-paes">4.3 Rules for writing
+PAEs</h2>
+<ul>
+<li><p><strong>Atomicity.</strong> One atomic requirement, one PAE.
+Compound verbs (define, approve, publish, review) and enumerated objects
+are split; attributes verified together, such as the contents of one
+plan, stay together.</p></li>
+<li><p><strong>Singularity.</strong> Target, threat, security and
+assurance are written for the specific requirement, never as a
+generic.</p></li>
+<li><p><strong>One threat to one target.</strong> A requirement that
+names two threat actors — “by an employee or an external actor” — is two
+PAEs.</p></li>
+<li><p><strong>Side.</strong> A PAE is on the security side (S*) when
+its threat is a control weakness or its target is a security element,
+such as governance, risk management, compliance, detection or incident
+response; otherwise it is on the value side (V*).</p></li>
+<li><p><strong>Initiating event.</strong> A threat is classified by what
+initiates it, not by its impact: a lost device that exposes data is
+physical loss, not data theft.</p></li>
+<li><p><strong>Normative and illustrative.</strong> Terms after “e.g.”
+illustrate; “including” extends the mandatory scope.</p></li>
+</ul>
+<h2 id="type-and-actual-paes">4.4 Type and Actual
+PAEs</h2>
+<p>PAEs written against kinds of targets, threats and controls —
+“segregate backups from production” — are Type PAEs: shared knowledge,
+free of any one organization. They become Actual PAEs when an
+environment is loaded: this backup system, that production network, this
+test with this result. Coverage is computed on the Actual layer; the
+Type layer is what every organization can reuse.</p>
+<p><strong>Next in the series.</strong> <em>USM 2 Security Domains</em>
+organizes PAEs into security domains, canonical security chains each
+following one subject through the Protection System loop.</p>
+<p>This work is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License<a href="#fn1"
+class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. I
+would like to recognize the significant contributions to this work by
+Paul Lloyd and Bruce Moulton, and the prior publications on which it
+builds: the ITU-T technical report of 2020 and the ITU Kaleidoscope
+paper of 2021 (footnotes 5 and 7).</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Gartner, Forecast: Information Security, Worldwide,
+2024–2030, 2Q26 Update (June 2026, revised July 2026): US$248.2 billion
+in 2026, up 12.7% in constant currency. Summary:
+https://softwarestrategiesblog.com/2026/07/06/gartner-2q26-information-security-forecast-securing-ai-2030/<a
+href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>IBM, Cost of a Data Breach Report 2026: global average
+cost US$4.99 million; mean time to identify and contain a breach 247
+days. https://www.ibm.com/reports/data-breach<a href="#fnref3"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>CrowdStrike, 2026 Global Threat Report (24 February
+2026): average eCrime breakout time 29 minutes in 2025, fastest observed
+27 seconds.
+https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/<a
+href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>ITU-T, XSTR-USM, Unified Security Model (USM) – a
+neutral integrated system approach to cybersecurity, Technical Report,
+ICT Security (2020). https://www.itu.int/pub/T-TUT-ICTS-2020<a
+href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li
+id="fn6"><p>https://www.itu.int/en/ITU-T/extcoop/dcgi/Pages/default.aspx<a
+href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Francoeur, J. R., Security Vulnerability Expressions: a
+technology for empowering novice practitioners around the world with
+security maturity capabilities, ITU Kaleidoscope 2021, Session 4:
+Policies and ontology for security management, paper S4.2 (6–10 December
+2021).
+https://www.itu.int/en/ITU-T/academia/kaleidoscope/2021/Documents/Presentations/S4.2_1570748301%20presentation.pdf<a
+href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

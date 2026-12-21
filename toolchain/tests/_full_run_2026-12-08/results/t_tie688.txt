@@ -1,0 +1,16 @@
+PASS Best Game Team, Team 3 and Team 5 equal at 8: shown as a tie with both names 
+PASS one team ahead: one name, as before 
+PASS all eight teams equal: a tie naming the eight 
+PASS Most Valuable Protector, two players equal at 3: a tie with both names; both have the star in the table, the third has none 
+PASS one player ahead: one name, as before 
+PASS Top Protector, Team 2 and Team 4 equal at 60, no showdown: a tie with both names and "a tie: start the showdown" 
+PASS showdown open: still a tie, "showdown in progress" 
+PASS vote closed and still equal: a tie, "still equal after the vote: the trainer decides" 
+PASS showdown won by Team 4: one name, "won in a showdown with Team 2" 
+PASS one team ahead: one name, no tie text 
+PASS scores of 9, "4" as text, -2 and 2.5 are left out (·, total 0); 0 and 5 count 
+PASS the line under the score row names Best Game Team and the Top Protector Award, not Most Valuable Protector 
+PASS Japanese: the three ties read 同点 with チーム names 
+PASS no page error 
+14/14
+exit 0

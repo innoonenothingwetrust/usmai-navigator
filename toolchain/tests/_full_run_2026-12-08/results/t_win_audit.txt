@@ -1,0 +1,21 @@
+PASS A. 40 random courses: every cell, total, average, row order and award equals the independent calculation 
+NOTE A. how often a tie for first place came up in the random courses :: {'top': 0, 'game': 3, 'mvp': 16}
+NOTE B1. Best Game Team, Team 3 and Team 5 equal at 8: the award shows :: Tie · Team 3 & Team 5 · 8 | says tie: True
+NOTE B2. MVP, two players equal at 3: the award shows :: Tie · Ken T (Team 4) & Aiko S (Team 2) · 3 | table ['★ Ken T', '★ Aiko S']
+NOTE B3. Top Protector, Team 2 and Team 4 equal at 60, no showdown started: the award shows :: Tie · Team 2 & Team 4 · 60 | d by the other teams · out of 75 · a tie: start the showdown
+NOTE B4. a sheet from Team 1 about Team 1 (75) and one from Team 2 (45): Team 1 average shown :: 60
+NOTE B5. two sheets about Team 1, 45 and 75, the 75 marked Rejected by the trainer: average shown :: 45
+NOTE B6. scores in the store of 9, "4" (text), -2 and 2.5 for Teams 1-4: shown :: {'Team 1': '·', 'Team 2': '·', 'Team 3': '·', 'Team 4': '·'}
+NOTE B7. Team 2 true average 60.333, Team 5 true average 60.333 (3 sheets vs 6 sheets): shown :: {'Team 2': '60.3', 'Team 5': '60.3'}
+NOTE B7b. Team 2 true 60.333, Team 5 true 60.286: shown (a real difference hidden by rounding to 0.1?) :: {'Team 2': '60.3', 'Team 5': '60.3'}
+NOTE B7b. award :: Tie · Team 2 & Team 5 · 60.3
+NOTE B8. MVP: "Ken T" 2, "ken t" 2, "Ken T." 2 in Team 1; "Ken T" 3 in Team 2; a void +5: table :: [['★ Ken T', 'Team 1', '4', 'Led the defence ×2'], ['Ken T', 'Team 2', '3', 'Led the defence'], ['Ken T.', 'Team 1', '2', 'Led the defence']]
+NOTE B8. award :: Ken T (Team 1) · 4
+NOTE B9. only Team 2 has a sheet: Top Protector award :: Team 2 · 50
+PASS B10. empty store: the three awards show a dash, no error 
+NOTE C1. score row on game E4: judge account :: [False, 'SCORE (TA) Team Choose… Team 1 Team 2 Team 3 Team 4 Team 5 Team 6 Team 7 Team 8 0–5 at the freeze Save score Counts toward Best Game Team · Days 1–3; the Day 4 ', True]
+NOTE C1. score row on game E4: team machine :: [True, '', False]
+PASS C1. a team machine is not offered the score row nor the scoreboard; a judge account is 
+PASS no page error in the whole audit 
+4/4
+exit 0

@@ -1,0 +1,541 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM 2 Security Domains</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4",Georgia,"Times New Roman",serif;--f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+</style></head><body>
+<script>(function(){try{var t=parent&&parent!==window&&parent.document.documentElement.dataset.theme;if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<article class="paper">
+<header class="ph">
+<img class="logo logo-l" src="m2/media/usm_ai_logo_light.png" alt="USM AI"><img class="logo logo-d" src="m2/media/usm_ai_logo_dark.png" alt="USM AI">
+
+<p class="series">White paper 2 of 4</p>
+<h1 class="title">USM 2 Security Domains</h1>
+<p class="slogan"><u>One</u> Model, <u>All</u> Matters Cybersecurity</p>
+<p class="by">Jacques Remi Francoeur · Second edition, November 2026</p>
+<p class="pdf"><a href="USM_2_Security_Domains.pdf" target="_blank" rel="noopener">Open the PDF edition</a></p>
+<nav class="toc" aria-label="Contents"><h2>Contents</h2><ol><li class="h1"><a href="#from-atoms-to-programs">1 From atoms to programs</a></li><li class="h1"><a href="#one-subject-five-pattern-steps">2 One subject, five pattern steps</a></li><li class="h1"><a href="#four-rules">3 Four rules</a></li><li class="h1"><a href="#how-a-security-domain-relates-to-a-pae">4 How a security domain relates to a PAE</a></li><li class="h1"><a href="#the-twenty-two-security-domains">5 The twenty-two security domains</a></li><li class="h1"><a href="#using-the-security-domains">6 Using the security domains</a></li></ol></nav>
+</header>
+<h1 id="from-atoms-to-programs">1 From atoms to
+programs</h1>
+<p>The Unified Security Model (USM) expresses any cybersecurity
+statement with four notions — <strong><span class="n-value">Value</span></strong>,
+<strong><span class="n-risk">Risk</span></strong>,
+<strong><span class="n-security">Security</span></strong>,
+<strong><span class="n-assurance">Assurance</span></strong> — five actors, three levels
+and a fixed set of numbered relationships. Its unit of expression is the
+Protection Assurance Expression (PAE): one target, one threat, one
+security element and one assurance. The policy, the security system and
+the assurance program together form the Protection System, whose loop —
+direct, deliver, verify, assert — produces protection. This paper
+assumes the model and the PAE and supplies what the model does not
+state: the order in which expressions act on one subject.</p>
+<p>A PAE is an atom; practitioners work in programs. Frameworks group
+their controls into domains of their own, and the domains differ from
+one framework to the next, overlap, and mix three different things:
+subjects (a vulnerability), properties (integrity, availability) and
+scopes (mobile, cloud).</p>
+<p><strong>A four-paper series.</strong> <em>USM 1 The Unified Security
+Model &amp; its Protection Assurance Expressions</em> states the model —
+four notions, five actors, three levels, the canonical relationships —
+and its unit of expression, the PAE; <em>USM 2 Security Domains</em>
+(this paper) organizes PAEs into security domains, canonical security
+chains each following one subject through the Protection System loop;
+<em>USM 3 Normalization of Security Frameworks</em> explains how a
+source statement becomes a canonical PAE, why the method is
+neurosymbolic, and what completeness can mean; <em>USM 4 From Framework
+Fragments to Security Domains and PAEs</em> gives the argument in full —
+from framework fragments to subjects, to security domains and to the
+PAEs within them — and why the domains are bounded by what is ingested.
+The papers depend on one another: the security domains are built from
+the model, the method projects every source onto the security domains,
+and the fourth paper shows why that projection can hold only what the
+sources put into it. Each can be read alone, with the others as
+reference.</p>
+<h1 id="one-subject-five-pattern-steps">2 One subject, five
+pattern steps</h1>
+<p>A <strong>Security Domain</strong> is a canonical security chain: it
+follows one subject through causally ordered stages, each mapped to one
+of five pattern steps, and the stages are linked because each is the
+condition of the next. The domain is the name of the program; the chain
+is its shape:</p>
+<ul>
+<li><p><strong>Establish:</strong> the capability exists — policy,
+standards, roles, program, tooling, resources.</p></li>
+<li><p><strong>Identify:</strong> the subject is known — inventoried,
+discovered, scoped, sourced.</p></li>
+<li><p><strong>Assess:</strong> the subject is understood — analyzed,
+rated, prioritized, decided on.</p></li>
+<li><p><strong>Act:</strong> the protection is applied to the
+subject.</p></li>
+<li><p><strong>Verify:</strong> the outcome is proven — monitored,
+tested, reviewed, reported, corrected.</p></li>
+</ul>
+<p>The five steps are the Protection System’s loop applied to one
+subject: Establish is the policy directing, Identify, Assess and Act are
+the security system delivering, and Verify is assurance verifying. That
+is why every security domain has the same shape — the chain is canonical
+because the loop is.</p>
+<h1 id="four-rules">3 Four rules</h1>
+<p>Four rules keep a security domain canonical: it follows one subject;
+every PAE sits in exactly one stage; alternatives are not stages —
+patching, mitigating, reducing exposure and accepting the risk are four
+ways to treat a vulnerability; and hand-offs to other security domains
+are relationships, not stages (Figure 1).</p>
+<figure id="_Toc400001"><img src="m2/media/fig_vmchain.png"
+alt="The seven stages of the Attack Surface and Vulnerability Management security domain with pattern steps and PAE counts." loading="lazy"><figcaption>Figure 1: A Security Domain: Attack Surface &amp; Vulnerability Management</figcaption></figure>
+<h1 id="how-a-security-domain-relates-to-a-pae">4 How a security
+domain relates to a PAE</h1>
+<p>A PAE and a security domain run on two axes. A PAE reads upward,
+Target ← Threat ← Security ← Assurance: one protection, complete in
+itself. A security domain reads across, in time, through the life of its
+subject. A security domain is therefore a grid (Figure 2): stages
+across, PAEs down, every PAE in exactly one cell. A stage is the set of
+PAEs that act on the same subject at the same step; a security domain is
+its stages in causal order.</p>
+<figure id="_Toc400002"><img src="m2/media/fig_chaingrid.png"
+alt="Five pattern steps across and, under each, PAEs drawn as four linked icons: a security domain is a grid, stages across and PAEs down." loading="lazy"><figcaption>Figure 2: A security domain is a grid: pattern steps across, PAEs down</figcaption></figure>
+<p>The subject of a security domain is not always the target. Identity
+&amp; Access follows a value element; Attack Surface &amp; Vulnerability
+Management follows a weakness, which is a threat; Incident Response
+follows a threat that has materialized; Compliance &amp; Assurance
+follows a security element. What holds in every case is that the subject
+appears in one of the four notions of every PAE in the security domain,
+and that is the test for placing a PAE: find the subject in its notions,
+then find the step at which the PAE acts on it.</p>
+<p>Step and control kind go together (Table 1). Establish is the policy
+at work: its PAEs are policy acts, with the <strong><span class="n-security">Security
+Policy</span></strong> as the security element and 3.1 or 3.2 as the edge.
+Act is where the security process delivers: preventive controls
+dominate, with the corrective ones beside them. Verify is where the
+assurance acts concentrate, the rest sitting where a security domain
+audits or tests early, as Compliance &amp; Assurance does. The steps are
+the Protection System’s loop, and the kinds are how it shows in the
+registry. Monitoring that detects threats is security, not assurance, so
+a stage that only monitors is an Act stage; five security domains had
+such a stage named Verify, and each was split into a detect stage and a
+Verify stage.</p>
+<table id="_Toc500001">
+<caption>Table 1: Pattern step and control kind: where each kind of PAE belongs</caption>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 18%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Step</strong></th>
+<th><strong>Policy act (3.1, 3.2)</strong></th>
+<th><strong>Preventive (3.6, 3.7)</strong></th>
+<th><strong>Detective (3.8)</strong></th>
+<th><strong>Corrective (3.9)</strong></th>
+<th><strong>Assurance act (4.1)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Establish</td>
+<td><strong>the step itself</strong></td>
+<td>rare</td>
+<td>rare</td>
+<td>rare</td>
+<td>rare</td>
+</tr>
+<tr class="even">
+<td>Identify</td>
+<td>scoping, inventory policy</td>
+<td>some</td>
+<td><strong>discovery, logging</strong></td>
+<td>some</td>
+<td>rare</td>
+</tr>
+<tr class="odd">
+<td>Assess</td>
+<td>classification, planning</td>
+<td>some</td>
+<td>analysis</td>
+<td>rare</td>
+<td>early audit and test</td>
+</tr>
+<tr class="even">
+<td>Act</td>
+<td>approval, resourcing</td>
+<td><strong>the step itself</strong></td>
+<td>monitoring, detection</td>
+<td><strong>containment, recovery</strong></td>
+<td>rare</td>
+</tr>
+<tr class="odd">
+<td>Verify</td>
+<td>review, attestation</td>
+<td>rare</td>
+<td>some</td>
+<td>retest, remediation</td>
+<td><strong>the step itself</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A security domain spans the three levels. Its PAEs sit at L1, L2 or
+L3 as their targets require, and they aggregate within the security
+domain by relationship number, so a security domain can be reported at
+any level. Not every security domain uses every step: three security
+domains have no Identify stage, because their subject is identified in
+another security domain (critical services for Recovery Preparedness, in
+Service Resilience; roles for Personnel Security, in its own Establish
+stage) or, for Network &amp; Platform Protection, not yet stated by any
+source. Hand-offs between security domains are relationships, not
+stages; the relationship number they carry is an open item of the
+model.</p>
+<h1 id="the-twenty-two-security-domains">5 The twenty-two
+security domains</h1>
+<p>The security domains belong to the USM, not to any framework: every
+framework populates them, with provenance, and none defines them.
+Twenty-two security domains in six layers hold the canonical PAEs
+normalized from every source (Table 2). Confidentiality, integrity and
+availability are recorded as property tags on each PAE, and fifteen
+scope tags record where it applies: enterprise, workforce, customer,
+supplier, facility, network, endpoint, mobile, server, cloud, IoT/OT,
+application, data, identity and communications. The security domains
+replace the list of 24 security programs used in the USM training
+material: programs that follow one subject became security domains,
+Integrity and Availability became properties, and the Mobile,
+Internet-of-Things and Communication programs became the Mobile, IoT/OT
+and Communications scopes.</p>
+<table id="_Toc500002">
+<caption>Table 2: The 22 Security Domains in six layers</caption>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 24%" />
+<col style="width: 25%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr>
+<th><strong>Code</strong></th>
+<th><strong>Security Domain</strong></th>
+<th><strong>Subject</strong></th>
+<th><strong>Stages</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="4"><strong><span class="n-security">Govern</span></strong></td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">RG</span></strong></td>
+<td><span class="n-security">Cyber Risk Governance</span></td>
+<td><em>A cyber risk and the governance that owns it</em></td>
+<td>Establish governance · Identify risk · Assess risk · Treat and
+integrate · Monitor and escalate</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">CA</span></strong></td>
+<td><span class="n-security">Compliance &amp; Assurance</span></td>
+<td><em>An obligation and the controls that meet it</em></td>
+<td>Establish · Map obligations · Assess and audit · Test controls ·
+Correct · Attest and improve</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">OC</span></strong></td>
+<td><span class="n-security">Organizational Change</span></td>
+<td><em>A change to the organization</em></td>
+<td>Establish · Plan change · Assess cyber impact · Approve and
+integrate · Review</td>
+</tr>
+<tr class="odd">
+<td colspan="4"><strong><span class="n-security">Know and harden</span></strong></td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">AM</span></strong></td>
+<td><span class="n-security">Asset Management</span></td>
+<td><em>An asset (hardware, software, system, service)</em></td>
+<td>Establish · Inventory · Map dependencies · Classify criticality ·
+Manage lifecycle · Validate</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">VM</span></strong></td>
+<td><span class="n-security">Attack Surface &amp; Vulnerability Management</span></td>
+<td><em>A weakness or exposure</em></td>
+<td>Establish · Identify · Discover · Assess · Prioritize · Treat ·
+Verify</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">CC</span></strong></td>
+<td><span class="n-security">Configuration &amp; Change</span></td>
+<td><em>A system configuration or a change to it</em></td>
+<td>Establish · Baseline · Classify change · Analyse and test ·
+Authorize · Implement · Detect drift · Verify</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">SD</span></strong></td>
+<td><span class="n-security">Secure Software Lifecycle</span></td>
+<td><em>A software build or system under development or
+acquisition</em></td>
+<td>Establish · Specify requirements · Design securely · Build · Test ·
+Remediate · Release with integrity</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">NP</span></strong></td>
+<td><span class="n-security">Network &amp; Platform Protection</span></td>
+<td><em>A network, endpoint or platform</em></td>
+<td>Establish · Architect and segment · Harden platforms · Defend
+against malware · Control traffic · Monitor and check · Verify</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">PE</span></strong></td>
+<td><span class="n-security">Physical &amp; Environmental</span></td>
+<td><em>A facility, secure area or piece of equipment</em></td>
+<td>Establish · Define perimeters · Assess threats · Control physical
+access · Protect equipment · Monitor · Verify</td>
+</tr>
+<tr class="even">
+<td colspan="4"><strong><span class="n-security">Protect access and
+information</span></strong></td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">IA</span></strong></td>
+<td><span class="n-security">Identity &amp; Access</span></td>
+<td><em>An identity and its access rights</em></td>
+<td>Establish · Provision identity · Authorize access · Authenticate ·
+Govern privilege · Review and revoke</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">IL</span></strong></td>
+<td><span class="n-security">Information Lifecycle</span></td>
+<td><em>A data set or piece of information</em></td>
+<td>Establish · Discover data · Classify · Handle and protect · Monitor
+· Retain and dispose · Verify</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">CK</span></strong></td>
+<td><span class="n-security">Cryptography &amp; Key Management</span></td>
+<td><em>A cryptographic key, certificate or algorithm in use</em></td>
+<td>Establish · Generate · Distribute · Apply and store · Rotate and
+renew · Revoke and destroy · Verify cryptographic controls</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">FP</span></strong></td>
+<td><span class="n-security">Fraud Prevention</span></td>
+<td><em>A customer transaction or account interaction</em></td>
+<td>Establish · Authenticate customer · Monitor transactions · Flag and
+block · Investigate · Notify and educate customers · Verify fraud
+controls</td>
+</tr>
+<tr class="odd">
+<td colspan="4"><strong><span class="n-security">Detect and respond</span></strong></td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">TI</span></strong></td>
+<td><span class="n-security">Threat Intelligence</span></td>
+<td><em>A piece of threat intelligence</em></td>
+<td>Establish · Collect · Analyse · Disseminate · Act and review</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">SA</span></strong></td>
+<td><span class="n-security">Situational Awareness</span></td>
+<td><em>A security event or signal</em></td>
+<td>Establish · Log · Monitor · Correlate and analyse · Alert · Tune ·
+Verify</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">IR</span></strong></td>
+<td><span class="n-security">Incident Response</span></td>
+<td><em>A security incident</em></td>
+<td>Establish · Triage · Declare and escalate · Contain and eradicate ·
+Notify and report · Learn</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">FL</span></strong></td>
+<td><span class="n-security">Forensics &amp; Legal Discovery</span></td>
+<td><em>Digital evidence</em></td>
+<td>Establish · Identify evidence · Collect · Preserve custody · Analyse
+and present · Verify forensic readiness</td>
+</tr>
+<tr class="even">
+<td colspan="4"><strong><span class="n-security">Sustain</span></strong></td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">SR</span></strong></td>
+<td><span class="n-security">Service Resilience &amp; Capacity</span></td>
+<td><em>A critical service's ability to keep operating</em></td>
+<td>Establish · Identify critical services · Set resilience requirements
+· Build capacity and redundancy · Monitor and review</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">RC</span></strong></td>
+<td><span class="n-security">Recovery Preparedness</span></td>
+<td><em>A recovery capability for a service or data set</em></td>
+<td>Establish · Set recovery objectives · Plan continuity · Protect
+recovery assets · Test recovery · Restore · Validate and return</td>
+</tr>
+<tr class="odd">
+<td colspan="4"><strong><span class="n-security">People and partners</span></strong></td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">PS</span></strong></td>
+<td><span class="n-security">Personnel Security</span></td>
+<td><em>A person in the workforce</em></td>
+<td>Establish · Screen · Contract · Hold accountable · Offboard · Verify
+personnel security</td>
+</tr>
+<tr class="odd">
+<td><strong><span class="n-security">SE</span></strong></td>
+<td><span class="n-security">Security Education &amp; Culture</span></td>
+<td><em>A learning need of a role or audience</em></td>
+<td>Establish · Assess needs · Design · Deliver · Measure and
+refresh</td>
+</tr>
+<tr class="even">
+<td><strong><span class="n-security">TP</span></strong></td>
+<td><span class="n-security">Third-Party &amp; Supply Chain</span></td>
+<td><em>A supplier or service-provider relationship</em></td>
+<td>Establish · Identify · Rank and due diligence · Contract · Monitor ·
+Respond and exit</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>22 security domains · 6 layers · 138 stages</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Figures 3 and 4 are the classification in its simplest form: the
+twenty-two security domains as rows, the five steps as columns, each
+stage a chevron carrying its name. Every requirement of every source
+lands in exactly one of these 138 cells. A familiar list of security
+programs reads the same way, each program a row and each of its
+activities a cell.</p>
+<figure id="_Toc400003"><img src="m2/media/fig_p2_chains_1.png"
+alt="Security domains 1 to 11 of the 22 as rows and the five steps Establish, Identify, Assess, Act and Verify as columns; each stage a white chevron with its name." loading="lazy"><figcaption>Figure 3: Security Domains 1–11 of 22 under the five steps, each chevron one stage</figcaption></figure>
+<figure id="_Toc400004"><img src="m2/media/fig_p2_chains_2.png"
+alt="Security domains 12 to 22 of the 22 in the same layout: each stage a white chevron with its name." loading="lazy"><figcaption>Figure 4: Security Domains 12–22 of 22: the same view, from Cryptography &amp; Key Management to Third-Party &amp; Supply Chain</figcaption></figure>
+<h1 id="using-the-security-domains">6 Using the security
+domains</h1>
+<p>A security domain is read in the order of its stages, and a PAE is
+placed by asking two questions: which subject does it follow, and at
+which step — Establish, Identify, Assess, Act or Verify — does it act on
+that subject? A requirement that answers both questions in one way
+belongs to one stage of one security domain. A requirement that seems to
+belong to two security domains usually names a hand-off: the
+vulnerability security domain discovers an unpatched system and hands it
+to configuration and change to fix, and the hand-off is a relationship
+between the two security domains, not a stage in either.</p>
+<p>Reporting follows the same structure. Coverage of a security domain
+is the share of its stages that have Actual PAEs with validated
+assurance; a security domain with every Act stage covered and no Verify
+stage covered has controls but no proof. Because every framework
+populates the same security domains, the same report answers every
+framework at once.</p>
+<p>Behind each stage stand the PAEs themselves. Figure 5 opens one
+chevron, SD-4 Test of the Secure Software Lifecycle: the stage is a list
+of canonical PAEs, each with its identifier and its name, and each PAE
+is the four notions in one statement — for PAE-SD-0200, Perform
+vulnerability scanning in the software development lifecycle: software
+development and code as the value, vulnerability exploitation as the
+risk, vulnerability scanning as the security element (3.8.1, detective)
+and the scan results as the assurance (4.1). A stage is therefore not a
+label but a set, and a security domain is the ordered family of those
+sets.</p>
+<figure id="_Toc400005"><img src="m2/media/fig_p2_popout.png"
+alt="The security domains view with the Secure Software Lifecycle Test chevron enlarged into a pop-out listing its canonical PAEs by identifier and name, each with the PAE icon; PAE-SD-0200 is ringed and a card beside it gives its value, risk, security and assurance." loading="lazy"><figcaption>Figure 5: One chevron opened: Secure Software Lifecycle, SD-4 Test, its canonical PAEs by identifier and name, and one of them, PAE-SD-0200, with its four notions</figcaption></figure>
+<p>The programs an organization runs are the security domains. A program
+is defined as a question asked of the registry: which PAEs, across every
+security domain, does it carry? Quality Management, for instance, is the
+PAEs whose threat is an ineffective or untested control,
+misconfiguration and uncontrolled change, or human error and skill gaps,
+together with every assurance act: 603 PAEs. Because the definition is a
+question and not a list, the same security domains carry any program an
+organization runs — quality, incident readiness, third party — and the
+empty cells of a program show, stage by stage, where it does not reach.
+An organization’s own program list is a second answer to the same
+question, and it is the organization’s, not the registry’s: the registry
+says what each PAE requires, the organization says which of its programs
+carries it.</p>
+<p>Some themes run across the security domains rather than along one.
+Protecting the controllers is such a theme: the administrators,
+operators, owners and custodians who configure an asset’s code, data and
+hardware (relationships 1.3 and 3.5 of the model). A PAE that protects
+an asset through its controller carries a control link from that
+controller to the asset: most sit in Identity &amp; Access, as
+privileged access; the others in Personnel Security, Security Education
+&amp; Culture, Configuration &amp; Change, Network &amp; Platform
+Protection, Situational Awareness, Cryptography &amp; Key Management and
+Vulnerability Management. They answer privilege misuse, account
+takeover, insider misuse and social engineering. Because compromising a
+controller compromises the asset without touching it, the registry
+records for each such PAE the asset its controller controls and the cell
+that asset sits in. A program that protects the controllers is then one
+more question over the registry, and an asset’s exposure counts the
+threats that reach it through its controllers — the systems and
+production environments, endpoints and servers, cloud infrastructure and
+cryptographic keys that administrators, operators and custodians
+configure.</p>
+<p><strong>Next in the series.</strong> <em>USM 3 Normalization of
+Security Frameworks</em> explains how a source statement becomes a
+canonical PAE, why the method is neurosymbolic, and what completeness
+can mean.</p>
+<p>This work is licensed under the Creative Commons
+Attribution-ShareAlike 4.0 International License<a href="#fn1"
+class="footnote-ref" id="fnref1"
+role="doc-noteref"><sup>1</sup></a>.</p>
+<aside id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>https://creativecommons.org/licenses/by-sa/4.0/<a
+href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>
+
+</article>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+</body></html>

@@ -1,0 +1,18 @@
+PASS one list of ten groups: Judges, Team 1 to Team 8, Not assigned; all closed at first 
+PASS the three old sections are gone 
+PASS the strip counts teams, machines, TAs and leads, and names the team with no lead 
+PASS a closed team is one line: name, machines, account mark, lead, last seen; a team with no lead says so 
+PASS the trainer’s window opens wide 
+PASS the three machine lines of Team 1 share the same columns (name, machine ID, account, last seen, role), one row each 
+PASS an account line uses the same columns as a machine line (account mark and role list line up) 
+PASS no pill: machine labels and LEAD have no background, no rounded box, no padding; the label is written in its USM colour 
+PASS Make lead on a machine line: two links for three machines; one click makes that machine the lead (same record as before: lead/T1) 
+PASS no "Assign the lead…" list is left 
+PASS while a choice list has the focus, news from a team machine does not rebuild the window (the list stays as it is) 
+PASS once chosen: the choice is saved, and the window catches up with the news that waited 
+PASS clicking away without choosing also lets the window catch up 
+PASS the groups I opened are still open when the window is opened again; the others stay closed 
+PASS Japanese: the list and the strip are translated 
+PASS no page error on any machine 
+16/16
+exit 0

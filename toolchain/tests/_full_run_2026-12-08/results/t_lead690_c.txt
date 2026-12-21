@@ -1,0 +1,33 @@
+PASS [Give up the lead, then the member takes it] start: the team project has 9 elements (work period) and 22 (game canvas); the member has a sandbox of 2 
+PASS [Give up the lead, then the member takes it] start: the team notebooks are the lead's; the member's own notebook is in its sandbox 
+PASS [Give up the lead, then the member takes it] after "Give up the lead" both machines say "no lead"; the project keeps 9 
+PASS [Give up the lead, then the member takes it] Take the lead is offered on the member machine 
+PASS [Give up the lead, then the member takes it] the member machine is now the lead 
+PASS [Give up the lead, then the member takes it] THE TEAM PROJECT IS UNCHANGED: 9 elements, the same as before 
+PASS [Give up the lead, then the member takes it] the new lead's canvas now shows the team project (9), not its sandbox 
+PASS [Give up the lead, then the member takes it] its own sandbox is kept: under Proposals in the shared storage, and in its browser 
+PASS [Give up the lead, then the member takes it] the team notebooks are unchanged and the new lead now holds them 
+PASS [Give up the lead, then the member takes it] during the change nobody but the old lead (its last save, on hand over) and the new lead wrote the team project or notebooks 
+PASS [Give up the lead, then the member takes it] the new lead sees its own old sandbox in its Proposals list 
+PASS [Give up the lead, then the member takes it] game canvas: the team model is unchanged (22) and the new lead holds it 
+PASS [Give up the lead, then the member takes it] the new lead works on: its edit (one element deleted) is saved as the team project, 9 -> 8 
+PASS [Give up the lead, then the member takes it] the OLD lead machine can no longer change the team project: its edit goes to its sandbox 
+PASS [Give up the lead, then the member takes it] no page error 
+PASS [closed page] Make lead while the new lead's page is closed; it opens later: lead, team project unchanged (9), its canvas shows 9, sandbox kept (2) 
+PASS [closed page] and it works on: 9 -> 8 
+PASS [spare laptop] it joins with no lead: says "no lead", writes nothing to the team project (9) 
+PASS [spare laptop] Take the lead is offered 
+PASS [spare laptop] it is the lead and holds the team project: 9 in the storage, 9 on its canvas, the team notebook too 
+PASS [spare laptop] game canvas: the team model (22) is on the spare laptop and unchanged in the storage 
+PASS [spare laptop] it works on: 9 -> 8 
+PASS [first machine] the first machine of a team is its lead and its canvas is the team project 
+PASS [lead from before v690] no note in its browser: it stays the lead with its own canvas; nothing is set aside 
+PASS [lead from before v690] its edit is saved: 9 -> 8 
+PASS [empty canvas] a lead whose canvas is empty does not empty the team project: the saved project (8) is loaded 
+PASS [new team] the first machine of a team that has nothing saved: its canvas (2) becomes the team project 
+PASS [storage error] while the project cannot be read, the new lead writes nothing to it (9 stays) and says so 
+PASS [storage error] it tries again by itself; then the team project (9) is on its canvas and unchanged in the storage 
+PASS [storage error] and it works on: 9 -> 8 
+
+30 of 30 passed
+exit 0

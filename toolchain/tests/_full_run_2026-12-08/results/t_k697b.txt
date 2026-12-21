@@ -1,0 +1,13 @@
+PASS the room: Team 1 has a lead (project of 9) and a member (sandbox of 22); Team 2 has a lead 
+PASS the member types its line for the lead; 2.5 s later the line is still there 
+PASS the lead's list shows the proposal with its line 
+PASS the lead opens it (22 icons); another team saves: it is still the member's proposal, 22 icons, "Adopt" names the member's machine 
+PASS Mark seen: the member reads "seen by the lead"; the proposal is still open on the lead's machine 
+PASS Adopt: after the first click it asks for a second, and still asks about 2 s later although another team saved in between 
+PASS ... the second click adopts: the team project is the member's sandbox (22), the lead's canvas shows it 
+PASS ... and the member reads "adopted by the lead" 
+PASS ... and the lead's list says Adopted 
+PASS no page error on any machine 
+
+10 of 10 passed
+exit 0

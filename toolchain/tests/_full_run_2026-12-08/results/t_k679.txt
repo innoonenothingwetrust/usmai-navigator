@@ -1,0 +1,16 @@
+PASS Graph, V* node on black: the numbers of the description and of the list are tagged (2.1, 3.1, 3.6, 3.8.1, 4.1, 4.2 …) 
+PASS …each in the colour of its family: 1.x gold, 2.x red, 3.x white (from v710), 4.x orange; codes by their side 
+PASS the words beside them: the action terms and the blue words stay white (threatens, protects, secures, detects …); the red names are red (from v709) 
+PASS Build on black: the number of every readout line, and the code under each red or blue icon, in its colour; the number of an arrow label in its colour too 
+PASS an arrow label reads as before ("3.6 Secure"): its word white, its number white (a blue number, from v710) 
+PASS the code written inside a solid icon is left as it is 
+PASS Japanese: the arrow labels are translated whole ("3.6 セキュリティを確保する") and their number is coloured 
+PASS back to English: the same labels as before, none left in Japanese 
+PASS the PAE page reads the same on both backgrounds (no text lost or doubled) 
+PASS white background: the tagged numbers take no colour of their own (the page looks as before) 
+PASS the Graph page reads the same on both backgrounds 
+PASS BIA: scores such as 3.4 in the tables are not taken for relationship numbers 
+PASS no page error 
+
+13/13
+exit 0

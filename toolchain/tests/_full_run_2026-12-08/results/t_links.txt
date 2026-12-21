@@ -1,0 +1,7 @@
+mode probe chains
+A links 54 of 54 []
+B reload 9 of 9 []
+C old state 3 of 3 []
+errors []
+SUMMARY 66 of 66
+exit 0

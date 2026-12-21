@@ -1,0 +1,25 @@
+PASS the account chooses the wrong team in its browser: Team 2 
+   Accounts on the trainer panel: [['u_acct_one', 'M-A · 1 machine · account #MA9B · today 06:54', 'Not assigned · chose Team 2', '']]
+PASS the trainer sees the account, with what it chose 
+PASS the account is shown by a four-letter mark, the same on its own Team box 
+PASS no name and no e-mail is stored: only the opaque id 
+   A after the trainer assigns Team 1: Team 1 · lead · shared ✓
+PASS the trainer assigns the account to Team 1: its seat changes at once, with no code 
+PASS the seat says the team is set by the trainer and offers no "Change team" 
+PASS after a reload: still Team 1 
+   same account, new browser: Team 1 · member · sandbox
+PASS the same account in another browser is on Team 1 without choosing 
+   second account in the first browser, before: Team 1 · lead · shared ✓
+PASS a second account opened in the same browser appears on the trainer panel 
+   after the trainer assigns Team 3: Team 3 · lead · shared ✓
+PASS the trainer moves it to Team 3: done at once 
+PASS the first account, back in that same browser, is still Team 1 (the account decides, not the browser) 
+PASS and the second account is still Team 3 
+PASS two machines of one account on Team 1: one lead, one member 
+PASS the trainer is not touched by the map 
+PASS v651 un-assigned: the seat keeps its team and is free to change it, with no code 
+PASS the map in the shared store holds only the second account 
+PASS v651 a seat with no account id chooses its team and is not locked 
+PASS no page error on any seat 
+SUMMARY 18 of 18
+exit 0

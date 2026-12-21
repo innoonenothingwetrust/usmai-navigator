@@ -1,0 +1,35 @@
+PASS trainer: status says Trainer, shared 
+PASS a new seat is asked to choose its team 
+PASS first machine of Team 1 is lead and shared 
+PASS second machine of Team 1 is a member with a sandbox 
+PASS first machine of Team 2 is lead 
+PASS trainer panel lists the two teams that joined 
+PASS trainer can assign the lead among the machines that joined Team 1 
+PASS after a reload the seat is still Team 1, lead 
+   after hold all: A: Team 1 · no lead ⚠ | B: Team 1 · no lead ⚠ | C: Team 2 · no lead ⚠
+PASS "Nobody is lead until chosen": no seat is lead any more 
+   B panel: ['Team 1 has no lead machine: press “Take the lead” in the work period']
+   B status after Take the lead, every 0.7 s: ['Team 1 · lead · shared ✓', 'Team 1 · lead · shared ✓', 'Team 1 · lead · shared ✓', 'Team 1 · lead · shared ✓', 'Team 1 · lead · shared ✓', 'Team 1 · lead · shared ✓', 'Team 1 · lead · shared ✓', 'Team 1 · lead · shared ✓']
+PASS a seat can press "Take the lead" and becomes lead 
+PASS the other machine of the team is then a member 
+   assign options [['s0wpe47x', 'Machine 1-1 · M-A · s0wp · #SN6K · today 06:50 Not chosen Gold Red Blue Orange TA Make lead Forget']]
+   after assign: A: Team 1 · lead · shared ✓ | B: Team 1 · member · sandbox
+PASS trainer assigns the lead to another machine: exactly one lead in Team 1 
+   trainer sees Team 1: Team 1 0 nb · 2 pg | store ['lead/T1', 'lead/T2', 'lead/T3', 'lead/T4', 'lead/T5', 'lead/T6', 'lead/T7', 'lead/T8', 'prop/T1__5eeslcek', 'seat/T1__5eeslcek', 'seat/T1__s0wpe47x', 'seat/T2__cklu0rip', 'seat/acct__u_A', 'seat/acct__u_B', 'seat/acct__u_C', 'wb/T1', 'wb/T2', 'work/T1']
+PASS the lead opens a protection plan; the trainer panel counts it 
+PASS trainer views Team 1: its Workbench is shown read-only, with its two protection plans 
+PASS trainer goes back to his own Workbench; the panel says so at once 
+PASS the member works in a sandbox of its own and can propose to the team 
+PASS the member proposes; the lead sees one new proposal 
+PASS Team 2 does not see Team 1's plan 
+   project docs ['work/T1'] [4] | nodes on the lead canvas 0 -> 4
+PASS the lead places icons on the project canvas; the project is saved to the shared store 
+PASS a member never writes the team's project or Workbench 
+PASS trainer Scores board lists the teams 
+   Team 2 seat, Day 4 page: ['Team 1', 'Performing now: Team 1', '1 · Team 1', 'CLOCK', 'Value', 'Team 1']
+PASS Day 4: a team seat sees which team is performing, the drawn order and the clock (Review) 
+   code stored: 4321
+PASS v651: a browser is not locked to its first team: no code box, and the team changes freely 
+PASS no page error on any seat 
+SUMMARY 24 of 24
+exit 0

@@ -1,0 +1,52 @@
+page v712 /home/claude/site/index_v712.html
+PASS  A0 the header of A2 has its ten columns, as before
+PASS  A1 one Value Process is open (the one in focus), and it has one row of impact, right under its row
+PASS  A2 that row reads "Impact of this Value Process on the business" and has five choices, one per category, on the Value Process
+PASS  A3 each choice offers –, 5, 4, 3, 2, 1
+PASS  A4 a threat line has one choice, its likelihood; no category is asked on a line
+PASS  A5 the line shows the II of its Value Process (the cell says so) and its IR = IL × II
+PASS  A6 the row of the Value Process shows its II, with the average in its title
+PASS  A7 a Value Process with sub-processes (T1, two sub-processes, three lines of which one is counted in both): one row of impact, under T1; none under its sub-processes; its lines take the II of T1
+PASS  A8 no page error
+PASS  B  bank finished: step B reads the same as on v711 (25 pieces)
+PASS  B  bank day 2: step B reads the same as on v711 (23 pieces)
+PASS  B  hospital finished: step B reads the same as on v711 (26 pieces)
+PASS  B  hospital day 2: step B reads the same as on v711 (24 pieces)
+PASS  B  plant finished: step B reads the same as on v711 (26 pieces)
+PASS  B  plant day 2: step B reads the same as on v711 (24 pieces)
+PASS  B  the finished and the Day 2 view are not the same thing (the Day 2 view was really opened)
+PASS  B  no page error
+PASS  C0 the bank model is now "our project" (no "Back to our project"), and A2 opens on the same Value Process
+PASS  C1 opening A2 writes nothing
+PASS  C2 Operational 5: (5+3+2+3+3)/5 = 3.2, II stays 3, IR 15
+PASS  C3 Financial 5: 3.6, II 4; the line (IL 5) and the process read 20
+PASS  C4 Geographic left at –: it is out of the average, (5+5+3+3)/4 = 4.0, II 4
+PASS  C5 two more left at –: (5+5)/2 = 5, II 5, IR 25
+PASS  D1 stored: the Value Process holds its values (o 5, f 5, the three others empty)
+PASS  D2 stored: its line mirrors them (the way back to v711), and keeps its own likelihood
+PASS  D3 stored: the lines of the other Value Processes are not touched, and no other process got a category
+PASS  D4 stored: the document has the same parts as before (v, proc, pt, el, ord)
+PASS  C6 all five left at –: no II, no IR, on the line and on the process
+PASS  C7 after a reload they are still empty: what the lines held before does not come back
+PASS  C8 one category scored is enough: II 4, IR 20
+PASS  H1 "Copy as text": the impact is on the line of the Value Process ("impact II 4 (O4)"), a threat line reads "IL n × II n = inherent risk n" with no categories
+PASS  H2 the presentation, pass "Threat": each line shows IL, the II of its Value Process and IR
+PASS  H3 "Clear the scores" empties the BIA
+PASS  H4 "Bring back our BIA" brings the scores back, the impact of the Value Process with them
+PASS  H5 no page error
+PASS  E0 the two lines of T1 hold 4 5 3 4 4 each in the example
+PASS  E1 the Value Process shows, per category, the rounded average of its lines: (5,4)→5 (5,5)→5 (5,3)→4 (5,4)→5 (5,4)→5; II = 4.8 → 5
+PASS  E2 its lines: IL 2 and IL 4 (the second counted in both sub-processes), II 5 for each, IR 10, 20, 20; T1.1 reads 20, T1.2 (10 & 20) 15, T1 the average of the two, 17.5 → 18
+PASS  E3 opening and moving between the steps wrote nothing: the stored BIA is the one given, character for character
+PASS  E4 one choice (Geographic 3): the five values become those of the Value Process (5 5 3 5 5), and its two lines mirror them
+PASS  E5 no page error
+PASS  F1 the page of v711, given what v712 stored (T1 scored on v712 with five categories), reads step B the same: 25 pieces
+PASS  F2 on v711 the lines of T1 show the five values of the Value Process (5 5 3 5 5)
+PASS  F3 no page error on v711
+PASS  G1 the seven new texts of A2 are in the dictionary
+PASS  G2 on the Japanese screen each of them is shown in Japanese
+PASS  G3 and none of them is left in English
+PASS  G4 the title of the II of a line is in Japanese
+PASS  G5 no page error
+49 checks, 0 failed
+exit 0

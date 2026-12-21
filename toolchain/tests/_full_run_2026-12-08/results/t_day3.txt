@@ -1,0 +1,17 @@
+PASS Compliance: twenty regulations offered 
+PASS Compliance: every regulation maps and states "n statements addressed, of N" 
+PASS Compliance: the bank example addresses statements somewhere 
+PASS Compliance: Whole regulation view 
+PASS Compliance: Collapse all / Expand all in the whole view 
+PASS Compliance: Download for the auditor, Copy as text, Post to Workbench 
+PASS Compliance: no page error 
+PASS Use cases: ten pages, every walk-through step opens with its bar and no error (51 steps) 
+PASS Day 4 page: the passes and the button to the presentation 
+PASS Day 4 Scores: Draw the order changes the page and offers Draw again 
+PASS Day 4 Scores: a team named performing; the clock is on the Value pass 
+PASS Day 4 clock: Next stage walks the stages 
+PASS Day 4 Scores: ending the team marks it ✓ 
+PASS Day 4 Scores: Lock the round 
+PASS Day 4: no page error 
+SUMMARY 15 of 15 | failed: []
+exit 0

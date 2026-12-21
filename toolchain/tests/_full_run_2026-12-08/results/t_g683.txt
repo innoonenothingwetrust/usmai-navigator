@@ -1,0 +1,21 @@
+PASS a first visit on a computer set to dark opens on the white background 
+PASS the theme button still switches to black 
+PASS … and the choice of black is kept on the next load 
+PASS no page error 
+PASS dark: the ID stands before the name in the true colour of its family, with no box (10 kinds of row checked) 
+PASS dark: every target, security element, threat class, domain, element type and mitigation has its ID (138 rows) 
+PASS dark: rows without an ID are unchanged (frameworks, tactics, levels, relationships, facets) 
+PASS dark: the name beside a blue or red ID is white (v693: the text colour of the page, as every other name) 
+PASS dark: a row with an ID still opens its node (Privilege misuse & escalation) 
+PASS dark: on the selected row the ID takes the row's own ink 
+PASS dark: no page error 
+PASS light: the ID stands before the name in the true colour of its family, with no box (10 kinds of row checked) 
+PASS light: every target, security element, threat class, domain, element type and mitigation has its ID (138 rows) 
+PASS light: rows without an ID are unchanged (frameworks, tactics, levels, relationships, facets) 
+PASS light: the name is black (v693, ruling of 1 Dec: black text on white too); the ID keeps its colour 
+PASS light: a row with an ID still opens its node (Privilege misuse & escalation) 
+PASS light: on the selected row the ID takes the row's own ink 
+PASS light: no page error 
+PASS Japanese: the ID is unchanged and the name is translated 
+ 19/19
+exit 0

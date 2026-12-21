@@ -1,0 +1,30 @@
+page v712 · views 23 · pieces 11179
+PASS  A1 NEW black, Build, the example: on every arrow the number of the blue family is white (3.1 Protect, 3.2 Resource, 3.3 Enable, 3.6 Secure); 1.x is gold, 2.x red, 4.x orange (11 arrows)
+PASS  A2 black, Build, from v711: every line and every arrow head is in the colour of its family, every action term of an arrow white (11 arrows)
+PASS  A3 NEW black, the checks at the right of the canvas: the blue numbers are white (3.6, 3.8.1, 3.9.1, 3.1); 2.1, 2.2 red, 4.1, 4.2 orange (9 numbers)
+PASS  A4 black, Build: the blue codes under the icons (SH, SD ...) stay blue, as today; no code carries the mark of a number
+PASS  A5 NEW black, the card About of the threat selected on the canvas, "It can link": the number of a 3.x line is white (3.8.1, 3.8.2), its codes white (v708); the number of a 2.x line is red
+PASS  A6 NEW black, the cards About Value Code, Security Process, Security Asset and Security Policy: in "It can link" every 3.x number is white (19 lines of 27), the others in their colour
+PASS  A7 NEW black, the same cards: in the sentence every 3.x number is white (12 of 16 numbers), 1.x gold, 2.x red
+PASS  A8 NEW black, Expressions, the PAE view: the numbers of the blue family are white (1), 2.x red, 4.x orange; the blue codes of the view (SPr ...) stay blue (5)
+PASS  A9 NEW black, Expressions, a PAE: in its relationship lines (the four boxes, the rows under them, the groups of the page) the 3.x numbers are white (3 of 12 numbers)
+PASS  A10 NEW black, the Graph, the list of relationships: 3.1 to 3.9.2 are white (11), 1.3 gold, 2.x red, 4.x orange
+PASS  A11 black, the Graph, "3.6 secures" selected: on the selected item (a light chip) the number stays blue, as today: it is not on black there (2 items); the other 3.x numbers of the list are white
+PASS  A12 black, Games, "Choose the Protection" frozen, its answer picture (a PAE drawn as a model, the scenario of the deck slide): every line, arrow head and action term is white (10 arrows) · from v711: line and head in the colour of the family, action white
+PASS  A13 NEW black, the same answer picture: 3.1, 3.2, 3.3, 3.5, 3.6 are white; 1.2 gold, 2.1 red, 4.1, 4.2 orange
+PASS  A14 NEW black, the project (the bank example, Day 3): on its 90 arrows the line, the head and the action are white and every 3.x number is white (20), the others in their colour
+PASS  E1 NEW the tags: every tagged relationship number carries k-num (31), and no tagged code does (73 codes)
+PASS  E2 NEW Japanese, black, the arrows of the canvas: the labels are in Japanese ("3.6 セキュリティを確保する") and the 3.x numbers are white, the others in their colour (11 arrows)
+PASS  E3 the language changed to Japanese and back: the arrows are as before, words, colours and tags
+PASS  E4 the white background: an arrow, its head and its words keep the colour of the family, the blue ones blue (11 arrows); its number has no colour of its own
+PASS  D1 black, the census of 23 views: every relationship number shown is tagged, and as a number (383 numbers: 150 of the blue family)
+PASS  D2 NEW black, the same census: every number of the blue family on the black background is white (150), none is white on a light item (0 numbers on a light item), and every other number is in its colour
+   census, black: pieces compared 11165 · changed 150 · blue numbers to white 150 · other 0 · stretches set aside (the games draw at random) 3
+   blue numbers by element: {'tspan.': 56, 'span.c-blue': 48, 'span.': 46} · by number: {'3.1': 16, '3.2': 28, '3.3': 27, '3.4': 7, '3.5': 15, '3.6': 18, '3.7': 5, '3.8': 2, '3.8.1': 14, '3.8.2': 3, '3.9.1': 12, '3.9.2': 3}
+PASS  B1 NEW black, the census against v709 (11165 pieces of text in 23 views): the only pieces whose colour changes are numbers of the blue family, blue to white (150)
+PASS  B2 black: v709 showed 150 blue numbers of that family in these views; none is left blue on the black background
+PASS  C1 white, the census against v709 (11165 pieces): no piece of text changes colour
+PASS  G no page error
+
+24 of 24 passed
+exit 0

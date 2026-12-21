@@ -1,0 +1,21 @@
+   Team 1 project icons in the store: 12
+PASS Team 1 has a project in the shared store and no Team canvas of the games 
+PASS v663: the draw holds only the teams that have a lead machine 
+PASS an evaluating team sees the presenting team with its project, and can open it 
+   Team 2 sheet line per pass: ['OUR SHEET · VALUE · 3 OF 15 SCORED · 15 / 75', 'OUR SHEET · THREAT · 6 OF 15 SCORED · 27 / 75', 'OUR SHEET · SECURITY · 9 OF 15 SCORED · 36 / 75', 'OUR SHEET · VALIDATION · 12 OF 15 SCORED · 48 / 75', 'OUR SHEET · CLOSE · 15 OF 15 SCORED · 63 / 75']
+PASS v663: an untouched sheet starts empty (0 of 15 scored) 
+PASS the evaluator follows "their project and their BIA", read-only 
+   controls on the Close pass: ['Send our sheet|data-bia-act=rvsend']
+   send: sent | reviews in store: ['reviews/D4-P__T2__lead__T1'] [(63, 75)]
+PASS Team 2 sends its sheet on the Close pass: 63 of 75 in the shared store 
+PASS Team 3 sends its sheet: 45 of 75; two sheets, one per evaluating team 
+   member of Team 2: ['OUR SHEET · VALUE · 15 OF 15 SCORED · 63 / 75', 'Read-only: the sheet is entered on the lead machine of your team.'] | score buttons enabled 0
+PASS a member of an evaluating team can follow but not score (the sheet is entered on the lead machine) 
+   trainer Scores, lines with Team 1: ['Team 1', 'Team 1', '1 · Team 1', 'Team 1', '\t2 from 2 teams · 1 to check\t12.0\t10.5\t9.0\t10.5\t12.0\t54.0\t18', 'Team 3 · lead → Team 1 · 45/75', 'Team 2 · lead → Team 1 · 63/75']
+PASS the trainer's Scores show Team 1 with two reviews and the mean 54 
+PASS the trainer ends Team 1 and locks the round 
+   Team 1 after the lock: ['WHAT THE OTHER TEAMS WROTE ABOUT OUR PRESENTATION · 2 SHEETS · 54.0 / 75', 'pass 1: reasons from C', 'pass 1: reasons from D', 'pass 2: reasons from C', 'pass 2: reasons from D', 'pass 3: reasons from C', 'pass 3: reasons from D', 'pass 4: reasons from C']
+PASS after the lock the presenting team reads what the other teams wrote 
+PASS no page error on any seat 
+SUMMARY 12 of 12
+exit 0

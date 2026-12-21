@@ -1,0 +1,11 @@
+   after each Tab [open, box in use, scroll]: [[True, 'T2', 557], [True, 'T3', 557], [True, 'T4', 557], [True, 'T5', 557], [True, 'T6', 557], [True, 'T7', 557], [True, 'T8', 557], [True, 'pin', 557]]
+PASS "Name a team yourself" stays open through all eight names 
+PASS Tab moves to the next box each time, and to the Code box after the last 
+PASS the eight names are in their boxes 
+PASS names and code are in the shared store 
+PASS the panel did not jump back to the top while typing 
+PASS a save arriving from a seat does not wipe what the trainer is typing 
+PASS the seat sees its team under the trainer's name 
+PASS no page error 
+SUMMARY 8 of 8
+exit 0

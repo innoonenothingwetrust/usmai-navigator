@@ -1,0 +1,7 @@
+mode els ['m-work:id=m-work,class=mgames,type=button,aria-label=Workbench,aria-pressed=false', 'm-bia:id=m-bia,class=mgames,aria-pressed=false,type=button,aria-label=BIA,hidden=', 'm-chains:id=m-chains,class=mgames,aria-pressed=true,type=button,aria-label=Expressions']
+#threats-INF.PD-DX | errors [] | title Data theft & disclosure threats to Personal & customer data | plan button True
+#threats--MW | errors [] | title Targets exposed to Malware & ransomware | plan button True
+#threats-INF.PD | errors [] | title Threats to Personal & customer data | plan button False
+hash now 
+reload on class page | errors [] | title Targets exposed to Malware & ransomware | body chars 26359
+exit 0

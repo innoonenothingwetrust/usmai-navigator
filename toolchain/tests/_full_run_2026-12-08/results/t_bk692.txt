@@ -1,0 +1,28 @@
+PASS start: Team 1 has a project of 9, a game canvas of 22, the notebook TEAM-BOOK; the member has a sandbox of 2 
+PASS the block "Backup · every team’s work" is in the trainer’s Team window, and not on a team machine 
+PASS Download a backup: one file named USM_course_backup_<date>_<time>.json 
+PASS making the backup writes nothing to the shared storage 
+PASS the file holds every collection of the course 
+PASS in it: Team 1’s project (9), game canvas (22), notebook, the member’s sandbox (2), the lead record, and every notebook record of the storage 
+PASS the message says how many teams have work in the backup 
+PASS the lead deletes two elements: the team project is now 7 
+PASS Restore: the file is read, Team 1 is offered with what it holds; teams with nothing in the file are not offered 
+PASS one click does not restore: it asks to click again 
+PASS after the second click the team project is back to 9, the same elements as in the backup 
+PASS the game canvas (22) and the notebook are restored too; the lead record keeps its machine and carries the mark 
+PASS the trainer wrote only Team 1’s three records and its lead record 
+PASS the lead machine loaded the restored project by itself: 9 on its canvas, its damaged copy (7) set aside 
+PASS the lead works on from the restored project: 9 -> 8, saved 
+PASS the member’s sandbox, the scores and the other teams were not touched 
+PASS lead page closed: the trainer restores (9 in the storage) 
+PASS the lead opens its page later: it loads the restored project (9) and does not put its old canvas (8) back 
+PASS a later reload of the lead does not load again: its edit is kept and saved (9 -> 8) 
+PASS a second backup holds the state of now (8) 
+PASS team with no lead: restored in the storage (9); the message says the machine that takes the lead loads it 
+PASS the member takes the lead 
+PASS and holds the restored project: 9 
+PASS a file that is not a backup is refused with a clear message, and nothing is offered 
+PASS no page error 
+
+25 of 25 passed
+exit 0

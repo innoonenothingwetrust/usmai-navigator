@@ -1,0 +1,47 @@
+PASS value: an operator is linked to a second process 
+PASS value: an operator dropped on a component is refused: operator or controller, not both 
+PASS value: a controller is linked to a second component 
+PASS value: a controller dropped on a process is refused, and no other arrow is drawn 
+PASS value: a second operator on the same process is accepted 
+PASS value: one asset enables a second process 
+PASS value: one asset enables a third process 
+PASS value: a person dropped on a decomposed process is refused, and no other arrow is drawn 
+PASS value: a person dropped on an asset that has its components is refused 
+PASS value: no page error 
+PASS security: an operator is linked to a second process 
+PASS security: an operator dropped on a component is refused: operator or controller, not both 
+PASS security: a controller is linked to a second component 
+PASS security: a controller dropped on a process is refused, and no other arrow is drawn 
+PASS security: a second operator on the same process is accepted 
+PASS security: one asset enables a second process 
+PASS security: one asset enables a third process 
+PASS security: a person dropped on a decomposed process is refused, and no other arrow is drawn 
+PASS security: a person dropped on an asset that has its components is refused 
+PASS security: no page error 
+PASS a second person is accepted as controller of a component that already has one (separation of duties) 
+PASS a model with every statement of the slide and shared people and assets: Day 1 is 8 of 8 
+PASS … and Issues lists nothing 
+PASS … no page error 
+PASS one asset left whole: Day 1 is 7 of 8 
+PASS … the line reads "Every Value Asset has its three components, one of each (1 of 2)" 
+PASS a person who both operates and controls (a model from before the rule): Day 1 is 7 of 8 
+PASS … the line reads "A person operates or controls, not both · 1 person does both" 
+PASS … Issues lists Alice under "Operator or controller" 
+PASS … clicking it offers "Keep as operator · a new person controls" and "Keep as controller · a new person operates" 
+PASS "Keep as operator": Alice keeps her three operate arrows and a new person takes her control arrow 
+PASS … Day 1 is back to 8 of 8 
+PASS … no page error 
+PASS en: example bank: no person does both, every asset has its three components, Day 1 is 8 of 8, Issues 0 
+PASS en: example hospital: no person does both, every asset has its three components, Day 1 is 8 of 8, Issues 0 
+PASS en: example plant: no person does both, every asset has its three components, Day 1 is 8 of 8, Issues 0 
+PASS en: examples: no page error 
+PASS ja: example bank: no person does both, every asset has its three components, Day 1 is 8 of 8, Issues 0 
+PASS ja: example bank: the new component names and the new person are drawn in Japanese 
+PASS ja: example hospital: no person does both, every asset has its three components, Day 1 is 8 of 8, Issues 0 
+PASS ja: example hospital: the new component names and the new person are drawn in Japanese 
+PASS ja: example plant: no person does both, every asset has its three components, Day 1 is 8 of 8, Issues 0 
+PASS ja: example plant: the new component names and the new person are drawn in Japanese 
+PASS ja: examples: no page error 
+PASS Japanese: the refusal of an operator on a component is shown in Japanese 
+ 45/45
+exit 0

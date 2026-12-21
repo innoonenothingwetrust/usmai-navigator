@@ -1,0 +1,6 @@
+PAEs sampled 200 of 3092 | game ids 16
+en visited so far 226 | page errors 0
+ja visited so far 452 | page errors 0
+views 452 | bad 0 []
+SUMMARY PASS
+exit 0

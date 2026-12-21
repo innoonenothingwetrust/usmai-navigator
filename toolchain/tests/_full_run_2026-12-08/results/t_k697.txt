@@ -1,0 +1,44 @@
+PASS the room: Team 1 has a lead and two members, Team 2 a lead and one member 
+PASS work-period canvas, 14 s, nobody touches anything: no machine writes 
+PASS ... and no machine draws its view or its icon panel again 
+PASS the member's line still says its sandbox is backed up 
+PASS game canvas E1, 12 s, nobody touches anything: no machine writes 
+PASS ... and no machine draws again 
+PASS a member adds an icon: its sandbox is sent ONCE, to its own record 
+PASS ... the other member of its team, the member of another team and both leads do not draw again 
+PASS the member selects an icon and lets go (the canvas is drawn again, nothing changed): nothing is sent 
+PASS a member types a project note, stops for 4 s and types on: the cursor is still in the field and the note is whole 
+PASS ... and the note is in its saved sandbox 
+PASS the member types its line for the lead and waits 4 s: the line is still there, the cursor still in it 
+PASS Propose to team: the sandbox is saved as proposed, with the line 
+PASS the lead opens Proposals: the member's card says Proposed 
+PASS a member of ANOTHER team changes its sandbox: the lead's Proposals list is not drawn again 
+PASS a member of the lead's OWN team changes its sandbox: the list is drawn again and shows it 
+PASS ... the other member of that team does not draw again 
+PASS the lead has one proposal open; another member saves: the opened proposal is not drawn again 
+PASS ... the lead of ANOTHER team saves its project: the opened proposal is still the member's, "Adopt" still names its machine, nothing is drawn again 
+PASS Mark seen: the verdict is saved 
+PASS ... and the member reads "seen by the lead" on its own line 
+PASS ... the other member does not draw again 
+PASS ... and the lead's list now says Seen for it 
+PASS Adopt asks for a second click and still asks 2 s later, although the lead of another team saved in between 
+PASS Adopt: the team project is now the member's sandbox 
+PASS ... and the member reads "adopted by the lead" 
+PASS afterwards, 8 s, nobody touches anything: nothing written, nothing drawn again 
+PASS a member opens "Our project · read-only": it shows the team project as the lead saved it 
+PASS ... the lead of ANOTHER team saves: the member's view is not drawn again 
+PASS ... its own lead selects an icon and lets go (saved again, nothing changed): not drawn again 
+PASS ... its own lead adds an icon: the view is drawn again and shows it 
+PASS the store refuses the member's save: its line says so, the saved sandbox is the old one 
+PASS the store accepts again; the member only selects an icon: the sandbox that was refused is sent 
+PASS the member closes and opens the page: at most one save of its sandbox, then silence 
+PASS ... still a member, its sandbox as it was 
+PASS the trainer makes the other member the lead: it is the lead, the old lead is a member 
+PASS after the change of lead, 12 s, nobody touches anything: nothing written, nothing drawn again 
+PASS the trainer releases the lead of Team 2: both its machines say "no lead" 
+PASS with no lead, 10 s, nobody touches anything: nothing written, nothing drawn again 
+PASS with no lead, a machine adds an icon: one save, to its own sandbox 
+PASS no page error on any machine 
+
+41 of 41 passed
+exit 0

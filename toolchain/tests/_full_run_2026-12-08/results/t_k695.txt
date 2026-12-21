@@ -1,0 +1,30 @@
+PASS no Day 4 round and no sheet: the board is not shown; the Scoreboard is as before
+PASS the board shows the team presenting now and the sheets received for it
+PASS it names the teams still to send their sheet: Team 3, Team 4, Team 7
+PASS the order with a tick on the teams that have presented
+PASS the shared clock runs on the board (Security pass after 9 minutes)
+PASS teams ranked by their Day 4 score, best first; totals equal an independent calculation
+PASS the five pass columns of Team 5 equal an independent calculation; sheets "4 / 7"
+PASS the totals are the same as the D4-P column of the Scoreboard
+PASS no finding, no reason on the board
+PASS Full screen puts the board alone on the screen
+PASS two teams with the same score share the rank; "Round locked" and "no team named yet" are shown
+PASS a team machine is offered neither the Scoreboard nor the Day 4 board
+PASS Day 4 page: the "Day 4 board" button is there for the trainer, not for a team machine
+PASS the button opens the Scoreboard with the Day 4 board
+PASS Scores view: the button of the presenting team is clearly marked (light on dark or dark on light)
+PASS Scores view: no icon panel and no line of canvas steps
+PASS click Team 5: its four sheets, one line per sending team, each pass total in its USM colour (gold, red, blue, orange) with the three scores, and the sheet total
+PASS the opened block names the teams that have not sent a sheet
+PASS Reject the sheet of Team 2: Team 5 is now the average of the three other sheets; the line says "1 rejected"
+PASS the rejected sheet stays visible, marked "not counted", with "Count it again"
+PASS Scoreboard and Day 4 board show the same new score for Team 5; the board counts 3 sheets but still lists it as received (4 / 7)
+PASS "Count it again": the sheet counts again (4 sheets, the first score)
+PASS marks "to check" with the reason: all scores 5; all scores 0; every score the same and no reasons written; none on an ordinary sheet
+PASS a mark rejects nothing: all seven sheets count; the line says "3 to check"
+PASS no "Confirm" button any more: a sheet is accepted as it arrives
+errs []
+PASS no page error
+
+26 of 26 passed
+exit 0

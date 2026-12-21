@@ -1,0 +1,1078 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USM<sup>AI</sup> サイバーセキュリティ・ナビゲーター · ユーザーガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>:root{--bg:#FFFFFF;--panel:#F5F5F5;--ink:#111111;--muted:#5F5F5F;--line:#D9D9D9;--gold:#D9A300;--red:#C00000;--blue:#0000FF;--orange:#E68A00;color-scheme:light;
+--f-display:"Source Serif 4","Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic","Meiryo",Georgia,"Times New Roman",serif;--f-body:"IBM Plex Sans","Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic","Meiryo",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--panel:#101010;--ink:#EDEDED;--muted:#9C9C9C;--line:#2A2A2A;--gold:#FFC000;--red:#FF5C5C;--blue:#6E8CFF;--orange:#FF9900;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-display);font-size:16.5px;line-height:1.6;padding:8px 16px 48px}
+.paper{max-width:76ch;margin:0 auto}
+.ph{margin:4px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.ph .logo{width:72px;height:auto;float:right;margin:0 0 8px 16px}
+.ph .logo-d{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph .logo-l{display:none}:root:not([data-theme="light"]) .ph .logo-d{display:block}}
+:root[data-theme="dark"] .ph .logo-l{display:none}:root[data-theme="dark"] .ph .logo-d{display:block}
+.ph .series{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.ph .title{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.ph .slogan{margin:0 0 6px;font-size:17px}
+.ph .by,.ph .pdf{font-family:var(--f-body);font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.ph .pdf a{color:var(--ink)}
+.toc{clear:both;margin-top:18px;background:var(--panel);border-radius:10px;padding:12px 16px}
+.toc h2{font-family:var(--f-body);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.toc ol{list-style:none;margin:0;padding:0;font-family:var(--f-body);font-size:14px;line-height:1.5}
+.toc li.h2{padding-left:18px}
+.toc li.h1{margin-top:3px;font-weight:600}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.25;margin:34px 0 10px;font-weight:700}
+h2{font-size:19px;line-height:1.3;margin:26px 0 8px;font-weight:600}
+h3{font-size:16.5px;margin:20px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+a{color:var(--ink)}
+figure{margin:18px 0 20px;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:8px;padding:6px}
+figcaption,caption{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:6px;text-align:left;caption-side:bottom;padding:4px 2px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-family:var(--f-body);font-size:13.5px;line-height:1.4}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+thead th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr.even td{background:var(--panel)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:3px}
+.footnotes{font-family:var(--f-body);font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;padding-top:10px}
+.footnotes hr{display:none}
+sup{font-size:.75em}
+code{font-family:var(--f-mono);font-size:.9em}
+@media (max-width:600px){body{font-size:15.5px;padding:8px 14px 40px}.ph .title{font-size:24px}.ph .logo{width:56px}}
+.n-value{color:var(--gold)}.n-risk{color:var(--red)}.n-security{color:var(--blue)}.n-assurance{color:var(--orange)}
+
+body{font-family:var(--f-body);font-size:15.5px}
+.paper{max-width:86ch}
+h1{font-family:var(--f-display)}
+h2{font-family:var(--f-display);font-size:23px;margin-top:38px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin-top:24px}
+figure img{border:1px solid var(--line);padding:0;border-radius:8px;background:#fff}
+figcaption{text-align:left;font-size:13px;line-height:1.45}
+table{font-size:14px}
+em{font-style:normal;font-weight:500}figcaption em{font-weight:400}
+</style></head><body>
+<script>(function(){var h=document.documentElement;function set(t){if(t)h.dataset.theme=t;else delete h.dataset.theme;}
+window.addEventListener('message',function(e){if(e.data&&typeof e.data.usmTheme!=='undefined')set(e.data.usmTheme);});
+try{var r=parent.document.documentElement;set(r.dataset.theme);new MutationObserver(function(){set(r.dataset.theme);}).observe(r,{attributes:true,attributeFilter:['data-theme']});}catch(e){try{parent.postMessage({usmThemeRequest:true},'*');}catch(_){}}})();</script>
+<article class="paper">
+<h1>USM<sup>AI</sup> サイバーセキュリティ・ナビゲーター · ユーザーガイド</h1>
+<p>2026年12月5日 · この日に公開されたナビゲーター（v701）に対応 · 英語版ユーザーガイドの翻訳 · BIAのA2を、2026年12月8日にv712に合わせて修正</p>
+<p>ナビゲーターは、USMレジストリのすべての原則的PAEを1か所にまとめ、USMのアイコンで描きます。このガイドは、ナビゲーターを開くところから、自分のPAEを組み立てて説明するところまでを案内します。</p>
+<h2 id="the-registry-behind-the-navigator">ナビゲーターの背後にあるレジストリ</h2>
+<p>数値は2026年10月18日時点のものです。すべての数値の拠り所は、レジストリのガイド（<code>00_Guide.md</code>）です。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原則的なPAE</td>
+<td>3,092</td>
+</tr>
+<tr>
+<td>出典</td>
+<td>21（20のフレームワークとMITRE ATT&amp;CK）</td>
+</tr>
+<tr>
+<td>セキュリティドメイン</td>
+<td>22</td>
+</tr>
+<tr>
+<td>オレンジ（保証）が明示されたPAE</td>
+<td>2,685</td>
+</tr>
+<tr>
+<td>1つ以上のフレームワークが要求するPAE</td>
+<td>2,743</td>
+</tr>
+<tr>
+<td>2つ以上のフレームワークが要求するPAE</td>
+<td>858</td>
+</tr>
+<tr>
+<td>コントロールのリンクを持つPAE（2026年10月25日）</td>
+<td>61：VAをコントロールする1.3が50、SAをコントロールする3.5が11</td>
+</tr>
+<tr>
+<td>サイド（2026年10月25日）</td>
+<td>V* 1,405 · S* 1,687</td>
+</tr>
+</tbody>
+</table>
+<p>21の出典：(1) CRI Profile v2.0 · (2) NIST SP 800-53 Rev. 5 · (3) ISO/IEC 27001:2022 Annex A · (4) CIS Controls v8 · (5) NIST CSF 2.0 · (6) CISA CPG v1.0.1 · (7) NIST IR 8374 Ransomware Profile · (8) SEC Cyber Disclosure Rules · (9) NYDFS 23 NYCRR 500 · (10) JFSA Comprehensive Guidelines · (11) OCC Cybersecurity Supervision Work Program · (12) FFIEC AIO Examination Handbook · (13) FFIEC BCM Examination Handbook · (14) EBA Guidelines on ICT &amp; Security Risk · (15) MAS TRMG / Cyber Hygiene Notice · (16) ECB CROE · (17) FFIEC CAT · (18) MITRE ATT&amp;CK Enterprise v15.1 · (19) NIST SP 800-171 Rev. 3 · (20) PCI DSS v4.0.1 · (21) PCI Key Management Operations (KMO) v1.0, Domains 1–3。</p>
+<p>ナビゲーターは2026年10月19日からこれらの数値を備えています。脅威マップは3,092のPAEを数え、それらは20のフレームワークとMITRE ATT&amp;CKに引用されており、どのフレームワーク一覧にもPCI DSS v4.0.1（#20）とPCI KMO v1.0（#21）が入っています。NIST SP 800-171 Rev. 3（#19）は既存のPAEに対応づけられており、分離はされていません。グラフはこれを <em>PAEを確認</em> として示します。</p>
+<p>2026年10月25日から、ナビゲーターはレジストリの管理者のリンクと、同日のセキュリティシステム側への移し替えも備えています。鍵、PKI、ID基盤、ログ、証跡はセキュリティの要素であるため、211のPAEがS*に移りました。</p>
+<h2 id="the-nine-modes">9つのモード</h2>
+<p>画面上部の9つのアイコンでモードを切り替えます。それぞれのアイコンの下に名前が書かれています。作業のための5つのモード（ワークベンチ、表現、脅威レジストリ、グラフ、ビルド）は左側にまとまり、読むためと研修のための4つのモード（理論、マニュアル、ユースケース、トレーニング）は右側にまとまっています。各モードには複数のビューがあり、このガイドはそのすべてを、番号を付けた図とともに順に説明します。チームのプロジェクトのビジネスインパクト分析である<strong>BIA</strong>は、モードではありません。ワークベンチの中のプロジェクトのビューで、2日目から使えます（ワークベンチの章の後の <em>BIA</em> を参照）。</p>
+<figure id="g1"><img src="guide_ja/g-01.jpg" alt="9つのモードのアイコン、戻る／進む、元に戻す、ステータス行、キーを備えたヘッダー（番号付き）" loading="lazy" width="1600" height="322"><figcaption>(1) ワークベンチ、作業台：レジストリの上に置く専門家のノートブック · (2) 表現、PAEチェーンのアイコン · (3) 脅威レジストリ、脅威のひし形の格子 · (4) グラフ、USMの4色のリンクを持つノード · (5) ビルド、色付きのブロック · (6) 理論、電球 · (7) マニュアル、開いた本：このガイド · (8) ユースケース、4色を通って成果に至る道筋 · (9) トレーニング、ボードの前のトレーナー。この4つは右側にまとまっています · (10) ‹ › 戻る／進む、隣り合わせ · (11) ↶ ↷ 元に戻すとやり直す、隣り合わせ · (12) ステータス行（チーム、役割、作業が共有されているかどうか）。チームのポップオーバーを開くボタンで、<strong>言語</strong>（日本語 / English）と<strong>背景</strong>（白 / 黒）もそこで設定します · (13) USMの4色のキー：USMアイコンリファレンスを開きます · (14) タイトルの後の小さな ©：著作権とライセンスの表示。その後ろにページのバージョン（<em>v701</em>）が続きます。いまいるモードのアイコンには下線が付き、名前が濃くなります。</figcaption></figure>
+<p><strong>ワークベンチに投稿</strong> は、USMの色の小さな電柱のアイコンを伴い、投稿する対象そのものの上、各ビューの操作の行にあります。PAEページでは グラフで開く、このPAEをビルド、計画に追加 の隣。マトリクスで読むPAEと脅威マップのセル。対象、脅威クラス、または対象 × 脅威のビューの見出し。グラフのノードページでは 接続マップ と ネットワーク の隣（PAE、対象、脅威クラス、セキュリティドメイン、フレームワーク）。ビルドでは テキストとしてコピー の隣（キャンバスをテキストにしたもの。対象と脅威は一覧になります）。BIAでは テキストとしてコピー の隣（分析をテキストにしたもの）。理論とマニュアルの読書バー（その一節またはページを、出典を示すノートとして）。そしてゲームのページ。見ているものをノートブックに入れます。既定ではその名前を付けた新しいノートブックに、または一覧から選んだノートブックに入ります。続いて表示されるメッセージの <strong>ワークベンチを開く</strong> で、そこへ移動します。以前の <em>Pin to workbench</em> のリンクに代わるものです。こうした操作にはすべて、言葉の前に小さなアイコンが付きます。開くモードのアイコン、または追加先の保護計画のアイコンです。PAEページや表現のビューにはPAEチェーン、グラフのノード、ビルドの4つのブロック、脅威レジストリの格子、USMの4色の保護計画のペナント、そして ワークベンチに投稿 には電柱が、その操作が現れるどの場所でも付きます。ワークベンチ自体では、読書パネルの ＋ ノートに追加 と ＋ 計画に追加 が同じ働きをします。</p>
+<p>モードのアイコンにポインターを1秒半置くと、そのモードでできることを説明するカードが出ます。ポインターを離すとすぐに閉じます。どこからでも <strong>マニュアル</strong> をクリックすると、このガイドが、いまいるビューを説明するページで開きます。PAEページ、脅威マップや対象、グラフのネットワークやルート、ビルドのコンポーズ、ワークベンチのプロジェクト、そのBIA、コンプライアンスのビューや質問、実行中のゲームなどです。← 戻る で元の場所に戻ります。</p>
+<p><strong>言葉（2026年11月7日）。</strong> PAEの青い要素は <em>セキュリティ行為</em>（セキュリティプロセス、資産、またはポリシーの行為）であり、「コントロール」とは呼びません。「コントロール」はUSMの関係1.3と3.5（<em>コントロールする</em>）のための言葉です。フレームワークの項目は <em>ステートメント</em>、そのIDは <em>ステートメントID</em> です。出典自身の文言は、書かれたとおりに引用します。</p>
+<p><strong>2種類のボタン（2026年11月2日）。</strong> ピル型のボタンは、画面に何を出すかを選びます。PAEページ / マトリクス、私たちのプロジェクト / 全チームのプロジェクト、接続マップ / ネットワーク、日のタブ、フィルターのタブ。内容に対する操作は、前に小さなアイコンの付いた控えめなテキストリンクです。テキストとしてコピー、ワークベンチに投稿、ダウンロード、ファイルを読み込む、キャンバスをクリア、PDF、全画面、戻る、新しいノートブック、開始、リセット、凍結、公開、解答 など。押された、または塗りつぶされたボタンは、常にそのボタン自身のインクで文字を示します。青や赤の上では白、金やオレンジの上では黒です。そして、どこでも成り立つルールがあります。<strong>フィルターを追加または解除しても、サイドバーの項目を選んでも、あなたの位置は動きません。</strong> 読んでいるページはそのままで、メインの領域はスクロール位置を保ち、クリックしたサイドバーの項目は画面上の同じ場所に残ります。</p>
+<table>
+<thead>
+<tr>
+<th>モード（アイコン）</th>
+<th>目的</th>
+<th>ビュー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ワークベンチ</strong></td>
+<td>コースのためのチーム自身の作業。業種のレンズを通して行います</td>
+<td>レンズ · プロジェクト（作業時間、その各日、2日目からはBIA：A1 対象を挙げる · A2 固有リスク · A3 保護 · B マップ · C 推奨 · P 発表 · プロジェクトの例。3日目からはコンプライアンスのビュー） · ノートブック · 保護計画 · 出典と読書パネル · 表 · 質問 · チームと役割</td>
+</tr>
+<tr>
+<td><strong>表現</strong></td>
+<td>原則的なPAEを、セキュリティドメインごとに読む</td>
+<td>一覧 · PAEページ · 読書パネル · 検索結果</td>
+</tr>
+<tr>
+<td><strong>脅威レジストリ</strong></td>
+<td>守るものから、または脅威から始める</td>
+<td>脅威マップ · 対象 · 脅威クラス · 対象 × 脅威 · レジストリから開いたPAE</td>
+</tr>
+<tr>
+<td><strong>グラフ</strong></td>
+<td>すべてがどうつながるかを見る</td>
+<td>ノードページ（接続マップまたはネットワーク） · ATT&amp;CKの網羅性 · フレームワーク → セキュリティドメインのフロー · ルート</td>
+</tr>
+<tr>
+<td><strong>ビルド</strong></td>
+<td>USMのアイコンからPAEを組み立てる</td>
+<td>コンポーズ · 名前を選ぶ · リンク、移動、元に戻す · 広げる余地 · 読み上げとチェックのビュー · まとめて作業する · レベル別のセキュリティポリシーと脅威 · このPAEをビルド · 全画面 · 保存したビルド</td>
+</tr>
+<tr>
+<td><strong>理論</strong></td>
+<td>USMの4本のホワイトペーパーを読む</td>
+<td>目次ツリー · 論文 · 図と表 · PDFと全画面</td>
+</tr>
+<tr>
+<td><strong>マニュアル</strong></td>
+<td>このユーザーガイドをナビゲーターの中で読む</td>
+<td>ガイドを検索 · 目次 · ガイド · PDFと全画面</td>
+</tr>
+<tr>
+<td><strong>ユースケース</strong></td>
+<td>2つのグループの10のユースケース：レジストリ上で示す7つの約束と、3つのプロジェクトの例のBIA</td>
+<td>10のユースケース · ユースケースのページ · ウォークスルーのバー · 自分のワークベンチにコピー · 概要を印刷</td>
+</tr>
+<tr>
+<td><strong>トレーニング</strong></td>
+<td>USMのトレーニングゲームを進行する</td>
+<td>ゲームの進め方 · ゲームのページ · 全画面 · 弁明画面 · 公開 · 解答 · 採点とスコアボード · 4日目 · チャンピオンシップ · チームのキャンバス · 審査ボード</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-frame-around-every-mode">すべてのモードを囲む枠</h2>
+<figure id="g2"><img src="guide_ja/g-02.jpg" alt="上部のバーとサイドバー（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 開いたビューをたどる戻る／進む（Alt + ← / →）、続いて9つのモードのアイコン · (2) キー：USMアイコンリファレンスを開きます · (3) 検索：モードに合わせて変わります · (4) いま開いているもの：チップをクリックするとそこへスクロールし、✕ で1項目を閉じ、‹ › で現在の一覧を順に進み（ここでは1/336）、すべてクリア でセキュリティドメイン全体に戻ります · (5) そのモードのサイドバーの一覧。ここでは目的別にまとめた22のセキュリティドメイン。</figcaption></figure>
+<p>ヘッダーには <strong>USM<sup>AI</sup> Cybersecurity Navigator</strong>（日本語では USM<sup>AI</sup> サイバーセキュリティ・ナビゲーター）と、小さな <strong>©</strong>、そして2026年11月29日からはその後ろに小さな数字でページの <strong>バージョン</strong>（<em>v701</em>）が書かれ、ほかには何もありません（2026年11月2日からのツールの名前。2026年11月15日からは、ヘッダーを静かに保つため、タイトルの下の言葉の行はなくなりました。ナビゲーターはAIで動いているのではなく、その答えはレジストリから数えたものです）。バージョンは、どのページが開いているかを示します。更新の後は、ヘッダーに新しい番号が出るまでページを再読み込みし（Mac では Cmd + R、Windows では F5。古い番号のままなら Cmd + Shift + R または Ctrl + Shift + R）、何かを報告するときはその番号を伝えてください。右上の小さな<strong>ステータス行</strong>は、あなたが誰で、作業がどこに保存されているかを示します。コースの共有ストレージに保存されているときは <em>Team 3 · リード · 共有済み ✓</em>、そのほか <em>Team 3 · メンバー · サンドボックス</em>、<em>TA · Team 3 · 読み取り専用</em>、保存されていないときは <em>チームを選択</em> または <em>Team 3 · not shared ⚠</em>、ページに共有ストレージがないときは <em>このブラウザのみ</em> と表示されます。これは<strong>チームのポップオーバー</strong>を開くボタンで（<em>チーム、役割、トレーナー</em> を参照）、そこには <strong>言語</strong> と <strong>背景</strong> の2つの設定もあります。戻る／進むは、ワークベンチ、理論、マニュアルを含め、すべてのモードのすべてのビューを覚えているので、あるモードから別のモードへ移っても、常に1歩で戻れます。履歴はページを再読み込みしても残ります（Alt+← と Alt+→ も使えます）。その隣の <strong>↶ 元に戻す と ↷ やり直す</strong> は、2026年11月15日からヘッダーにのみあり、自分の作業に加えた直前の変更を取り消したり、やり直したりします。ノートブックのブロックの追加、移動、削除、ノートやタイトルの編集、保護計画へのPAEの追加や削除、状態の切り替え、計画のルール、そしてビルドではキャンバスへのすべての変更が対象です。Ctrl+Z で元に戻し、Ctrl+Y でやり直します。最大60ステップです（入力欄に入力している間は、Ctrl+Z は入力を取り消します）。ナビゲーターは、最後に使っていたモードで再び開きます。</p>
+<h3 id="the-usm-icon-key">USMアイコンのキー</h3>
+<figure id="g3"><img src="guide_ja/g-03.jpg" alt="ヘッダー右上のキーのアイコンと、それが開くUSMアイコンリファレンス（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 右上にある、USMの4色のキーのアイコン · (2) USMアイコンリファレンス：すべてのアイコンをレベル別に、表記の約束とともに1枚にまとめたもの · (3) 原寸で開く は画像だけを表示します。Esc または × でシートを閉じます。</figcaption></figure>
+<p>2026年11月15日から、ヘッダーには小さなアイコンの3つの行はありません。キーだけが残り、1回クリックすればリファレンス全体が開きます。レベル1は、デジタルシステム、リスクとしての脅威ベクトル（塗りつぶしたひし形）、目標としてのセキュリティポリシー（塗りつぶした円）、セキュリティシステム、保証プログラムです。レベル2は、両サイドの人間、プロセス、資産、脅威としての脅威ベクトル（塗りつぶした芯を囲む中空のひし形）、要件としてのポリシー（芯を囲む輪）、検証者（AV）と報告者（AR）です。レベル3は、再び人間（入れ子にはしません）、次にコード、データ、ハードウェアのコンポーネント、エクスプロイトとしての脅威ベクトル、そして仕様としてのポリシー（2つの輪）です。2026年12月1日から、リファレンスのレベル3には単独のエクスプロイトのアイコンはありません。金の箱 VA が VC · VD · VH を持つのと同じように、<strong>TV</strong> と書かれた赤い箱が3つのコンポーネント脅威 <strong>CTV · DTV · HTV</strong> を持ちます。それぞれは、エクスプロイトのアイコン（内側のひし形を囲む赤いひし形）の内側のひし形を3分の1だけ塗ったものです。左がコード、中央がデータ、右がハードウェアです。</p>
+<p>脅威とポリシーはそれぞれ1つのアクターで、レベルによって解像度が変わります。リスク · 脅威 · エクスプロイト、そして目標 · 要件 · 仕様です。ナビゲーターがPAEの脅威を名指しする場所ではどこでも、PAEのレベルに応じた解像度の言葉が斜体で続きます。</p>
+<p><strong>フレームワークの印（2026年11月1日）。</strong> 一覧、タグ、フィルター、グラフのノードなど、フレームワークの名前が出る場所ではどこでも、その名前にはセキュリティポリシーの青い塗りつぶしの点が付きます。フレームワークはレベル1のポリシーだからです。MITRE ATT&amp;CKには赤い脅威のひし形が付きます。要求事項のID（ISO 27001 5.18、NIST 800-53 CP-9）にはアイコンは付きません。グラフのノードのアイコンは、グラフを開くボタンにだけ付きます。</p>
+<h3 id="the-copyright-notice">著作権表示</h3>
+<p>タイトルの <em>サイバーセキュリティ・ナビゲーター</em> の直後にある小さな <strong>©</strong> をクリックすると、タイトルの下に著作権とライセンスの表示が開きます。もう一度クリックするか、Esc を押すか、ほかの場所をクリックすると閉じます。印刷したページでは、表示は下部に入ります。表示は次のとおりです（原文のまま）。</p>
+<blockquote>
+<p>© 2026 Jacques R. Francoeur. All rights reserved. USM<sup>AI</sup> Cybersecurity Navigator is the sole property of Jacques Francoeur. All uses — specifically any commercial use — requires a prior license. Request at jacques@securityinclusionnow.org.</p>
+</blockquote>
+<h3 id="resize-the-sidebar">サイドバーの幅を変える</h3>
+<figure id="g4"><img src="guide_ja/g-04.jpg" alt="端をドラッグして広げたサイドバー（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) サイドバーとページの間の線をドラッグすると、サイドバーを広げたり狭めたりできます。ダブルクリックすると通常の幅に戻ります。幅は記憶されます。</figcaption></figure>
+<h3 id="hover-for-details">ポインターを置いて詳細を見る</h3>
+<figure id="g5"><img src="guide_ja/g-05.jpg" alt="サイドバーの一覧のPAEに出るポップアップ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 任意の項目にポインターを1秒置きます。一覧のPAE、セキュリティドメイン、ステージ、対象、脅威クラス、ルートのステップ、マップ上のノードなどです · (2) ポップアップが、それが何であるか、その説明、モデルの中でのリンクの数を示します。グラフが表示するのと同じカードなので、いまいるページを離れずに項目を確かめられます。ポップアップは1秒待ってから出るので、一覧の上でポインターを動かしても、カードが次々に出ることはありません。</figcaption></figure>
+<h3 id="black-or-white-background">黒または白の背景</h3>
+<figure id="g6"><img src="guide_ja/g-06.jpg" alt="言語 と 背景 のあるステータスメニューを開いたところ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 右上のステータス行をクリックします · (2) 背景：白または黒。どちらでも、すべての色は同じ意味を保ちます。標準は白です（2026年11月29日）。ナビゲーターは、コンピューターの設定にかかわらず白で開き、黒を選ぶと、このブラウザーで記憶されます。このガイドの図はすべて白い背景です · (3) 言語：日本語 または English。</figcaption></figure>
+<h3 id="conventions">表記の約束</h3>
+<p>色の意味は決して変わりません。金は価値、赤はリスク、青はセキュリティ、オレンジは保証です。塗りつぶした形は価値、中空の青い形はセキュリティです。USMの4色は、どちらの背景でも、どこでも正確に #FFC000、#C00000、#0000FF、#FF9900 です。例外は1つだけで、白い背景に文字として書く金は、読めるように濃い金にします。<strong>文字はインク</strong>（白の上では黒、黒の上では白）で、色が付くのは<strong>USMの言葉とコードだけ</strong>です。対象や価値の言葉は金、脅威の言葉は赤、セキュリティの言葉は青、保証の言葉はオレンジ、そして種類のコード（VPr、VA、TV、SPo…）と関係の番号です。文全体に色を付けることはありません。状態はインクと2つの印で示します。完了は<strong>緑の ✓</strong>、未了は<strong>赤の ✗</strong> です。暗い背景では、言葉は白で、関係の番号とUSMのコードは、文の中でもその色を保ちます（2026年11月28日）：2.1 は赤、VD は金、SA は青、AV はオレンジです。そこでの陰影は灰色で、選択した項目（たとえば接続マップの中心）はその色で塗られます。選択中または有効なボタンは色ではなく濃い区画で示し、リンクは控えめに、点線の下線の付いたインクで示します。縁取りはどこにもありません。パネル、タグ、ボタンは、淡い色とインクだけです。下部の ↑ 先頭 は長いページの先頭に戻ります。図の全画面ボタンは、その図を全画面で開きます（Esc で戻ります）。</p>
+<p><strong>一覧とタイトル（2026年12月1日・2日）。</strong> USMの要素を示す一覧の行は、その色の <strong>アイコン</strong> で始まります。脅威クラスには赤いひし形、対象にはその対象のアイコン、セキュリティドメインやセキュリティ要素には青い円、ステージにはセキュリティプロセスのアイコンです。グラフでは、PAEにPAEの鎖が付きます。横の名前はインク（白の上では黒、黒の上では白）で、折り返した名前はアイコンの横に続き、コードと番号はそのファミリーの色を保ちます。これは、表現のサイドバー、脅威レジストリ、グラフの一覧、ワークベンチのタブに共通です。<strong>タイトルは、暗い背景でも</strong> 白い背景と同じく <strong>USMの色を保ちます</strong>。金とオレンジがすでにそうであったように、赤いタイトルは赤、青いタイトルは青のままです。</p>
+<p><strong>日本語 / English。</strong> ステータスメニュー（右上のステータス行をクリック）の <strong>言語</strong> で、ナビゲーターを日本語（USM<sup>AI</sup> サイバーセキュリティ・ナビゲーター）に切り替えます。同じメニューの <strong>English</strong> で元に戻り、選択は記憶されます。2026年11月17日から、用語は<strong>正式な日本語用語集</strong>によります（翻訳者のレビューに対するJacquesの裁定：Protection = 保護、Assurance = 保証、PAE = 保護保証表現（PAE）、canonical = 原則的、Security Domain = セキュリティドメイン、Evidence = 証跡、Control = 内部統制、security act = セキュリティ行為、statement = ステートメント、1.1 支える、1.3 コントロールする、検証者と報告者は AV · AR）。研修スライドとホワイトペーパーも同じ1つの用語集を使います。日本語では、インターフェース全体が日本語になります。タイトル、モードとそのカード、一覧、ボタン、ラベル、凡例、チェックの文、BIA、コンプライアンス、保護計画、ゲーム、ユースケース。22のセキュリティドメインとそのステージ、脅威の対象、ファミリー、脅威源、業種。3つのプロジェクトの例の中の名前（キャンバス上とBIAの中）。そして<strong>すべてのPAEのタイトル</strong>（3,089件）です。<strong>理論</strong> モードは、4本のホワイトペーパーと15の研修モジュールを日本語版で表示します。<strong>マニュアル</strong> モードは、このガイドを日本語で表示します（図は日本語表示の画面です。111点のうち3点は英語表示のままです）。検索欄や絞り込み欄に入力した日本語は、用語集を通して読まれます。「暗号」で Cryptography &amp; Key Management（暗号と鍵管理）とそのPAEが、「ランサムウェア」で ransomware が見つかります。2026年11月29日から、<strong>すべてのPAEの4つの行</strong>（対象、脅威、セキュリティ行為、保証。3,092件）も日本語で読めます。対象、脅威クラス、セキュリティドメイン、ステージの説明も同じです。12月3日からは、グラフとチームのビューも日本語です。出典が書いたとおりに残るもの：PAEの証跡、フレームワークの文言とID、ATT&amp;CKとMITREの名称。理論モードの検索インデックスは英語です。翻訳者の用語が優先します（2026年11月29日の裁定）。work period は「作業時間」、adversary は「敵対者」です（attacker は「攻撃者」のままです）。2026年11月17日の裁定以降の日本語（PAEの4つの行を含む）は、用語集の言葉を使ったナビゲーター自身の翻訳で、まだネイティブスピーカーのレビューを受けていません。</p>
+<h2 id="expressions">表現</h2>
+<p>原則的なPAEを、セキュリティドメインごとに読みます。最初に使うモードです。</p>
+<h3 id="browse-security-domain-stage-pae">一覧：セキュリティドメイン、ステージ、PAE</h3>
+<p>サイドバーは3つのステップで働きます。<strong>1 · セキュリティドメイン</strong>、次に <strong>2 · ステージ</strong>、そして <strong>3 · PAE</strong> です。セキュリティドメインを選び、ステージに絞り（または セキュリティドメイン全体 のままにし）、PAEをクリックします。</p>
+<figure id="g7"><img src="guide_ja/g-07.jpg" alt="サイドバーのステージとPAEの一覧（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) セキュリティドメインのステージ。それぞれにステップ（確立、識別、評価、実行、検証）とPAEの数が付きます · (2) PAE：ID、ステージ、タイトル、それを要求するフレームワークの数（FW）。どの行もアイコンで始まります（2026年12月1日）。セキュリティドメインには青い円、ステージにはセキュリティプロセスのアイコンです。</figcaption></figure>
+<h3 id="the-pae-page">PAEページ</h3>
+<figure id="g8"><img src="guide_ja/g-08.jpg" alt="PAEページ（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) セキュリティドメイン › ステージ。どちらかをクリックするとそこへ移ります · (2) ステージ内の前／次のPAE · (3) 前にPAEチェーンのアイコンが付いたPAEのID、グラフで開く、このPAEをビルド（ビルドのキャンバスで開きます）、計画に追加（保護計画のペナント）、ワークベンチに投稿（ノートブックに入れます） · (4) 平易な言葉で書いた要求事項 · (5) タグ：特性とスコープのタグは、USMの要素ではなくファセットなので中立のグレーです。続いてUSMの色で、対象（金）、脅威とその脅威源（赤）、セキュリティ行為の種類とその関係番号、USMのレベルとサイド（青）、保証（オレンジ） · (6) 色付きのUSMの4つの部分。脅威のラベルには、PAEのレベルに応じた解像度の言葉（リスク、脅威、エクスプロイト）が付きます · (7) 同じ4つの部分を、原則的な関係とともに（2.1 脅かす、3.1 保護する、4.1 検証する、4.2 報告する…） · (8) それを要求するフレームワーク、目安となる証跡、ステージのスコープ、続いて出典へのトレーサビリティと、各フレームワークの文言。</figcaption></figure>
+<p><strong>4つの箱（2026年12月3日）。</strong> PAEのUSMの4つの部分は、4つの箱に入ります。対象、脅威、セキュリティ、保証です。広いページでは横1列に並びます。閲覧パネルを開いたノートパソコンの画面のように列が狭いときは、言葉が箱からはみ出さないよう <strong>2つずつ2段</strong> に並びます。閲覧パネルや一覧の横で読むPAEは <strong>縦1列</strong> です。白い背景では、それぞれの箱にその色の淡い地が付きます。暗い背景では地はなく、<strong>枠と文字がUSMの色</strong>（金、赤、青、オレンジ）になります。</p>
+<p><strong>コントロールのリンク。</strong> PAEが保護する人間が管理者（管理者、鍵の管理者、変更権限を持つ人）である場合、要求事項の下の行が、その人間がコントロールする資産を示します。業務の資産なら <strong>1.3 VAをコントロールする</strong>、セキュリティの資産なら <strong>3.5 SAを管理する</strong>、続いてレジストリの言葉による資産とその対象です。管理者を侵害すれば、その資産に触れずに資産を侵害できます。対象をクリックするとグラフで開きます。IA-0002 と CC-0033 では、管理者は脅かされる要素ではない価値側の管理者であり、行にそう書かれます。同じ行は、ワークベンチの読書パネルとマトリクスにも出ます。</p>
+<p><strong>試してみましょう。</strong> セキュリティドメイン 10 Identity &amp; Access を開き、IA-0008 を開きます。これは Authorized Access（金、L3 データ）を、Authentication strength is too weak（赤、2.1 がVDを脅かす）から、Risk-based authentication requirements（青、3.1 がVDを保護する）によって保護し、Verify requirements map to risk tiers（オレンジ、4.1 がSDを検証し、4.2 がSPoに報告する）によって証明します。</p>
+<h3 id="the-reading-panel">読書パネル</h3>
+<p>すべてのPAEページの右側で、読書パネルは、そのPAEがつながるすべてのものを一覧にします。それを要求するフレームワーク、たどれる要求事項、保護するものです。</p>
+<figure id="g9"><img src="guide_ja/g-09.jpg" alt="PAEページの横のパネルで読むフレームワーク（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ページまたはパネルで、フレームワーク、要求事項、ATT&amp;CKの手法をクリックします · (2) 読書パネルで開き、ページはそのままです · (3) ← でパネル内を戻り、このPAE でPAEに戻り、ページを開く でページ全体として開きます · (4) パネルの端をドラッグして、広げたり狭めたりします。</figcaption></figure>
+<h3 id="search-and-search-results">検索と検索結果</h3>
+<p>2つの欄が2つの仕事をします。サイドバー上部の<strong>検索欄</strong>は、すべてを検索します。3,092の表現すべて（ID、タイトル、要求事項、4つの名前、証跡、すべてのフレームワークのステートメント、ATT&amp;CKのID）が対象で、候補はグループ分けされます。プレースホルダーは <em>すべてを検索：PAE・ステートメントID・フレームワーク・資産…</em> です。最初のページでは<strong>定義</strong>も読みます。各セキュリティドメインの主題と目的、各ステージのスコープです。該当するものは検索結果の上のパネルに出て（<em>2 definitions mention obligation — open one</em>）、クリックするとそのドメインまたはステージが開きます。<strong>絞り込み欄</strong> <em>このリスト内を検索、または質問…</em> は、一覧があるとき（セキュリティドメイン、フィルター、検索結果 <em>この結果の中で探す、または質問…</em>）にだけ現れ、その中で働きます。検索欄に入力すると、候補がグループ分けされるので、どの種類の答えがほしいかを選べます。</p>
+<figure id="g10"><img src="guide_ja/g-10.jpg" alt="検索欄、その候補、定義のパネルのある最初のページ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 最初のページのタイトル「Protection Assurance Expressions（保護保証表現）」と、PAEチェーンのアイコン · (2) 言葉またはIDを入力します · (3) それに触れている定義：セキュリティドメインまたはステージ。クリックして開きます · (4) テキストに含む：それに触れているすべてのPAEを一覧にします · (5) 1つのPAEに直接移ります · (6) ある価値を保護するものをすべて開きます（入力に応じて、ほかのグループも現れます：フレームワーク、セキュリティドメインとステージ、旧ID、脅威の問い合わせ）。</figcaption></figure>
+<figure id="g11"><img src="guide_ja/g-11.jpg" alt="PAEの一覧に代わって表示される検索結果" loading="lazy" width="1600" height="956"><figcaption>テキストに含む を選ぶと：(1) 該当するものがサイドバーのPAE一覧に代わって表示され、言葉が強調されます · (2) 該当するものをクリックして開きます。検索欄の ✕ で検索を消します。</figcaption></figure>
+<h3 id="filters-and-find-or-ask-in-this-list">フィルターと「この一覧で絞り込む、または質問する…」</h3>
+<figure id="g12"><img src="guide_ja/g-12.jpg" alt="フィルターを重ねた表現のサイドバーと絞り込み欄、ページの上の答えのパネル（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) フィルターのチップ。サイドバー上部、選択のチップの下に固定されます。各部分にそれぞれ × があります。特性またはスコープのタグは次のタグと重なり（「Confidentiality and Integrity」）、フレームワーク、セキュリティ行為、価値、検索のフィルターは前のものと入れ替わります · (2) 件数：フィルターは見ている範囲を絞ります（「83 of 94 · Asset Management」）。セキュリティドメインのチップを外すと、レジストリ全体が対象になります（「1,359 of 3,092 PAEs · 22 security domains」） · (3) このリスト内を検索、または質問…：表示中のPAEについての言葉、ID、または質問 · (4) 質問への答え。ページ上部のパネルに出ます。× で閉じ、欄も空になります。読んでいたページはその下に残ります。</figcaption></figure>
+<p>押された状態のタグはフィルターに入っています。もう一度クリックすると外れます。セキュリティドメインやステージを変えてもフィルターは残り、すべてクリア で解除されます。絞り込み欄（2026年11月2日）は、PAEの集合を含むすべてのビューで同じです。言葉、ID、語句を入れると、それに該当するPAEだけが残ります（大文字小文字、空白、句読点は無視。ID、名前、ステートメントが検索されます）。質問（<em>how many security acts for backups</em>、<em>which threats</em>、<em>where are my gaps</em>）を入れると、ワークベンチの質問機能が表示中のPAEに対して実行され、答えがパネルに出ます。表現モードでは、ビューは現在の一覧、つまりセキュリティドメイン、ステージ、フィルターです。</p>
+<h3 id="matrix-every-security-domain-every-stage-every-pae">マトリクス：すべてのセキュリティドメイン、すべてのステージ、すべてのPAE</h3>
+<figure id="g13"><img src="guide_ja/g-13.jpg" alt="品質マネジメント計画を表示したマトリクス（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) PAEページとマトリクスの切り替え · (2) 保護計画：質問機能と同じ書き方で保存した問い · (3) 凡例：計画のPAEは青、それ以外のPAEはグレー · (4) 保護システムのループの5つのステップ。セルは1つのステージです · (5) セキュリティドメインごとに、全PAEに対する計画内のPAEの数。</figcaption></figure>
+<p>ページ右上の <strong>PAEページ · マトリクス</strong> の切り替えは、レジストリの2つの基本的なビューを担い、どこに現れても同じ2つのアイコンで示されます。色付きの4本の線のあるページは1つのPAEを全文で読むため、点の格子はすべてを一度に見るためです。ページの幅が狭いときはアイコンだけが出て、ポインターを置くと名前が現れます。マトリクスは、22のセキュリティドメインを1行ずつ、5つのステップ（確立、識別、評価、実行、検証）を列に、各ステージをセルに配置します。10月27日から、各セルはPAEごとの点ではなく数を示します。ステージのPAE数、または保護計画を選んでいるときは、全体に対する実施中 + 計画済み + 未計画のPAE数です（青、緑、グレー）。数にポインターを置くと ▾ が現れます。それ（またはステージ名）をクリックすると、ステージがセキュリティドメインの下に開き、すべてのPAEが一覧になります。各PAEは、そのセキュリティ行為のUSMアイコンの形をした点です。ポリシーは円、プロセスは三角形、システムは六角形、保証の行為は五角形です。保護計画を選んでいないときは、すべての点がセキュリティの色である青で、保証の行為はどこにあってもオレンジです（色はステージではなく概念に従います）。選んでいるときは、色が計画の中でのPAEの状態を示します。点をクリックすると、一覧の横でPAEを読めます。</p>
+<figure id="g14"><img src="guide_ja/g-14.jpg" alt="セキュリティドメインの下に開いたステージと、読んでいるPAE（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 選んだセキュリティドメイン。ステージに色が付きます · (2) 開いたステージ：そのPAE。各点は計画に応じた色です。クリックして読みます · (3) 選んだPAEと、その4つの概念。PAEページを開く でページ全体に戻ります。</figcaption></figure>
+<p><strong>保護計画。</strong> 保護計画の一覧は、あなたの保護計画の1つでマトリクスに色を付けます。実施中のPAEは青、計画済みは緑、未計画は黒、それ以外のPAEはグレーです。各行は、セキュリティドメインの全PAEに対する、実施中、+ 計画済み、+ 未計画の数を示します。<strong>品質マネジメント計画</strong> はあらかじめ用意されており、ルールは <em>ineffective or untested security acts or misconfiguration &amp; uncontrolled change or human error &amp; skill gaps or assurance act</em> です。603のPAEを含みます（CA 173のうち128、RC 242のうち81、SD 195のうち69 …）。一覧の横の行が計画のルールで、<strong>ルールを適用</strong> で変更します。<strong>＋ 新しい保護計画…</strong> で新しい計画を始め、<strong>計画を開く</strong> でワークベンチの中のその計画に移ります。計画はそこで作り、保管します（ワークベンチの <em>保護計画</em> を参照）。</p>
+<h2 id="threat-registry">脅威レジストリ</h2>
+<p>レジストリのすべての脅威を、対象（何が脅かされるか）と脅威クラス（どのように）で整理したものです。「これを脅かすものは何か」と「それから何が守るのか」に答えます。</p>
+<h3 id="threat-map">脅威マップ</h3>
+<p>最初のビューは、対象と脅威クラスのマトリクスです。</p>
+<figure id="g15"><img src="guide_ja/g-15.jpg" alt="脅威マップの上部（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) グループ分けした対象（情報、IDとアクセス、技術、サービスと運用…）。どの行にもその対象のアイコンが付きます。脅威クラスはサイドバーのさらに下に続き、それぞれに赤いコードと赤いひし形が付きます · (2) レジストリ全体をひと目で · (3) フィルター：脅威源、特性、フレームワーク、セキュリティドメイン、ATT&amp;CKの戦術、言葉 · (4) 攻撃者の手法については、グラフのATT&amp;CK網羅性のマトリクスを開きます。</figcaption></figure>
+<figure id="g16"><img src="guide_ja/g-16.jpg" alt="マトリクス（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) ファミリー別の脅威クラス（列） · (2) グループ別の対象（行） · (3) セル：この対象とこの脅威を持つPAE。クリックします · (4) 濃いほどPAEが多い · (5) 全画面。フィルターでマップを絞ると、まだPAEのある行と列が目立ち、空のものは薄くなります。</figcaption></figure>
+<figure id="g17"><img src="guide_ja/g-17.jpg" alt="セルのドロワー（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>セルをクリックするとドロワーが開きます：(1) 対象 × 脅威クラス · (2) PAEの数と、完全な一覧として開くリンク · (3) 各PAEとその脅威と保護。クリックして開きます · (4) 閉じる。ドロワーの左端をドラッグすると広がります。</figcaption></figure>
+<p><strong>この選択内を検索、または質問…</strong> は、表現モードと同じく、サイドバー上部の固定部分にあります。対象、脅威クラス、またはその両方を選んだ状態で、言葉を入れると選択が絞られ、質問を入れるとその範囲で答えが出ます。マップ、サイドバーの件数、プロファイルは答えに合わせて絞られます。答えがゼロのときは <em>0 PAEs in this view · N in the whole registry: widen the selection</em> と表示されます。サイドバーでクリックした対象や脅威クラスは、画面上の同じ場所に残ります。</p>
+<figure id="g18"><img src="guide_ja/g-18.jpg" alt="選択と、質問への答えを表示した脅威レジストリ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 選択：対象 × 脅威クラス · (2) その選択に対する質問 · (3) ページ上部の答えのパネル。× で閉じます · (4) 答えのPAEに絞られたマップ。</figcaption></figure>
+<p>マップを下へスクロールしても、凡例と上部の脅威クラス名は表示されたままで、格子がページより広いときは対象名が左に残ります。脅威クラス名は、見出しを短く保つため、右上がりの斜めに書かれます（2026年10月27日）。以前あったマップの <em>Matrix</em> ビュー（PAEごとのひし形を、当時「プログラム」と呼んでいた保護計画で色分けしたもの）は、同じ日に廃止されました。セルのドロワーを備えた件数のビューが同じ役割を果たし、保護計画のPAEは、表現モードのマトリクスとワークベンチで示されます。</p>
+<h3 id="target-view">対象のビュー</h3>
+<p>サイドバーで対象を選びます（または行の名前をクリックします）。ページは、その対象へのすべての脅威を示します。</p>
+<figure id="g19"><img src="guide_ja/g-19.jpg" alt="対象のビュー（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 選んだ対象 · (2) 脅威マップ › グループ · 対象、そして 対象をグラフで開く · (3) その脅威をひと目で · (4) クラス別の脅威プロファイル。クラスをクリックすると、この対象に対するその脅威が見られます。</figcaption></figure>
+<p>さらに下に、その対象の脅威台帳があります。</p>
+<figure id="g20"><img src="guide_ja/g-20.jpg" alt="脅威台帳（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 脅威クラスごとに1つのグループ · (2) 各項目は 脅威 → 保護 → 検証 と読みます · (3) その背後のPAE：IDと要求事項、価値、セキュリティドメイン › ステージ、脅威源、フレームワークの数、ATT&amp;CKの手法。項目をクリックするとPAEが開きます。</figcaption></figure>
+<p>対象の管理者自身がPAEで保護されている場合、台帳の上に <strong>管理者を経由して到達</strong> の節が出ます。管理者がこの対象をコントロールしているPAEの一覧で、その人間への攻撃が資産に届くことを示します。Systems &amp; production environment には25、Endpoints &amp; servers には10、Cloud &amp; virtual infrastructure には6のPAEを通じて届きます。行をクリックするとPAEが開きます。</p>
+<h3 id="threat-class-view">脅威クラスのビュー</h3>
+<p>サイドバーで脅威クラスだけを選びます（対象なし）。ページは向きを変え、この脅威がどの対象に当たるかを示します。</p>
+<figure id="g21"><img src="guide_ja/g-21.jpg" alt="脅威クラスのビュー（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 選んだ脅威クラス · (2) それにさらされる対象 · (3) 暴露：それが当たる対象とその頻度。対象をクリックすると、その組み合わせに絞られます。下の台帳は対象別にまとめられています。</figcaption></figure>
+<h3 id="target-threat-pae-view">対象 × 脅威（PAEのビュー）</h3>
+<p>対象と脅威クラスの両方を選ぶと、1つの図が答えの全体を一度に示します。</p>
+<figure id="g22"><img src="guide_ja/g-22.jpg" alt="PAEのビュー（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) USMのレベルで示した対象（ここではL3 データ） · (2) 関係、2.1 脅かす · (3) 脅威クラスと、そのファミリーと脅威源 · (4) セキュリティ要素ごとに1行。その関係（3.6 セキュリティを確保する、3.8.1 検知する…）と検証（4.1 検証する、4.2 報告する）が付きます。行をクリックするとそのPAEが開きます。</figcaption></figure>
+<p><strong>どこでも見られるPAEのビュー（2026年11月22日）。</strong> 同じ図が、1つのPAEについて、すべてのPAEページの上部（エクスプレッション、およびレジストリから開いたPAE）、グラフのPAEノードのページ（接続マップの上）、ワークベンチのノートブックにピン留めしたPAEの下に表示されます。<strong>PAEビュー</strong> の横の矢印で閉じたり開いたりでき、その選択は記憶されます。ワークベンチでは閉じた状態から始まります。<em>この対象と脅威の PAE をすべて表示（n 件）</em> は、このレジストリのビューを開きます。</p>
+<p><strong>例：転送中のデータを盗聴から守るものは何か。</strong> <strong>Data in transit &amp; communications</strong>（転送中データと通信）を選び、次に <strong>Interception &amp; eavesdropping</strong>（傍受と盗聴）のバーを選びます。Encryption、STARTTLS、Secure file exchange などのセキュリティ行為が現れます。</p>
+<h3 id="a-pae-opened-from-the-registry">レジストリから開いたPAE</h3>
+<figure id="g23"><img src="guide_ja/g-23.jpg" alt="レジストリから開いたPAE（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 元のレジストリのビューに戻ります · (2) セキュリティドメインのPAEではなく、そのビューのPAEを順に進みます。</figcaption></figure>
+<h2 id="graph">グラフ</h2>
+<p>すべてのPAE、フレームワーク、要求事項、セキュリティドメイン、対象、脅威クラス、ATT&amp;CKの手法と緩和策がノードであり、グラフはそれらがどうつながるかを示します。NIST SP 800-171 Rev. 3 の項目は、NIST 800-53 を通じて既存のPAEに対応づけられており、分離はされていません。そのため、フレームワークのステートメントが <em>Decomposes into PAEs</em> と示すところで、800-171 の項目は <em>Confirms PAEs</em> と示します。価値は、それを名指しするPAEから取ったUSMのクラスのアイコンで描かれます。人間は台形、プロセスは三角形、資産は正方形、コード、データ、ハードウェアは帯のある正方形で、六角形はシステム全体にだけ使います。それ自体がセキュリティ要素である価値（S* 側）は、そのクラスの青いアイコンになります。対象はそのレベルのアイコンになるので、L1のシステムである Systems &amp; production environment は六角形のままです。</p>
+<p>関係のノード <strong>1.3 VAをコントロールする</strong>（金）と <strong>3.5 SAを管理する</strong>（青）は、コントロールのリンクを持つPAE（50と11）につながります。リンクされたPAEは、コントロールされる資産の対象にも <em>管理する対象</em> としてつながり、対象の側からは同じリンクが <em>管理者を経由して到達</em> と読めます。</p>
+<p>ファセット、つまりスコープ（Enterprise、Data、Identity …）と特性（Confidentiality、Integrity、Availability）は、カットされたグレーの宝石として描かれます。ファセットは石の1つの面であり、USMの要素ではなくPAEが持つタグなので、USMの色は付きません。脅威源は、リスクの概念の赤いひし形のままです。</p>
+<h3 id="node-page">ノードページ</h3>
+<figure id="g24"><img src="guide_ja/g-24.jpg" alt="グラフのノードページ（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 任意のノードを検索 · (2) 足跡：訪れたノード。戻る／進むが付きます · (3) 接続：このノードから別のノードへのルートを見つけます（下の「ルート」を参照） · (4) 開始点：概観、フレームワーク、セキュリティドメイン、USMのレベルとサイド、関係、対象、セキュリティ要素、脅威クラス、ATT&amp;CKの戦術、MITREの緩和策、ファセット · (5) ノード：その種類と名前、続いて内容（PAEなら4つの部分と関係）。</figcaption></figure>
+<p><strong>「開始点」の一覧（2026年11月29日・12月1日）。</strong> どの行も、その項目のUSMのアイコンで始まり、次に <strong>USMの色のID</strong>（対象やセキュリティ要素はそのID、脅威クラスは <em>TC-xx</em>、セキュリティドメインは <em>nn · XX</em>、緩和策は <em>Mnnnn</em>）、そしてインクの名前が続きます。セキュリティ要素である対象は、ここでも青い円になります。</p>
+<h3 id="find-or-ask-on-a-node">ノードの上で絞り込む、または質問する</h3>
+<figure id="g25"><img src="guide_ja/g-25.jpg" alt="フレームワークのノードでのグラフの絞り込み欄。答えと、絞り込まれたネットワーク（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 接続マップ / ネットワーク の隣の絞り込み・質問の欄：言葉を入れるとノードのリンクの中から探し（ドロップダウンに名前付きで一覧が出ます）、質問を入れると、ノードが届くPAEを対象に答えが出ます · (2) 答えのパネル。× で閉じます · (3) 接続マップは該当する行だけを示し、ネットワークは該当するノードや答えのノードをキャンバスに出して（PAEは要求事項を通じて：フレームワーク → 要求事項 → PAE）、残りを薄くします。</figcaption></figure>
+<p>ISO 27001 では、<em>how many security acts for backups</em> の答えは2（8.13 → RC-0012、RC-0007）、<em>what threats</em> の答えは167のPAEにわたる22クラスです。</p>
+<h3 id="connections-map">接続マップ</h3>
+<figure id="g26"><img src="guide_ja/g-26.jpg" alt="接続マップ（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) このPAEの表現モードのビューに戻ります · (2) 接続マップ または ネットワーク · (3) 接続の種類とその数（フレームワーク 3、要求事項 4…）。クリックするとそこへ移ります · (4) いまいるノード：名前の付いたカードで、USMの色の淡い色が付きます（対象は金、脅威は赤、セキュリティドメイン、フレームワーク、セキュリティ行為は青、保証はオレンジ、ファセットは白）。アイコンはページのタイトルの横にあるものと同じです · (5) 全画面。マップの下に、接続の種類ごとの完全な一覧があります。</figcaption></figure>
+<h3 id="network">ネットワーク</h3>
+<figure id="g27"><img src="guide_ja/g-27.jpg" alt="ネットワークのビュー（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 戻る、拡大／縮小、全体表示、リセット、↶ 最後に追加したものを取り除く、全画面 · (2) 中心のノード：ノードをクリックするとそのつながりが見え、ダブルクリック（またはE）で展開し、ドラッグで固定します · (3) カードが選択したノードを説明します。2026年12月2日から、最初の行にそのノードのUSMのアイコンが付き、下のつながっている項目にもそれぞれのアイコン（PAEには鎖）が付きます。名前はインクです · (4) 表示：ノードの種類のオン／オフを切り替えます。</figcaption></figure>
+<p><strong>↶ 最後に追加したものを取り除く。</strong> ネットワークへの追加（展開、<em>+ more</em> のノードでの12件追加、ダブルクリック、Eキー）はすべて、最後のものから順に、最大40ステップまで取り消せます。取り消すものがないとき、ボタンはグレーになります。<strong>リセット</strong> は中心のノードだけの状態に戻します。</p>
+<h3 id="att-amp-ck-coverage">ATT&amp;CKの網羅性</h3>
+<p><strong>開始点 › 概観</strong>、または脅威マップのリンクから開きます。</p>
+<figure id="g28"><img src="guide_ja/g-28.jpg" alt="ATT&amp;CK網羅性のマトリクス（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 対抗するPAEで、またはフレームワークの裏づけで色分け · (2) 名前または表 · (3) 色の凡例 · (4) 戦術と、その手法の数 · (5) 手法：クリックするとグラフで開きます · (6) そのサブ手法を開きます · (7) 全画面。</figcaption></figure>
+<h3 id="frameworks-security-domains-flow">フレームワーク → セキュリティドメインのフロー</h3>
+<figure id="g29"><img src="guide_ja/g-29.jpg" alt="フレームワークからセキュリティドメインへのフロー（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) ATT&amp;CK由来のPAEを含める · (2) 図または表 · (3) フレームワーク：クリックするとその帯が強調されます · (4) 帯：そのセキュリティドメインのPAEのうち、フレームワークが要求する数 · (5) グループ別の22のセキュリティドメイン。</figcaption></figure>
+<h3 id="comply-once">一度の対応で済ませる</h3>
+<p><strong>例：PCI DSS と ISO 27001 に準拠している場合、CIS v8 まであとどれくらいか。</strong> グラフの <strong>概要</strong> で <strong>一度の対応で済ませる · すでに満たしている範囲</strong> を開き、<strong>PCI DSS</strong> と <strong>ISO 27001</strong> をクリックしてから、<strong>CIS v8</strong> の行をクリックします。</p>
+<figure id="g30"><img src="guide_ja/g-30.jpg" alt="「一度の対応で済ませる」の概要（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) すでに準拠しているフレームワーク：クリックで追加・解除します。数字はそのフレームワークが求める原則的PAEの数です · (2) 選んだフレームワークの数と、それらが求めるPAEの数（重複なし） · (3) 他のフレームワークごとに1行：そのPAEのうち、準拠済みのフレームワークがすでに求めている割合と、新規の数。行はその割合の順に並びます · (4) 新規、または対応済み · (5) セキュリティドメイン別のPAE：クリックすると開きます。</figcaption></figure>
+<p>複数のフレームワークが求める原則的PAEは、一度実施すれば、それぞれのフレームワークに対して有効です。この概要は原則的PAE単位で数えます。準拠済みのフレームワークも求めているPAEを対応済みと数えます。これは、フレームワークに準拠していれば、それが求めるPAEがすべて実施されているという前提です。ATT&amp;CKは脅威のライブラリであってフレームワークではないため、含めません。選択はこのマシンに記憶されます。<strong>テキストとしてコピー</strong> と <strong>ワークベンチに投稿</strong> で数値を持ち出せます。<strong>選択を解除</strong> でやり直します。</p>
+<h3 id="auditor-request-list">監査人の要求一覧</h3>
+<p><strong>例：ISO 27001 の監査人は何を求めるか。</strong> グラフの <strong>概要</strong> で <strong>監査人の要求一覧 · 求められるもの</strong> を開き、<strong>ISO 27001</strong> をクリックします。</p>
+<figure id="g31"><img src="guide_ja/g-31.jpg" alt="監査人の要求一覧（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) この一覧の位置づけ：監査人が求めるものを、レジストリのみから示します。貴組織の証跡は含まれず、何かが実施済みであることを示すものでもありません · (2) フレームワーク：一度に1つ · (3) そのステートメント、原則的PAE、要求行の数 · (4) スプレッドシートをダウンロード、印刷、新規のみ · (5) フレームワークのステートメント：番号をクリックすると開きます · (6) ステートメントの分離先のPAEごとに1行：PAEとそのセキュリティ行為、セキュリティ要素、検証、想定される証跡 · (7) 緑のチェック：「一度の対応で済ませる」で選んだフレームワークがすでにこのPAEを求めています。</figcaption></figure>
+<p>複数のステートメントや複数のフレームワークに現れる同じPAEは同じ行為であり、その証跡は一度だけ作成します。ページには一度に25件のステートメントが表示されます。<strong>スプレッドシートをダウンロード</strong> は、表計算ソフトで開けるCSVファイルを保存します。フレームワークの全ステートメントが、PAEごとに1行、英語で入ります。<strong>印刷</strong> は全ステートメントを印刷用に並べます。<strong>新規のみ</strong> はチェックの付いた行を隠します。チェックは「<strong>一度の対応で済ませる</strong>」でフレームワークを選ぶと表示されます。</p>
+<h3 id="route">ルート</h3>
+<p><strong>例：あるPAEはランサムウェアとどうつながるか。</strong> VM-0010 を開いた状態で、<strong>接続</strong> に <em>Ransomware</em> と入力し、<strong>マルウェアとランサムウェア</strong> を選びます。</p>
+<figure id="g32"><img src="guide_ja/g-32.jpg" alt="ルート（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) もう一方の端を入力し、選びます · (2) 最大3つのルートがレーンとして並んで描かれます。レーンをクリックしてたどります · (3) 戻る、またはどちらかの端を開く · (4) 選んだルートをステップごとに。各ステップの間のリンクが付きます · (5) クリックしたステップの全体。</figcaption></figure>
+<h2 id="build">ビルド</h2>
+<p>キャンバスの上でPAEを組み立てます。アイコンは、原則的な関係の表が認めるときにだけつながり、認めないときはキャンバスがその理由を示します。同じキャンバスと同じ道具で、ワークベンチのチームのプロジェクト（<em>プロジェクト：作業時間</em>）と、ゲームのチームのキャンバスを描きます。</p>
+<h3 id="compose">コンポーズ</h3>
+<figure id="g33"><img src="guide_ja/g-33.jpg" alt="ビルドモード（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) コンテキストの一覧の下にある、レベル別のアイコン。各グループの見出しはUSMの色で、グループを閉じたり開いたりするボタンです。アイコンをキャンバスにドラッグするか、クリックします · (2) チェックのピル：モデルの状態を示し、サイド列のチェックのビューに切り替えます。その隣に課題のピル（<em>課題</em> を参照） · (3) ツールバー。左から独立した行に：例…（キャンバスが空の間は例のドロップダウン、その後は選択画面を開く控えめなリンク）、テキストとしてコピー、ワークベンチに投稿、キャンバスをクリア（2回クリック） · (4) 例の名前と、それが示すもの（✕ で隠します）。組み立てている間、リンクについてのメッセージは操作の横のトーストに出ます · (5) キャンバス。右上に、スペースを作る、スペースを詰める、すべてを表示、ズーム、⤢ 拡大があります · (6) サイド列：描いたものの読み上げ。ピルを押しているときはチェック。</figcaption></figure>
+<p><strong>不要なグループを閉じる（2026年11月10日）。</strong> アイコン一覧の各グループの見出し（Level 1 · System、Security Policy · by level、Value · people, process, asset、Security · people, process, asset、Level 3 · components、Threats、Assurance）は、山形の印の付いたボタンです。クリックするとグループが閉じ（見出しはアイコンの数とともに残ります）、もう一度クリックすると開きます。ナビゲーターはこの選択を、ビルドでもプロジェクトでも、このブラウザーに記憶します。</p>
+<p><strong>アイコン。</strong> すべてのアイコンは、USMアイコンリファレンス（2026年12月1日のカード。アイコンの体系は10月26日のもの）のとおりに描かれます。11月9日から、<strong>種類のコードは単純な形の中に書かれます</strong>（DS、SS、TV、SPo、AP、VPe、SPe、VPr、VA、SPr、SA）。金の上では濃い色、赤、青、オレンジの上では白、中空の青い形の中では青です（暗い背景では、中空の形は背景がそのまま見え、コードは白になります）。名前は形のすぐ下に置かれます。分離されたアイコン（VPr.1、VPr.1.1、SPr.1、SPo.1、SPo.1.1、深いレベルの脅威ベクトル）、役割の文字を持つアイコン（運用者 O、管理者 C、検証者 V、報告者 R）、コンポーネントの帯（VC VD VH、SC SD SH）は、形がすでに印を持っているので、コードを形の下に置いたままにします。3つの <strong>コンポーネント脅威</strong> CTV · DTV · HTV も同じです。2026年12月1日から、これらはエクスプロイトのアイコン（内側のひし形を囲む赤いひし形）の内側のひし形を3分の1だけ塗った形で描かれます。左がコード、中央がデータ、右がハードウェアです。サブプロセスは、輪郭だけの三角形の中央に小さな塗りつぶしの三角形を置いたもの（VPr.1、SPr.1）、サブサブプロセスは、その間にもう1つ輪郭の三角形を加えたもの（VPr.1.1、SPr.1.1）です。</p>
+<p>人間のアイコンはサイドごとに1つ、<strong>VPe</strong> と <strong>SPe</strong> で、どのレベルでも同じです（2026年10月26日の裁定：人間は分離しません）。運用者と管理者は人間が行うことなので、キャンバスは、人間を置いた場所から関係を描きます。プロセスの上に置けば、それを<strong>運用</strong>します（1.2、セキュリティ側では3.4）。資産、またはL3でそのコード、データ、ハードウェアの上に置けば、それを<strong>コントロール</strong>します（1.3、または3.5）。それ以前に保存された、運用者や管理者のアイコンを持つキャンバスは、その場所に人間を置いた形で開きます。 <strong>人間は運用するかコントロールするかのどちらかで、両方ではありません</strong>（2026年11月28日の裁定）。プロセスを運用する人間は、資産やコンポーネントへのリンクを拒否され、コントロールする人間は、プロセスへのリンクを拒否されます。理由はメッセージに出ます。共有は自由です。1人が複数のプロセスを運用でき、1人が複数のコンポーネントをコントロールでき、1つのコンポーネントを複数の人間がコントロールでき（職務の分離）、1つの資産が複数のプロセスを支えられます。</p>
+<h3 id="choosing-a-name">名前を選ぶ</h3>
+<p><strong>コンテキストを選んだ状態では</strong>（2026年10月27日）、パレットの各アイコンにその業種の名前が付き、横の数をクリックすると選択肢のポップアップが開きます。選択肢はどれも同じアイコンで描かれます。最初に、その業種がその種類の要素に与える名前、次に、その業種のフレームワークを通じてレジストリのPAEが与える名前です（後者を追加するとそのPAEも一緒に付いてくるので、その後に示される脅威とセキュリティはそれに従います）。入力すると絞り込めます。タイルをクリックするとキャンバスに追加され、ドラッグしても追加できます。Esc または ✕ でポップアップを閉じます。ポップアップは、全画面のキャンバスを含め、すべてのパネルの上に開きます。</p>
+<p><strong>自分で名前を付ける（2026年11月5日）。</strong> どのポップアップでも最初の行は <strong>＋ 自分で名前を付ける</strong> です。何も入力していないときは、名前のないアイコンを追加し、インスペクターの名前欄にカーソルを置きます。絞り込み欄に名前を入力しているときは、<em>＋ Add &quot;Tank farm telemetry&quot; as your own name · not in the industry or the registry · it will be checked as your own assertion</em> と表示されます。絞り込み欄でEnterを押すと、最初に該当する名前が選ばれ、該当するものがなければ、入力した名前が自分の名前として追加されます。示される名前は提案であって制限ではありません。チームが何と名付け、どうつなぐかは、そのチームが説明すべきことであり、（後述の）根拠の印は、レジストリがそれをどう見るかを示します。</p>
+<p><strong>それぞれ1つずつ（2026年11月7日）。</strong> パレットは各アイコンについて、その業種の <em>まだ使われていない次の</em> 名前を示し（<em>VPr · Merchant payout · Value Process · 1 on the canvas</em>）、すべての名前が使われると <em>all the industry's names</em> と示します。ポップアップでは、すでにキャンバスにある名前はグレーになり、<em>キャンバス上</em> と記されます。クリックするとそのアイコンが選択されます。同じ種類と名前の2つ目のアイコンを追加しようとすると、代わりに既存のものが選択され、トーストが出ます。同一のプロセスが2つあっても意味がないからです。</p>
+<figure id="g34"><img src="guide_ja/g-34.jpg" alt="アイコンの背後にある選択肢。自分で名前を付ける行と絞り込み欄（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) アイコンの横の数：クリックすると選択肢が開きます · (2) 最初に ＋ 自分で名前を付ける · (3) この業種で：選び抜かれた名前。すでにキャンバスにある名前はグレー · (4) レジストリから：PAEから取り出した実例。その業種に関わるフレームワークに絞られ、それぞれにPAEのIDが付きます · (5) 入力して一覧を絞ります。行をキャンバスにドラッグするかクリックすると、アイコンは名前の付いた状態で置かれ、一覧は閉じます。</figcaption></figure>
+<h3 id="placing-and-linking">置くことと、つなぐこと</h3>
+<p>パレットのアイコンをクリックすると、アイコンはキャンバスの<strong>作業している場所</strong>に置かれます（2026年11月10日）。選択中のアイコンが見えていればその隣（右。余地がなければ下か左）に、そうでなければ、どのズームでも、キャンバスの見えている部分の中央に置かれます。場所がふさがっていれば横にずれ、選択された状態で現れ、端の近くに置かれた場合はビューがそこへスクロールします。何にもつながっていません。パレットからキャンバスにアイコンをドラッグすると、離した場所に置かれます。どちらの場合も、アイコンを別のアイコンの隣にドラッグすると、原則的な関係の表がリンクを認めるところではリンクが作られ、認めないところでは、メッセージがその理由を示します。<strong>別の有効なアイコンの隣に置くと、リンクが追加され、ほかのリンクは保たれます</strong>（2026年11月2日の裁定）。1つのセキュリティプロセスを2つ目の対象の横に置けば、両方のセキュリティを確保します。1つのIDとアクセスのシステムが、つながっているものすべてを保護するのと同じです。リンクがなくなるのは、矢印を削除したとき、元に戻したとき、または置いた直後のメッセージの <em>X とのリンクを解除</em> を使ったときだけです。アイコンを何もない場所へドラッグしても、リンクは残ります。矢印をクリックすると、別の有効な関係に切り替えたり、削除したりできます。アイコンの下の名前は常に全体が表示され、短い行に折り返され、矢印はそれを避けて止まります。</p>
+<p><strong>動かさずにつなぐ（2026年11月7日）。</strong> つなぐ方法がさらに2つあり、どちらも、置くときと同じ表に従います。選択中のアイコンの左上に小さな<strong>矢印のハンドル</strong>が出ます。それをキャンバス上の任意のアイコンの上にドラッグすると、破線が付いてきて、ポインターの下のアイコンに輪が付きます。離すと、有効な関係が描かれ、名前が付きます（有効なものが複数 → 最初のものが描かれ、矢印のパネルで切り替えられます。1つもない → 理由のメッセージと赤い点滅。すでにつながっている → その矢印が選択されます）。あるいは、アイコンのパネルの <strong>キャンバス上の別のアイコンにリンク</strong> が、ほかのアイコンを一覧にします（つながっているものには印が付きます）。1つ選ぶと、有効な関係が、適用するためのチップとして示されます。</p>
+<figure id="g35"><img src="guide_ja/g-35.jpg" alt="選択中のアイコンから別のアイコンへドラッグした矢印のハンドル（番号付き）" loading="lazy" width="1530" height="1200"><figcaption>(1) 選択中のアイコン。左上に矢印のハンドル、右上に × · (2) ポインターに付いてくる破線 · (3) ポインターの下のアイコン。輪が付いています。離すとつながります。</figcaption></figure>
+<p><strong>削除。</strong> 選択中のアイコンの右上、矢印のハンドルの横に <strong>×</strong> のハンドルが出ます。テキスト欄にフォーカスがないときは、DeleteキーまたはBackspaceキーでも同じことができます。アイコンは矢印とともに消え、元に戻すと復活します。</p>
+<p><strong>レベルを変える。</strong> プロセス、ポリシー、脅威ベクトルのパネルには <strong>レベル</strong> の行（VPr · VPr.1 · VPr.1.1）があります。切り替えると、名前と位置は保たれ、すべての矢印が表と照らして再確認され、認められなくなったものは外され、その名前がトーストに示されます。こうして、サブプロセスをその場でサブサブプロセスにできます。</p>
+<p><strong>すべての矢印に根拠（2026年11月5日）。</strong> 矢印が認められるかどうかはUSMの表が決め、誰かがそれを述べているかどうかはレジストリが示します。各アイコンはレジストリの用語として読み取られます。選んだ元のPAEから、そうでなければ、PAEがそのとおりに名指ししているときはその名前から、それもなければ（対象に限り）名前の言葉から読み取ります。そして、ステートメントの矢印（2.1と2.2、3.1と3.2、3.6と3.7、3.8.x、3.9.x、4.1と4.2）のそれぞれについて、レンズのPAEの中からその組み合わせを探します。読み方は4つです。<strong>明示</strong>（n件のPAEが両端を名指ししている）、<strong>クラス単位で明示</strong>（その脅威クラス × 対象クラスについてn件のPAEがあるが、この2つを名指しするものはない）、<strong>USM上は有効、レジストリにない</strong>（認められるが、誰も述べていない：あなた自身の表明）、<strong>確認できない</strong>（一方の端がレジストリの名前ではない。▾ の一覧から選ぶとPAEが付いてきます）。構造の矢印（1.x、⊂ ⊃、3.3–3.5）には印は付きません。読み方は、矢印にポインターを置いたときのツールチップ、矢印のパネルの <strong>証跡</strong>（最大6件のPAE。それぞれページが開きます）、<em>あなたのPAE（順に読む）</em>、そしてチェックの要約行（<em>根拠 · 4 件のステートメント：レジストリに明示 2 · USM上は有効のみ 1 · 確認不可 1</em>）に出ます。キャンバスには描かれないので、キャンバスはすっきりしたままです。拒否されるものはありません。組み込みの33の例はレジストリのPAEを持っているので、その主な筋は、矢印ごとに <em>レジストリ · 1</em> と読めます。</p>
+<figure id="g36"><img src="guide_ja/g-36.jpg" alt="選択した矢印と、パネルに示されたその根拠（番号付き）" loading="lazy" width="1600" height="1000"><figcaption>(1) キャンバスで選択した矢印 · (2) 関係と、切り替えられるほかの有効な関係 · (3) 証跡：この組み合わせについてのレジストリの読み方と、それを述べているPAE · (4) 矢印を削除。</figcaption></figure>
+<h3 id="moving-icons">アイコンを動かす</h3>
+<p>アイコンをドラッグして動かすと、矢印が付いてきます。<strong>Ctrl+ドラッグ</strong>（Macでは ⌘）は、アイコンを、それにつながるすべてのものと一緒に、1つのまとまりとして動かします。価値資産をドラッグすれば、つながっている6つのアイコンが一緒に動き、その間の矢印は形を保ちます。<strong>Ctrl+Shift+ドラッグ</strong> は、つながっているグループ全体を動かします。PAE全体を横にずらすときの方法です。グループでの移動では、リンクは一切変わりません。<strong>何もないキャンバスをドラッグすると、キャンバスが動きます。</strong> 何もないキャンバスをクリックするだけなら、選択と強調が解除されます。</p>
+<p><strong>選択解除。</strong> 何かが選択されているときはいつでも、キャンバスのボタンの左に <strong>✕ 選択を解除</strong> ボタン（セットのときは数が付きます）が現れます。<strong>Esc</strong> でも、単一の選択でもセットでも、同じことができます。</p>
+<h3 id="undo">元に戻す</h3>
+<p><strong>↶ 元に戻す</strong> と <strong>↷ やり直す</strong> はヘッダーにあります。Ctrl+Z と Ctrl+Y でも同じです。キャンバスへのすべての変更が1ステップです。アイコンの追加、移動、命名、リンク、削除、グループでの移動、スペースを作る、スペースを詰める、レベルの切り替え、例の読み込みなどで、最大60ステップです。元に戻すものがないとき、ボタンはグレーになります。各キャンバス（コンポーズ、プロジェクト、チームのキャンバス）はそれぞれの履歴を持ちます。凍結したモデルは元に戻せません。</p>
+<h3 id="room-to-grow">広げる余地</h3>
+<p>1日目の価値モデルは、脅威、セキュリティ、保証が加わる前から混み合っています。キャンバス右上の道具が余地を作ります。</p>
+<ul>
+<li><strong>余白を広げる</strong> は、配置を中心から3分の1だけ外側に広げます。すべてのアイコンは位置関係と隣り合いを保ち、間隔だけが広がるので、脅威やセキュリティ行為を、関係するもののすぐ隣に置けます。もう一度押すとさらに広がり、元に戻すこともできます。</li>
+<li><strong>間隔を詰める</strong> はその逆です：アイコンを中心に向かって互いに近づけ、触れ合う前に止まります。元に戻すで取り消せます。</li>
+<li><strong>ズーム</strong>：− と + は4分の1ずつ、40 % から 300 % まで変わります。パーセントをクリックすると 100 % になります。ボタンは<strong>選択しているものを中心に</strong>ズームします。選択中のアイコン、選択中の矢印の中央、セットの中心です。そのため、選択したものは見えたままです。何も選択していないときは、ビューの中央が中心です。<strong>Ctrl + マウスホイール</strong> はポインターの位置を中心にズームするので、1つのアイコンにまっすぐ寄り、その隣に脅威を置き、また引くことができます。ズームは表示の設定です。凍結したモデルでも使え、ナビゲーターはキャンバスごとに、スクロール位置とともに記憶します。</li>
+<li><strong>全体を表示</strong> は、キャンバス全体とすべてのアイコンが見える範囲に収まるようにビューを縮尺します。その縮尺のまま組み立てを続けられます。<strong>余白を詰める</strong> は、キャンバスを動かした後や、キャンバスが広がった後に、ビューをアイコンのところに戻します。</li>
+<li><strong>ドラッグしたアイコンの下でキャンバスが広がります。</strong> どの端でも、端から数単位以内までドラッグすると、キャンバスはその方向に少しずつ、4方向すべてに広がります。端にある4つの <strong>＋</strong> の矢印で、手動でも余地を足せます。</li>
+<li><strong>⤢ 拡大</strong> は、ウィンドウをキャンバスで埋め、アイコンを左に置きます。Esc で戻ります。</li>
+</ul>
+<figure id="g37"><img src="guide_ja/g-37.jpg" alt="キャンバスの道具：スペースを作る、スペースを詰める、すべてを表示、ズーム（番号付き）" loading="lazy" width="1530" height="1290"><figcaption>(1) 余白を広げる · (2) 間隔を詰める。キャンバスに詰める余地があるときは 余白を詰める も並びます · (3) 全体を表示。オンのときは 実寸に戻す · (4) ズーム：−、パーセント（クリックで 100 %）、+ · (5) ⤢ 拡大 · (6) 端の ＋ で、そこに余地を足します。</figcaption></figure>
+<h3 id="the-inspector">インスペクター</h3>
+<p>アイコンをクリックすると、サイド列に <strong>選択中</strong> が開きます。アイコン、<strong>あなたのシナリオでの名前</strong>とその下の業種の代替名、<strong>あなたの説明</strong>（<em>あなた自身の言葉で：あなたのシナリオでこれが何であり、なぜ重要か</em>。プロジェクトとともに保存され、アイコンの横に ❝ の印として示され、読み上げの <em>私たちの言葉で</em> に一覧されます）、アイコンにレベルがある場合は <strong>レベル</strong> の行、<strong>キャンバス上の別のアイコンにリンク</strong>、そして <strong>この要素について</strong>（後述）です。名前の下の <strong>VPr を N 個すべて選択</strong>（VPr のところは、そのアイコンの種類です）は、同じ種類のすべてのアイコンをセットとして選び、<strong>リンクされたものを選択 · N</strong> は、その隣のアイコンを選びます（<em>まとめて作業する：セットのパネル</em> を参照）。矢印をクリックすると、列には、関係、ほかの有効な関係、その根拠、矢印の削除が示されます。何も選択していなければ何も示されず、列は読み上げになります。</p>
+<p><strong>キーとなる言葉にUSMの色。</strong> 選択のパネルは、ツールのほかの部分と同じルールに従います。選択した矢印は <em>1.1 Enable · VA (Wallet ledger) → VPr.1 (Move digital asset)</em> と読めます。関係の番号とその動詞は番号の色（1.x 金、2.x 赤、3.x 青、4.x オレンジ）、各種類のコードはそれぞれの色、括弧内の名前と矢印はインクです。選択したアイコンは、コードが色付き、要素名がインクで示されます（<em>TV Threat Vector</em>）。</p>
+<figure id="g38"><img src="guide_ja/g-38.jpg" alt="選択したアイコンのインスペクター（番号付き）" loading="lazy" width="1600" height="1000"><figcaption>(1) キャンバスで選択したアイコン。名前の欄と業種の代替名 · (2) あなたの説明 · (3) レベル · (4) 別のアイコンにつなぐ · (5) この要素について。USM 1の言葉で：その要素が何か、そのレベルとサイド。「USM 1で読む」は、論文をその節で開きます · (6) つなげられるもの：この種類のアイコンが取り得るすべての関係。原則的な表から、番号別に、→ と ← の相手とともに · (7) レジストリの中で：この実例をそのとおりに名指しする原則的なPAE。各IDからグラフが開きます。</figcaption></figure>
+<h3 id="the-side-column-readout-or-check">サイド列：読み上げ、またはチェック</h3>
+<p>キャンバスの右の列は、2つのビューのどちらか一方であり、混ざることはありません。既定は<strong>読み上げ</strong>です。何かが選択されている間は <em>選択中</em>、次に <strong>キャンバス上の要素</strong>（キャンバス上にあるすべての要素の種類を、1行に1つ、数、コード、名前とともに、価値 · 脅威 · セキュリティ · 保証の下に小計付きでまとめたもの。サブプロセス（VPr.1）とサブサブプロセス（VPr.1.1）はそれぞれの行を持ち、行をクリックするとその種類のすべてがセットとして選ばれます）、次に <strong>価値モデルの構造</strong>（DS → 価値プロセス → サブプロセスのツリーだけを持ち、各行が、誰が運用し、何が支え、誰が資産をコントロールするかを示し、欠けているところをその場で示します：<em>no Value Asset enables it yet</em>、<em>デジタルシステムに構成されていない</em>、<em>✗ サブプロセスが1つだけ</em>、<em>✗ 親が 2 つ</em>）、次に <strong>あなたのPAE（順に読む）</strong>（すべての矢印を原則的な順序で：最初に ⊂ ⊃、次に 1.1 … 4.2。その下に <em>私たちの言葉で</em>）、そして関係の凡例です。読み上げでは、種類のコード（VPr、VA、TV、SPo…）と関係の番号だけがUSMの色を持ち、括弧内の名前と動詞は普通のインクです。<strong>キャンバスで何かを選択すると、読み上げが応えます。</strong> アイコンを選ぶと、構造の中のその行と、それが関わるすべての読みの行に印が付きます。矢印を選ぶと、その読みの行と、両端を含む構造の行に印が付きます。印の付いた最初の行が見える位置にスクロールします。</p>
+<p>見出しの行の<strong>チェックのピル</strong>（<em>チェック · 未完了 4</em>、または緑の <em>✓ チェック · エンドツーエンドの PAE</em>）は、列を<strong>チェックのビュー</strong>に切り替えます。チェックだけが表示されます。見出しの <em>読み出しに戻る</em>、またはピルをもう一度押すと戻ります。プロジェクトでは、ピルはその日の色で <em>チェック · 1日目 · 8 項目中 3</em> と表示されます（<em>プロジェクト：作業時間</em> を参照）。</p>
+<figure id="g39"><img src="guide_ja/g-39.jpg" alt="選択したアイコンが構造と読みの中で示された読み上げ（番号付き）" loading="lazy" width="1530" height="1725"><figcaption>(1) キャンバスで選択したアイコン · (2) キャンバス上の要素：各行は、その種類をすべて選択するボタンです · (3) 構造の中のその行。印が付いています · (4) あなたのPAE（順に読む）：それが関わる行に印が付きます。コードと関係の番号は色付き、名前はインク。</figcaption></figure>
+<h3 id="check">チェック</h3>
+<p>チェックのビューで、特定のアイコンに関わる行はすべてクリックできます。そのアイコンに破線の輪が付き、キャンバスの残りは薄くなり、ビューはその最初のものへスクロールし、行に印が付きます。<em>VA (Customer Database) が VPr.1 (Customer Profile) を支えていますが、それは分離されています：最下層のサブプロセスにリンクしてください</em> は両方を、<em>… は何にもリンクされていません</em> はそのアイコンを、<em>A threat threatens a target</em> は脅威ベクトルを、プロジェクトの日ごとの行は、まだ満たしていないアイコンを正確に指します。行をもう一度クリックするか、キャンバスをクリックすると解除されます。上部の判定は、対象、脅威、セキュリティ、保証がすべてつながるまでは <em>まだエンドツーエンドのPAEではありません</em>、その後は <em>✓ エンドツーエンドのPAE</em> と表示されます。</p>
+<figure id="g40"><img src="guide_ja/g-40.jpg" alt="満たされていない行をクリックし、そのアイコンにキャンバスで輪が付いたチェックのビュー（番号付き）" loading="lazy" width="1600" height="1000"><figcaption>(1) クリックした行。パネルで印が付いています · (2) それに関わるアイコン。輪が付き、残りは薄くなります · (3) 完了した ✓ の行は緑、未了の ✗ の行は印が赤。</figcaption></figure>
+<h3 id="issues-where-the-value-model-breaks-a-rule">課題：価値モデルがルールに反している場所</h3>
+<p>チェックのビューはモデルがどこまで進んだかを示し、<strong>課題</strong>は、どこが誤っていて何をすべきかを示します。見出しの行の2つ目のピルは <strong>✗ 課題 · n</strong>、課題がなければ <strong>✓ 課題 · 0</strong> と表示されます。押すと、課題のあるすべての場所がキャンバス上で輪と ✗ で示され、<strong>左のパネル</strong> が、アイコン一覧の <strong>アイコン</strong> タブの横にある <strong>課題</strong> タブで一覧を表示します。このピルは、ビルドのキャンバスとプロジェクトにあり、トレーニングのチームのキャンバスにはありません。</p>
+<p>確認するルールは、価値モデルのルールです。</p>
+<table>
+<thead>
+<tr>
+<th>ルール</th>
+<th>指摘されるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2つ以上</strong></td>
+<td>1つの価値プロセスだけで構成されたデジタルシステム。サブプロセスがちょうど1つのプロセス。子が1つだけなら、親と同じです。</td>
+</tr>
+<tr>
+<td><strong>親は1つ</strong></td>
+<td>複数の親から分離されたサブプロセス。</td>
+</tr>
+<tr>
+<td><strong>デジタルシステムに属する</strong></td>
+<td>デジタルシステムの中に構成されていない価値プロセス。プロジェクトでは、2026年12月4日から：キャンバスにデジタルシステムがないときは最上位の価値プロセスのすべて、そして2つ目のデジタルシステム（価値モデルのデジタルシステムは根に1つだけです。外部のデジタルシステムは数えません）。</td>
+</tr>
+<tr>
+<td><strong>価値資産が支える（1.1）</strong></td>
+<td>支える価値資産のない最下層のプロセス。</td>
+</tr>
+<tr>
+<td><strong>人が運用する（1.2）</strong></td>
+<td>運用する人間のいない最下層のプロセス。</td>
+</tr>
+<tr>
+<td><strong>3つのコンポーネント</strong></td>
+<td>コンポーネントの一部を持つが、価値コード1つ、価値データ1つ、価値ハードウェア1つがちょうど揃っていない価値資産。プロジェクトでは、2026年12月4日から：コンポーネントが1つもない価値資産も。</td>
+</tr>
+<tr>
+<td><strong>人がコントロールする（1.3）</strong></td>
+<td>コントロールする人間のいないコンポーネント（コード、データ、ハードウェア）。コンポーネントを持つ資産にリンクされた人間。資産を分けずに描ける自由なビルドでは：コンポーネントがなく、コントロールする人間もいない価値資産も。プロジェクトでは、コントロールはコンポーネントでだけ見ます。</td>
+</tr>
+<tr>
+<td><strong>運用者かコントローラー</strong></td>
+<td>プロセスの運用と資産のコントロールの両方をしている人間。</td>
+</tr>
+<tr>
+<td><strong>第三者は外部のデジタルシステムとして</strong></td>
+<td>第三者（ベンダー、サプライヤー、パートナー、外部委託、外部）の名前が付いた資産やコンポーネント：外部のデジタルシステムにします。組織の中に責任を持つ人間がいない外部のデジタルシステムは <em>人がコントロールする</em> に、どのプロセスも支えていないものは <em>価値資産が支える</em> に載ります。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>プロジェクトと自由なビルド（2026年12月4日）。</strong> プロジェクト（ワークベンチ › 作業時間）では、一覧は1日目のチェックのルールを当てはめるので、描いたものについて両者は同じことを言います。コンポーネントのない資産、デジタルシステムのないキャンバス、2つ目のデジタルシステムは、それぞれルールと対処とともに一覧に載ります。価値プロセスがキャンバスにないうちは、まだ確認するものがありません。一覧には <em>まだ確認するものがありません：デジタルシステムと価値プロセスを配置してください。</em> と表示され、タブとボタンは印のない <strong>課題 · 0</strong> になります。緑のチェックは、プロセスが描かれ、ルール違反がなくなったときに付きます。自由なビルド（ビルドのメニュー）では、資産を分けないまま、デジタルシステムなし、あるいは2つで描くこともできます。そこでは、これらは一覧に載りません。</p>
+<p><strong>分離は義務ではありません</strong>（2026年11月10日の裁定）。価値プロセスは、その人間と資産を名指しできるところで止めてかまいません。そのとき、深さにかかわらず、それは <em>最下層のプロセス</em> であり、資産（1.1）と運用者（1.2）を取ります。あるサブプロセスをさらに分離し、その兄弟は止めたままにすることもできます。「2つ以上」のルールは、<em>分離された</em> プロセスにだけ適用されます。<strong>人間と資産は最下層のプロセスにだけ付きます</strong>（2026年11月25日の裁定）：プロセスを分離した後は、人間（1.2）も資産（1.1）もそのプロセスにリンクできません。リンクは拒否され、最下層のサブプロセスにリンクするようメッセージが出ます。すでにプロジェクトにあるそのような矢印は削除されません：チェックと問題点に、<em>最下層のサブプロセスに移す</em> と <em>矢印だけを削除</em> の2つのボタンとともに表示されます。セキュリティ側（3.3、3.4）でも同じです。 <strong>すべての資産に3つのコンポーネントがあります</strong>（2026年11月28日の裁定）：プロジェクトとレースでは、各価値資産を価値コード1つ、価値データ1つ、価値ハードウェア1つに分離し、コントロール（1.3）は資産ではなく、その3つのそれぞれに置きます。セキュリティ資産（3.5）でも同じです。自由なビルドでは、レベル1やレベル2の図のために、資産を分離せずに描くこともできます。</p>
+<p><strong>各課題には、説明、推奨される対応、そして対応そのものがあります。</strong> 各グループは、そのルールを1文で示します。課題の行をクリックすると、ビューがそこへ移り、行の下の <strong>対処：</strong> の段落が、何をすべきかを、その場での修正手段とともに示します。</p>
+<ul>
+<li><strong>資産、運用者、管理者、またはデジタルシステムがない</strong> — つなげられるものの一覧。すでにキャンバスにある価値資産または人間（複数あるときは、最も可能性の高いものに <em>suggested</em> と付きます：兄弟プロセスの資産、同じ資産の別のコンポーネントをすでにコントロールしている人間。もう一方の役割の人間は一覧に出ません）、または <strong>＋ 新しい価値資産</strong> / <strong>＋ 新しい人</strong>。1つ選ぶとリンクが描かれます。新しいアイコンはプロセスの横に現れ、カーソルがその名前に置かれます。</li>
+<li><strong>子が1つだけ</strong> — <strong>＋ 2つ目の … を追加</strong> は同じ親の下に兄弟を置きます。<strong>階層を取り除く · VPr を残す</strong> は子を取り除き、その資産と人間を親に移します。親が最下層のプロセスになります。</li>
+<li><strong>親が2つ</strong> — 親ごとに1つのボタン <strong>VPr (name) の下に残す</strong> が、もう一方の <em>分離</em> の矢印を取り除きます。</li>
+<li><strong>運用とコントロールの両方をしている人間</strong> — <strong>運用者として残す · 新しい人がコントロールする</strong>、または <strong>コントローラーとして残す · 新しい人が運用する</strong>：新しい人間のアイコンが、もう一方の種類の矢印を引き継ぎます。あとで名前を付けます。</li>
+<li><strong>コンポーネントのない資産</strong>（プロジェクト） — <strong>＋ 価値コードを追加</strong>、<strong>＋ 価値データを追加</strong>、<strong>＋ 価値ハードウェアを追加</strong>：それぞれがコンポーネントを資産の下に置いてリンクします。次に、それぞれをコントロールする人間（1.3）が必要です。資産そのものにリンクされていた人間は、続いて一覧に載り、<strong>コントロールをコンポーネントへ移す</strong> か <strong>矢印だけを削除</strong> を選べます。</li>
+<li><strong>デジタルシステムがない</strong>（プロジェクト） — 最上位の価値プロセスがすべて一覧に載ります。<strong>＋ デジタルシステムを追加</strong> は、それらの根にデジタルシステムを1つ置き、それぞれをその中に構成します。横1列に並んでいればその上に、縦1列に並んでいればその左に置き、キャンバスの端にあるときは、先にその側にキャンバスを広げます。追加したデジタルシステムは選択された状態になり、カーソルは名前の欄に入ります。</li>
+<li><strong>2つ目のデジタルシステム</strong>（プロジェクト） — 根は、最も多くの価値プロセスが構成されているデジタルシステムです。もう一方には、<strong>その価値プロセス n 個を DS · 名前 に移す</strong>、続いて <strong>このデジタルシステムを削除</strong> が出ます。組織の外の提供者である場合は、代わりにそれを選択し、<strong>外部 · 第三者</strong> にチェックを入れます。</li>
+</ul>
+<p>どの修正も、元に戻すの1ステップであり、メッセージが残りの課題の数を示します。<strong>次の課題 →</strong> で順にたどれます。ルールごとのチップで、一覧とキャンバスの印をそのルールに絞れます。</p>
+<p><strong>相互依存は資産を通します</strong>（2026年11月10日の裁定）。サブプロセスの親は1つです。2つのプロセスが同じものに依存するとき、両方を1つのサブプロセスに分離してはいけません。親は1つにし、もう一方のプロセス自身の最下層のプロセスを、<strong>同じ価値資産が支える（1.1）</strong> ようにします。共有は資産と人間が担います。そうすれば、共有された資産への脅威が、両方のプロセスに届くことが目に見えます。2本目の <em>分離</em> の矢印がサブプロセスに届いた瞬間、メッセージが12秒間そのことを伝えます。リンクは拒否されずに作られ、親を1つにするまで課題は一覧に残ります。</p>
+<figure id="g41"><img src="guide_ja/g-41.jpg" alt="1つの課題を開き、推奨される対応を表示した課題の節（番号付き）" loading="lazy" width="1600" height="1222"><figcaption>(1) 数の付いた課題のピル · (2) 課題のある場所。キャンバスで輪が付きます · (3) 左のパネルの課題タブと、ルールごとのチップ · (4) 1文で示したルール · (5) クリックした課題 · (6) 対処：推奨される対応と、つなげられるものの一覧。</figcaption></figure>
+<figure id="g42"><img src="guide_ja/g-42.jpg" alt="プロジェクトの課題タブ：デジタルシステムのないキャンバス（番号付き）" loading="lazy" width="1600" height="956"><figcaption>プロジェクトで：(1) 左のパネルの課題タブ。アイコンのタブの横にあります · (2) 1文で示したプロジェクトのルール · (3) クリックした行：キャンバスにデジタルシステムがないため、どのデジタルシステムにも属していない価値プロセス · (4) 対処と「＋ デジタルシステムを追加」：1回のクリックで根にデジタルシステムを置き、すべての価値プロセスをその中に構成します。</figcaption></figure>
+<h3 id="working-collectively-the-set-panel">まとめて作業する：セットのパネル</h3>
+<p>同じ種類の資産はたいてい同じ脅威に直面し、1つのセキュリティ行為はたいていすべてのプロセスをカバーします。キャンバスでは、それらをまとめて分析し、保護し、保証できます。<strong>セットを選ぶ</strong>：<em>キャンバス上の要素</em> の行（<em>10 VA Value Asset</em>）をクリックする、チェックの行をクリックする、アイコンのパネルでその種類の <strong>VPr を N 個すべて選択</strong> または <strong>リンクされたものを選択</strong> を押す、またはアイコンを1つずつ <strong>Shift+クリック</strong> して追加・除外します。2つ以上のアイコンを選ぶと、選択の節は <strong>セット · アイコン n 個</strong> になります。</p>
+<ul>
+<li><strong>中身。</strong> セットの要素の種類。それぞれにコード、名前、数が付きます（<em>4 VPr.1 Value Sub-Process · 4 VPr.1.1 Value Sub-Sub-Process</em>）。種類が混ざったセットでは、各種類が、その種類だけを残すボタンになります。</li>
+<li><strong>集合のチェック。</strong> 要素の種類ごとの行の下に、メンバーごとに1行。3つの列に ✓ または ✗ が付きます。<strong>脅威</strong>（脅かされている、2.x）、<strong>セキュリティ</strong>（セキュリティが確保されている、またはリソースが与えられている、3.x）、<strong>保証</strong>（検証されている、または報告されている、4.x）。列が当てはまらないところは – です。行をクリックするとそのアイコンが選択されます。</li>
+<li><strong>1つのアイコンを追加し、n個すべてにつなぐ。</strong> すべてのメンバーに成り立つ関係を持つアイコンの種類のそれぞれ。すべての資産を脅かす1つの脅威ベクトル（2.1）、それらを保護する1つのセキュリティポリシー（3.1）、それらのセキュリティを確保する1つのセキュリティプロセス（3.6）、すべての脅威を検知する1つのプロセス（3.8.1）。新しいアイコンはセットの近くに1回置かれ、業種の一覧から名前が付き、各メンバーにつながれます。</li>
+<li><strong>対象に対するレジストリの脅威。</strong> セットの対象は、メンバーの名前から読み取ります。1回のタップで、脅威がそのPAEとともに置かれ、2.1ですべてにつながれます。</li>
+<li><strong>キャンバス上のアイコンをn個すべてにつなぐ。</strong> すでにあるアイコンを選び、次に成り立つ関係を選びます。</li>
+<li><strong>セットそのもの。</strong> 名前のないものに業種の一覧から名前を付ける、周りにスペースを作る、すべて削除する。どのメンバーをドラッグしても、セット全体が動きます。</li>
+</ul>
+<p><strong>プロジェクトでは、選択肢は日に従います。</strong> 1日目 · 価値（1.x）、2日目 · 脅威とリスク（2.x）、3日目 · 保護と保証（3.xと4.x）にまとめられます。今日とそれ以前の日は開いており、後の日は <em>3日目 · … · 選択肢 n 件、後日用</em> として折りたたまれ、1クリックで開けます。妨げられるものはありません。このまとめ方は案内であって、拒否ではありません。脅威（2.1）は、どのレベルでも、人間、プロセス、資産を脅かし、脅威のレベルは対象のレベルに合わせます。</p>
+<p>セットが強調されている状態でアイコンをもう1つ選択すると、<strong>強調表示した N 件すべてにリンク</strong> も示されます。セットのすべてのアイコンに成り立つ関係ごとに1つのボタンです。すでにあるリンクは飛ばして数えられ、元に戻すと全部が取り消されます。</p>
+<figure id="g43"><img src="guide_ja/g-43.jpg" alt="価値資産のセットのパネル（番号付き）" loading="lazy" width="1600" height="1222"><figcaption>(1) 数の付いた ✕ 選択を解除 · (2) キャンバスで輪の付いたセット。残りは薄くなります · (3) Set · n icons と、その要素の種類 · (4) セットの確認：メンバーごとの脅威、セキュリティ、保証 · (5) 1つのアイコンを追加してn個すべてにつなぐ：すべてのメンバーに成り立つ関係ごとに1つのボタン。</figcaption></figure>
+<h3 id="security-policy-by-level">レベル別のセキュリティポリシー</h3>
+<figure id="g44"><img src="guide_ja/g-44.jpg" alt="アイコン一覧とキャンバスでの、レベル別のセキュリティポリシー（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) <strong>セキュリティポリシー · レベル別</strong>。アイコン一覧の独立したグループ · (2) <strong>SPo</strong>、ポリシー。レベル1 · (3) <strong>SPo.1</strong>、その要件。レベル2：塗りつぶした芯を囲む輪 · (4) <strong>SPo.1.1</strong>、その仕様。レベル3：2つの輪 · (5) 一方をもう一方の下に置くと、<strong>分離</strong>（分離する）でつながります。各レベルは上のレベルを細かくしたものです。ポリシーのどのレベルも、価値を保護し（3.1）、セキュリティプロセスにリソースを与え（3.2）、保証の報告を受け取ります（4.2）。</figcaption></figure>
+<p>PAEページと <strong>このPAEをビルド</strong> は、PAE自身のレベルでポリシーを描きます。L2のPAEなら要件、L3のPAEなら仕様です。</p>
+<h3 id="context-name-the-icons-for-a-sector">コンテキスト：業種に合わせてアイコンに名前を付ける</h3>
+<figure id="g45"><img src="guide_ja/g-45.jpg" alt="コンテキストの一覧と、アイコンに付いたコンテキストの名前（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) アイコンの上部の <strong>コンテキスト</strong>：Generic（やさしいモード）、または35の業種のいずれか。リテール銀行や保険会社から、電力会社、病院、通信事業者、学区まで · (2) 各アイコンに、そのコンテキストでの名前が付きます。ここでは DS = Payments platform · (3) VA = Core banking database · (4) 置いたアイコンは、名前の付いた状態で現れます · (5) そのコンテキストでの代替名が、名前の下に示されます。1つ選ぶか、自分で入力します。</figcaption></figure>
+<p>対象がキャンバスに置かれると、パレットはそれに従います。アイコンは選んだ名前になり、上部のフォーカスの行が、選択肢が何に絞られているかを示します。対象を選ぶと、脅威のアイコンは、その対象に対するレジストリの脅威を示します。脅威を選ぶと、セキュリティのアイコンは、その対象 × 脅威に対するセキュリティ行為を示します。セキュリティ行為を選ぶと、検証者は、それを証明するものを示します。<strong>すべて表示</strong> は1つの一覧を広げ、フォーカスの行の <strong>クリア</strong> は最初からやり直します。レジストリのIDを持たない業種の名前は、その言葉からレジストリの対象として読み取られます（フォーカスの行に「read as …」と出ます）。</p>
+<figure id="g46"><img src="guide_ja/g-46.jpg" alt="対象、脅威、セキュリティ行為を選んだ後のフォーカスの行（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) フォーカス：これまでに選んだ対象、脅威、セキュリティ行為 · (2) 脅威のアイコンの選択肢は、その対象に対するレジストリの脅威になっています · (3) キャンバス。各アイコンにレジストリから名前が付いています。パネルのさらに下では、検証者の選択肢が、選んだ行為を検証するものになっています。</figcaption></figure>
+<h3 id="threat-by-level">レベル別の脅威</h3>
+<p>脅威ベクトルは、ポリシーと同じく、レベルによって解像度が変わる1つのアクターであり、アイコン一覧の脅威のグループは、それを各レベルで持っています。<strong>TV</strong>（リスク、塗りつぶしたひし形）、<strong>TV.1</strong>（脅威、塗りつぶした芯を囲む中空のひし形）、<strong>TV.1.1</strong>（エクスプロイト、2つの輪）、そしてコンポーネント脅威のCTV、DTV、HTVです。コンポーネント脅威は、エクスプロイトのアイコンの内側のひし形を3分の1だけ塗ったものです（左がコード、中央がデータ、右がハードウェア。2026年12月1日）。単純なTVも、つながっているものに応じて、<strong>リスク</strong>、<strong>脅威</strong>、<strong>エクスプロイト</strong>と読まれます。レベル3では、コンポーネント脅威をTV.1.1の下に置くと、<strong>分離</strong> でつながります。エクスプロイトを、それが悪用するコンポーネントまで細かくしたものです。12月1日のアイコンリファレンスは、レベル3で、この3つを TV と書かれた1つの赤い箱に入れて示します。アイコン一覧には TV.1.1 が残るので、すでに描いたキャンバスからは何もなくなりません。</p>
+<h3 id="build-this-pae">このPAEをビルド</h3>
+<p>どのPAEページ（表現、脅威レジストリ、グラフ）でも、<strong>このPAEをビルド</strong> はそのPAEをキャンバスに置きます。図は2026年10月26日のアイコンリファレンスに従います。PAEのレベルの脅威ベクトル（L2ではTV.1、L3では2つの輪のTV.1.1と、その下のコンポーネント脅威）、PAEのレベルのポリシー、そして人間です。プロセスを運用し（1.2）、資産（L3ではそのコード、データ、ハードウェア）をコントロールする（1.3）1人の <strong>VPe</strong>。セキュリティ側では、セキュリティプロセスを運用し（3.4）、セキュリティ資産をコントロールする（3.5）1人の <strong>SPe</strong>。同じ図が、トレーニングの <strong>解答（TA）</strong> が示す最終状態であり、ゲームカードに印刷されているものです。</p>
+<figure id="g47"><img src="guide_ja/g-47.jpg" alt="キャンバスに置いたPAE（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) どのPAEが置かれたかと、その元になった関係（✕ で閉じます） · (2) そのアイコン。つながっており、セキュリティポリシーはPAEのレベル（ここではL2のPAEであるVM-0010のため、要件）です。自分の環境に合わせて名前を変えられます · (3) チェックのピルが、エンドツーエンドであることを確認します。</figcaption></figure>
+<h3 id="full-screen">全画面</h3>
+<figure id="g48"><img src="guide_ja/g-48.jpg" alt="全画面のビルド（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) 全画面では、アイコンは左に残ります。アイコンとキャンバスの間のバーをドラッグすると、パネルの幅を変えられます。例の選択と例の行は、ここには表示されません · (2) キャンバスの道具。通常のページと同じです · (3) ⤢ または Esc で全画面を終了します · (4) リンク：矢印をクリックすると関係を切り替えられます · (5) アイコン：ドラッグして動かし、クリックして名前を付けます。</figcaption></figure>
+<h3 id="example-build-your-first-pae">例：最初のPAEを組み立てる</h3>
+<p>空のキャンバスから完全なPAEまでの6つのステップです。顧客データベースに対するランサムウェアを扱います（Genericのコンテキスト）。</p>
+<p><strong>ステップ1　対象を置く。</strong> <strong>VA</strong>（価値資産）をキャンバスにドラッグします。まだつなぐ相手はありません。</p>
+<figure id="g49"><img src="guide_ja/g-49.jpg" alt="ステップ1：空のキャンバスにドラッグしたVA" loading="lazy" width="1600" height="956"></figure>
+<p><strong>ステップ2　脅威を加える。</strong> <strong>TV</strong> をVAのすぐ上に置きます。矢印 <strong>2.1 脅かす</strong>（脅かす）が現れ、チェックに <em>A threat threatens a target</em> の印が付き、読みが始まります。</p>
+<figure id="g50"><img src="guide_ja/g-50.jpg" alt="ステップ2：VAの隣に置いたTVと 2.1 Threaten" loading="lazy" width="1600" height="956"></figure>
+<p><strong>ステップ3　拒否を見る。</strong> <strong>検証者</strong> をVAの隣に置きます。保証が検証するのはセキュリティであって価値ではないので、リンクは拒否され、赤いメッセージが理由を示します。検証者は後のために残しておきます。</p>
+<figure id="g51"><img src="guide_ja/g-51.jpg" alt="ステップ3：VAの隣で拒否された検証者" loading="lazy" width="1600" height="956"></figure>
+<p><strong>ステップ4　セキュリティを確保し、リンクを切り替える。</strong> <strong>SPr</strong> をVAの右に置きます：<strong>3.6 セキュリティを確保する</strong>（セキュリティを確保する）。<strong>SA</strong> をSPrの右に置きます：<strong>3.3 支える</strong>（支える）。3.3の矢印をクリックし、シナリオに別の有効な関係が必要なら、<strong>選択中</strong> の下の一覧で切り替えます。</p>
+<figure id="g52"><img src="guide_ja/g-52.jpg" alt="ステップ4：3.6 Secure、3.3 Enable と選択のパネル" loading="lazy" width="1530" height="1290"></figure>
+<p><strong>ステップ5　検証する。</strong> 検証者をSPrの隣にドラッグします：<strong>4.1 検証する</strong>（検証する）。</p>
+<figure id="g53"><img src="guide_ja/g-53.jpg" alt="ステップ5：SPrの隣の検証者と 4.1 Validate" loading="lazy" width="1530" height="1290"></figure>
+<p><strong>ステップ6　統治し、報告する。</strong> <strong>SPo</strong> をSPrの上に置きます：<strong>3.2 資源を配分する</strong>（リソースを与える）。<strong>AR</strong>（報告者）をSPoの隣に置きます：<strong>4.2 報告する</strong>（報告する）。ピルは <strong>✓ チェック · エンドツーエンドの PAE</strong> と表示されます。<em>あなたのPAE（順に読む）</em> を声に出して読み、説明できることを確かめます。</p>
+<figure id="g54"><img src="guide_ja/g-54.jpg" alt="ステップ6：3.2 Resource、4.2 Report、エンドツーエンドのPAE" loading="lazy" width="1530" height="1290"></figure>
+<h3 id="saved-builds">保存したビルド</h3>
+<p>ツールバーの <strong>ワークベンチに投稿</strong> は、ビルドでもプロジェクトでも、開いているノートブックに<strong>ビルドのブロック</strong>を追加します。ブロックはUSMの表現をそのまま保ちます（2026年11月10日）。アイコンと色付きの矢印で描いたモデル（図をクリックするとキャンバスで開きます）、続いて、構造 · 価値 · 脅威 · セキュリティ · 保証にまとめた読み上げ（関係の番号と種類のコードはそれぞれの色、名前はインク）、チーム自身の説明、そして ✓ と ✗ の付いたエンドツーエンドのチェックです。</p>
+<p>手を加えた例や自分で作ったビルドは、ワークベンチに<strong>自動的に保存</strong>されます。押すものは何もありません。最初の変更で、（なければ）ノートブック <strong>Builds</strong> と、その中のビルドのブロックが作られます。名前は、例の名前（「L1 · Online banking service against denial of service (amended)」）、または対象か最初に名前を付けたアイコンの名前（「Payments platform — my build」）から付きます。その後の変更はすべて、同じブロックを、キャンバスとその順に読んだ内容で更新します。最初の保存のときのメッセージがそれを伝え、例の行には <em>（変更済み — ワークベンチに保存）</em> と表示されます。手を加えていない例は保存されません。キャンバスをクリアするか、別の例を読み込むと、新しいビルドが始まります。ノートブックからブロックを取り除くと、そのビルドの保存は止まります。</p>
+<figure id="g55"><img src="guide_ja/g-55.jpg" alt="ワークベンチのBuildsノートブックと、保存したビルド（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) Buildsノートブック · (2) 保存したビルド：名前（クリックして変更できます。キャンバスのビルドも新しい名前になります）、元になったもの、アイコンとリンクの数、保存した時刻 · (3) キャンバスで開く でビルドのキャンバスに戻し、そこで同じブロックへの保存が続きます。プロジェクトが開いていた場合、プロジェクトには手を触れません · (4) USMのアイコンと色で描いたモデルと、順に読んだ内容。</figcaption></figure>
+<h2 id="training">トレーニング</h2>
+<p>TAが進行するUSMのトレーニングゲームです。1日目から3日目まで、各モジュールの後に15分のゲームを1つ、E1からE11まで、チーム全員がナビゲーターの中で行います。4日目の<strong>チャンピオンシップ</strong>はゲームではありません。各チームが自分たちのプロジェクトとBIAを発表し、ほかのチームが採点します。</p>
+<h3 id="how-the-games-work">ゲームの進め方</h3>
+<p>トレーニングの一覧の最初の項目 <strong>? · ゲームの進め方 · まずこれを読む</strong> は、ゲームとは何か、どのゲームもどう進むか（時計とその段階）、なぜ速さより正確さが先なのか、そしてすべてのゲームの5つのステップを説明します。ゲームはナビゲーターの中、チームキャンバスの上で行います。物理的なボードはありません。<strong>E1からE3は時間を計るビルドレースです</strong>（開始 1 · ビルド 7 · COMPLETE・凍結 1 · 弁明とレビュー 5 · リセット 1）：すべてのチェックが緑になった状態で最初にCOMPLETEを宣言したチームが勝ちです（<em>ビルドレース：E1、E2、E3</em> を参照）。E4からE11は、開始 1 · 検索 2 · ビルド 5 · 凍結 1 · 弁明とレビュー 5 · リセット 1（分）で進みます。最初の項目の下に、ゲームが日ごとに、それぞれが続くモジュールとともに並びます。デジタルシステム・レース、セキュリティシステム・レース、保護する、リスク状態の配置、欠けている脅威、価値から暴露へのチャレンジ、脅威レジストリのビルド、保護を選ぶ、コンポーネントの保護、証跡か、表明か？、検証からコンプライアンスへ。次に <strong>4 日目 · チャンピオンシップ</strong> とその1つの項目 D4-P。次に、ナビゲーターのゲーム X1 から X3（および追加の X4）。どのゲームのページにも、ツールの行の下に<strong>スライドの対応</strong>が付きます：<em>ゲームモジュール内：スライド 8–12</em>。</p>
+<figure id="g56"><img src="guide_ja/g-56.jpg" alt="最初に「ゲームの進め方」があるトレーニングの一覧（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 最初に ゲームの進め方。次に、日ごとのゲームと、それぞれが続くモジュール。タグは、ツールをプレイ中に使えるか、ビルドレースのため閉じているかを示します · (2) トレーナーとTAのためのスコアボード · (3) チームがすべきこと · (4) このゲームのツールのルールと、スライドの対応 · (5) シナリオ（TA）：対象と脅威クラスを選ぶか、ランダムなシナリオ。受講者には見えますが、変更はできません · (6) ゲームの素材。ここでは、選ぶための選択肢。</figcaption></figure>
+<figure id="g57"><img src="guide_ja/g-57.jpg" alt="ゲームの時計（番号付きの吹き出し）" loading="lazy" width="1515" height="600"><figcaption>(1) 15分の各段階（開始、検索、ビルド、凍結、弁明とレビュー、リセット） · (2) 開始 · リセット（時計、凍結、公開、解答をリセットします） · (3) 時間になったら 凍結（完了） · (4) 弁明画面 · (5) チームキャンバス · (6) ⛶ 全画面 · (7) 公開と (8) 解答。TA用で、凍結の後だけ（ビルドレースE1〜E3にはどちらもありません） · (9) 採点（TA）：凍結時点のチームの0–5点。累計スコアに入ります。</figcaption></figure>
+<h3 id="full-screen-for-the-projector">プロジェクター用の全画面</h3>
+<p>時計の行の <strong>⛶ 全画面</strong> は、プロジェクター用に、演習だけを画面いっぱいに表示します。上部にゲーム、その時間枠、それが続くモジュール、次に時計、操作、ゲームの素材です。<strong>Esc</strong> または <strong>⛶</strong> で終了します。</p>
+<figure id="g58"><img src="guide_ja/g-58.jpg" alt="全画面のゲーム（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ゲーム、その時間枠、それが続くモジュール · (2) 時計と操作は画面に残ります。⛶ または Esc で終了します。</figcaption></figure>
+<h3 id="what-each-game-shows">各ゲームが示すもの</h3>
+<table>
+<thead>
+<tr>
+<th>ゲーム</th>
+<th>ツール</th>
+<th>パネルが示すもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1 デジタルシステム・レース</td>
+<td>ビルドレース</td>
+<td>レースの進め方と8つのチェック：根にデジタルシステムが一つ。価値プロセスが二つ以上。分離されたプロセスにはサブプロセスが二つ以上。すべての最下層のプロセスを価値資産が支える（1.1）。すべての価値資産に価値コード、価値データ、価値ハードウェアがある。すべての最下層のプロセスを人間が運用する（1.2）。すべてのコード、データ、ハードウェアを人間がコントロールする（1.3）。人間は運用するかコントロールするかのどちらかで、両方ではない</td>
+</tr>
+<tr>
+<td>E2 セキュリティシステム・レース</td>
+<td>ビルドレース</td>
+<td>同じ8つをセキュリティ側で：セキュリティシステムが一つ、セキュリティプロセスが二つ以上、サブプロセス、支えられ（3.3）、すべてのセキュリティ資産にセキュリティコード、セキュリティデータ、セキュリティハードウェア、運用され（3.4）、コントロールされ（3.5）、セキュリティ側の人間は運用するかコントロールするかのどちらか</td>
+</tr>
+<tr>
+<td>E3 保護する</td>
+<td>ビルドレース</td>
+<td>二つのシステムを一つのキャンバスに置き、その間にエンドツーエンドのPAEを一つ：E1の8つのチェック、E2の8つ、さらに5つ：脅威（2.1 または 2.2）、ポリシー（3.1 / 3.2）、保護または検知（3.6 / 3.7 / 3.8）、検証者（4.1）、報告者（4.2）。合計21のチェック</td>
+</tr>
+<tr>
+<td>E4 リスク状態の配置</td>
+<td>使用可</td>
+<td>対象と脅威。対応（ナビゲーターのセキュリティの選択肢による低減、受容、回避、移転）。残余リスクを誰が受容するか</td>
+</tr>
+<tr>
+<td>E5 欠けている脅威</td>
+<td>使用可</td>
+<td>対象とレベル。当てはまる脅威を選びます</td>
+</tr>
+<tr>
+<td>E6 価値から暴露へのチャレンジ</td>
+<td>使用可</td>
+<td>3つの対象の候補と、それぞれについてフレームワークが述べていること。チームが順位を付け、1位の理由を説明します</td>
+</tr>
+<tr>
+<td>E7 脅威レジストリのビルド</td>
+<td>使用可</td>
+<td>対象とその脅威の候補。善意か悪意かのタグ付き。範囲内で完全な、最小のレジストリに印を付けます</td>
+</tr>
+<tr>
+<td>E8 保護を選ぶ</td>
+<td>使用可</td>
+<td>対象と脅威。それに対抗する選択肢と、しない選択肢。仕組み、網羅性、残る暴露</td>
+</tr>
+<tr>
+<td>E9 コンポーネントの保護</td>
+<td>使用可</td>
+<td>同じことをレベル3で、脅かされるコンポーネントそのものについて</td>
+</tr>
+<tr>
+<td>E10 証跡か、表明か？</td>
+<td>使用可</td>
+<td>テスト対象のPAE。証跡の種類、取得するデータ、保全、堅牢性のテスト、表明</td>
+</tr>
+<tr>
+<td>E11 検証からコンプライアンスへ</td>
+<td>使用可</td>
+<td>引いた要求事項。セキュリティドメインの要求事項 → 実装 → 検証 → 発見事項 → 報告を組み立て、同じ証跡が満たす義務に印を付けます</td>
+</tr>
+<tr>
+<td>D4-P プロジェクトと BIA の発表</td>
+<td>使用可</td>
+<td>5つのパス、3つの基準、採点の方法、発表を開くボタン。1チーム25分（各パス4分、質問5分）、その後5分で交代</td>
+</tr>
+<tr>
+<td>X1 フレームワーク・ロゼッタ</td>
+<td>使用可</td>
+<td>原子的なPAEに分離する、実際のフレームワークのステートメント</td>
+</tr>
+<tr>
+<td>X2 ギャップ探し</td>
+<td>使用可</td>
+<td>どのフレームワークも保証を述べていないPAE。証跡を設計します</td>
+</tr>
+<tr>
+<td>X3 網羅性レース</td>
+<td>使用可</td>
+<td>対象、セキュリティ行為、証跡までたどるATT&amp;CKの手法</td>
+</tr>
+<tr>
+<td>X4 オンデマンド射影</td>
+<td>使用可</td>
+<td>トレーナーが指定する、または引く規制。各チームが自分のプロジェクトでコンプライアンスを開き、マッピングし、対応済みのステートメント、証跡のある割合、次に対応すべきステートメント、そして1文を報告します。唯一の正解はありません。解答（TA） は、各チームの画面で確認すべきことを一覧にします</td>
+</tr>
+</tbody>
+</table>
+<figure id="g59"><img src="guide_ja/g-59.jpg" alt="追加のゲーム X4 · オンデマンド射影のページ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 規制（TA）：トレーナーが20のうち1つを指定するか、1つ引きます · (2) 私たちのプロジェクトを開く · コンプライアンス · (3) 5つのステップ · (4) 完了を宣言する前にチームが報告する4つの答え。</figcaption></figure>
+<h3 id="build-races-e1-e2-e3">ビルドレース：E1、E2、E3</h3>
+<p>E1 <strong>デジタルシステム・レース</strong>、E2 <strong>セキュリティシステム・レース</strong>、E3 <strong>保護する</strong> は、時間を計るビルドレースです（2026年11月26日）。ツールは閉じます：検索はしません。各チームは自分の業種で <strong>チームキャンバス</strong> にビルドし、すべてのチェックが緑になった状態で最初に <strong>COMPLETE</strong> を宣言したチームが勝ちです。枠は 開始 1 · ビルド 7 · COMPLETE・凍結 1 · 弁明とレビュー 5 · リセット 1 です。この3つのゲームには公開も解答もありません：チェックが答えです。</p>
+<p><strong>チームキャンバスでは</strong>（ゲームのページ › <em>チームキャンバスを開く</em>）、キャンバスの上に <strong>レースバー</strong> が出ます：ゲーム、時計、数（<em>5 ／ 8</em>）、そのレースのチェック。チェックは満たされると緑のチェックマーク、満たされていないと赤い ✗ になります。トレーナーがレースを始める前は、バーに <em>レースはまだ始まっていません：練習</em> と出て、チェックはすでにキャンバスに従います。<strong>COMPLETE</strong> は、すべてのチェックが緑のときだけ、しかもチームの <strong>リードマシン</strong> でだけ受け付けられます：モデルは凍結され、時間が記録されます。リードのいないチームにはその旨が表示されます：先に1台が作業時間（ワークベンチ › プロジェクト › <em>リードを引き受ける</em>）でリードを引き受けます。レース中にモデルの凍結を解除すると、COMPLETEは取り消されます。</p>
+<figure id="g60"><img src="guide_ja/g-60.jpg" alt="E1のレース中のチームキャンバスのレースバー（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) レースと共有の時計 · (2) 満たされたチェックの数 · (3) COMPLETE。すべてのチェックが緑になるまでグレー · (4) レースのチェック：満たされると緑のチェックマーク、満たされていないと赤い ✗。</figcaption></figure>
+<p><strong>キャンバスはレースからレースへ引き継がれます。</strong> 何も消去されません：E1とE2でビルドしたものはE3でも残り、新しいレースが始まると、前のレースで凍結されたモデルの凍結は解除されます。</p>
+<p><strong>レース表示</strong> は、トレーナーとTAのために <strong>審査ボード</strong> の上部にあります：各チームのチェック数、COMPLETEの時間、ゴール順、ゲームスコア。トレーナーがレースを選んで <strong>レースを開始</strong> を押し、その後 <strong>レースを終了</strong> を押します。どの画面の時計もその開始から数えます。ゴールの時間はトレーナーの時計から取ります。2026年11月30日から、トレーナーのページはどのビューからでもそれを記録するので、審査ボードを画面に出したままにする必要はありません。ページそのものは開いたままにします。トレーナーのページを開いたときにすでにゴールしていたチームは、自分のマシンの時間を保ち、その行に <em>チームの時計</em> と表示されます。レースを終了しても、新しいレースが始まるまで結果はボードに残ります。<strong>ゲームスコア（TAが入力）：</strong> 1位 5 · 2位 4 · 3位と4位 3 · そのほかの完了チーム 2 · 未完了 1。</p>
+<figure id="g61"><img src="guide_ja/g-61.jpg" alt="審査ボードのレース表示（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) レース、時計、完了したチームの数 · (2) トレーナー用：レースの選択と、レースを開始 または レースを終了 · (3) ゴール順 · (4) 各チームのチェック · (5) COMPLETEの時間 · (6) TAが入力するゲームスコア。</figcaption></figure>
+<h3 id="defence-screen">弁明画面</h3>
+<figure id="g62"><img src="guide_ja/g-62.jpg" alt="弁明画面（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) ゲームとそのルール · (2) 弁明の問い。部屋全体から読める大きさ · (3) 時計。Esc またはクリックでゲームに戻ります。</figcaption></figure>
+<h3 id="reveal">公開</h3>
+<p><strong>凍結（完了）</strong> の後、<strong>公開（TA）</strong> が答えを示します。<strong>公開を隠す</strong> で再び隠します。</p>
+<figure id="g63"><img src="guide_ja/g-63.jpg" alt="E8の公開（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>E8：(1) 正しい答えが点灯し、その関係とPAEのIDが付きます · (2) 誤った答えには、代わりにどの脅威に対抗するものかが示されます。</figcaption></figure>
+<h3 id="answer-ta">解答（TA）</h3>
+<p><strong>凍結（完了）</strong> の後、<strong>解答（TA）</strong> は、画面上のシナリオの最終状態を示します。ナビゲーターがレジストリから描いたPAEの図、その価値、脅威、セキュリティ、保証、そしてそのゲームの模範解答です。チーム自身の答えは下に残り、審査員が比べられます。<strong>解答を隠す</strong> で隠します。セルに複数のPAEがある場合、<strong>Drawn PAE</strong> で、どれを描くかを選びます。<strong>PAEを開く</strong> と <strong>Open on the Build canvas</strong> で、さらに先へ進めます。</p>
+<p>E4からE11では、<strong>スライドの最終状態</strong> が、モジュールのスライドの最終状態に示されたシナリオと模範解答を読み込みます（そのシナリオが画面に出ている間は <strong>スライドの最終状態 ✓</strong> と表示されます）。E11では、<strong>要件（TA）</strong> でたどる要求事項を選び、解答はそれに従います。</p>
+<figure id="g64"><img src="guide_ja/g-64.jpg" alt="スライドの最終状態を表示したE8の解答（番号付き）" loading="lazy" width="1600" height="956"><figcaption>E8：(1) Slide end state：スライドにあるシナリオと模範解答 · (2) Drawn PAE：同じセルの別のPAE · (3) ナビゲーターが描いた最終状態。</figcaption></figure>
+<figure id="g65"><img src="guide_ja/g-65.jpg" alt="要求事項の選択を表示したE11の解答（番号付き）" loading="lazy" width="1600" height="956"><figcaption>E11：(1) Requirement (TA)：たどる要求事項。解答はそれに従います · (2) 解答（TA）。凍結の後に使えます。</figcaption></figure>
+<h3 id="scoring">採点</h3>
+<p>コースを通じて3つのスコアがあり、それぞれ別に扱います。<strong>チームのゲームスコア（1–3日目）</strong>：E1–E11の各ゲームのページで、TAが凍結時点のチームの0から5点を入力します（時計の下の <em>採点（TA）</em>）。合計が最も高いチームが <strong>ベストゲームチーム · 1–3 日目</strong> です。<strong>4日目のスコア</strong>：発表するチームの発表を、ほかのチームが採点します。トレーナーは採点しません。このスコアだけが <strong>トップ・プロテクター賞</strong> を決め、1位が同点の場合は決定戦で決めます。<strong>最優秀プレイヤー（MVP）</strong> の点は個人に与えられ、1日目から3日目にTAが記録する行動が対象です。尺度は1つです。測るもの（BIA）は1から5、判定するものは0から5です。ゲームスコアは、0から5の整数であるときだけ数えます。 ビルドレースE1〜E3では、チームのゲームスコアはゴール順に従います：1位 5 · 2位 4 · 3位と4位 3 · そのほかの完了チーム 2 · 未完了 1。</p>
+<h3 id="scoreboard">スコアボード</h3>
+<p>トレーニングの一覧の上部にある、トレーナー、TA、審査員のための <strong>スコアボード</strong> は、3つのスコアを共有ストレージからライブで表示します。⛶ 全画面で投影できます。上部の<strong>表彰の帯</strong>：<strong>トップ・プロテクター賞</strong>（4日目の発表のみ。評価するチームのシートの平均、75点満点。決定戦の後はその勝者）、<strong>最優秀プレイヤー（MVP）</strong>（個人の首位）、<strong>ベストゲームチーム · 1–3 日目</strong>。<strong>チーム</strong>の表：E1–E11のチームのゲームスコア、合計と傾向、4日目の平均、送信されたシートの数、トップ・プロテクター。<strong>ポイント付与（TA）</strong>：チーム · プレーヤー · 行動のチップを1回タップ —</p>
+<table>
+<thead>
+<tr>
+<th>行動</th>
+<th>ポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鋭い質問をした</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>ビルドを主導した</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>モデルを説明した</td>
+<td>+2</td>
+</tr>
+<tr>
+<td>追及に対して弁明した</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>誤りを見つけた</td>
+<td>+3</td>
+</tr>
+<tr>
+<td>ほかのチームを助けた</td>
+<td>+2</td>
+</tr>
+</tbody>
+</table>
+<p>— 直近の12件の授与が一覧になり、取り消すこともできます。</p>
+<figure id="g66"><img src="guide_ja/g-66.jpg" alt="投影したスコアボード：表彰の帯、チームの表、最優秀プレイヤー（MVP）の一覧（番号付き）" loading="lazy" width="1600" height="1111"><figcaption>(1) 表彰の帯：トップ・プロテクター（4日目のみ）、最優秀プレイヤー（MVP）、ベストゲームチーム · 1–3日目。それぞれ首位が示されます · (2) チームの表 · (3) 最優秀プレイヤー（MVP）と、その行動 · (4) ポイントを与える（TA）。</figcaption></figure>
+<p><strong>同点は同点として表示します（2026年11月30日）。</strong> 1位が並んだときは、3つの賞のそれぞれで、そのまま同点として書かれます：<em>同点 · チーム 2 &amp; チーム 5 · 14</em>。同点のプレーヤーには全員に星が付きます。トップ・プロテクター賞では、帯が次にすることも示します：<em>同点：決定戦を開始してください</em>、<em>決定戦の進行中</em>、<em>投票後も同点：トレーナーが決定します</em>。スコアボードは、決定戦の進行にすぐに従います。</p>
+<p><strong>4日目ボード（2026年12月2日）。</strong> 4日目のラウンドが始まるか、最初のシートが届くと、スコアボードのチームの表の上に、トレーナーと審査員のための <strong>4日目ボード · プロジェクトと BIA の発表</strong> が出ます。<strong>発表中</strong> のチーム、そのチームについて受け取ったシートとまだ送っていないチーム（<em>受け取ったシート：4 / 7 · 未提出：チーム 3, チーム 4, チーム 7</em>、そろうと <em>すべて提出済み</em>）、順番（発表を終えたチームにはチェック）、会場の時計、そして4日目のスコアの順に並んだチームと5つのパスそれぞれの平均を示します。発見事項、理由、書いた人は表示されません。投影のための専用の <strong>⛶ 全画面</strong> があります。D4-P のページの <strong>4日目ボード</strong> ボタンでここに移ります。チームのマシンには、スコアボードもこのボードも出ません。</p>
+<figure id="g67"><img src="guide_ja/g-67.jpg" alt="スコアボードの4日目ボード（番号付き）" loading="lazy" width="1600" height="1111"><figcaption>(1) 4日目ボードと、その専用の全画面 · (2) 発表中：チーム、そのチームについて受け取ったシート、まだ送っていないチーム · (3) 順番。発表を終えたチームにはチェックが付きます · (4) 会場の時計 · (5) 4日目のスコアの順に並んだチームと、各パスの平均。</figcaption></figure>
+<p><strong>やり直す（2026年12月3日）。</strong> スコアボードの一番下に、トレーナーだけに見える、開くまで閉じている <strong>やり直す</strong> があります。リハーサルが共有ストアに残したものを、3つの行で取り除きます：<em>ゲームのスコア · 1〜3日目</em>、<em>MVP点</em>、<em>4日目 · シート、投票、ラウンド</em>。それぞれの行は、いまストアにあるもの（<em>スコア 8 件</em>、<em>付与 4 件</em>、<em>シート 25 枚 · ラウンドは開始済み</em>）を示し、<strong>削除する</strong> を出します。クリックし、6秒以内にもう一度クリックします。削除はすべてのマシンに届きます。その後、行はいつ何を削除したかを示し、その種類の新しい記録が届くまで <strong>元に戻す</strong> を出します。何も消去されません。記録に印が付き、すべてのマシンがそれを除外します。元に戻すと正確に元どおりになるので、除外されたシートは除外されたままです。チームのプロジェクトには触れません。このブロックは全画面には出ず、審査員には見えません。</p>
+<figure id="g68"><img src="guide_ja/g-68.jpg" alt="スコアボードの一番下で開いた「やり直す」（番号付き）" loading="lazy" width="1600" height="1111"><figcaption>(1) スコアボードの一番下の「やり直す」。トレーナー用です · (2) 3つの行。それぞれ、いま共有ストアにあるものを示します · (3) 削除する：クリックし、6秒以内にもう一度クリックします。削除の後、その行に「元に戻す」が出ます。</figcaption></figure>
+<h3 id="day-4-championships">4日目 · チャンピオンシップ</h3>
+<p>4日目の10:15から16:00まで、8つのチームがそれぞれ、自分たちのプロジェクトの最も重要なプロセスとそのBIAを、ツールから発表します。<strong>BIA › P · 発表</strong>、5つのパスです。<strong>各パスは、その色のメンバーが発表します</strong>（2026年11月20日のルール）。ゴールドが価値、レッドが脅威、ブルーがセキュリティ、オレンジが検証を発表し、まとめはチームのリードが発表します（2026年11月21日のルール）。時計は誰の番かを示し（<em>ゴールドの番 · 価値 3:51 · 次 レッド</em>）、その色の機器には <em>あなたのパス</em> と表示されます。 物理的なモデルも、チャレンジのゲームも、決勝もありません。この発表のスコアだけが、トップ・プロテクター賞を決めます。トレーニングの項目 <strong>D4-P · プロジェクトと BIA の発表</strong> が、パスと基準を示し、発表を開きます。</p>
+<figure id="g69"><img src="guide_ja/g-69.jpg" alt="4日目のページ：5つのパス、基準、発表へのボタン（番号付き）" loading="lazy" width="1600" height="1222"><figcaption>(1) 4日目 · チャンピオンシップ。項目は1つ · (2) 段階：価値、脅威、セキュリティ、検証、まとめ、質問 · (3) 5つのパスと、それぞれが答える問い · (4) 私たちのプロジェクトの発表を開く · (5) 採点の方法。</figcaption></figure>
+<p><strong>1枠は30分です。</strong> 4分のパスが5つ、質問が5分、交代が5分。</p>
+<p><strong>トレーナーがすること。</strong> トレーナーは <strong>トレーニング › チームキャンバス › スコア</strong> から1日を進行し、採点はしません。見守り、観察します。</p>
+<table>
+<thead>
+<tr>
+<th>ステップ</th>
+<th>スコアのビューで</th>
+<th>起こること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>順番を抽選する</strong></td>
+<td>リードマシンのあるチーム（全チームにあれば8チーム）の順番が無作為に抽選され、全員に示されます。最初のチームを指名するまでは <strong>もう一度抽選する</strong> で引き直せます。その後は、引いた順番のままです</td>
+</tr>
+<tr>
+<td>2</td>
+<td>チーム名をクリック</td>
+<td>そのチームが <em>発表中</em> になります。価値のパスで時計が始まり、ほかのチームはその発表を開けます</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>時計</strong>：一時停止／再開、次の段階、リセット</td>
+<td>部屋に1つの時計。すべての機器に、段階と残り時間とともに表示されます。最後の30秒には下線が付きます</td>
+</tr>
+<tr>
+<td>4</td>
+<td>チーム名をもう一度クリック</td>
+<td>発表が終わります。そのチームへのスコアは締め切られ、順番の中で ✓ が付き、時計は交代の時間を進めます</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>ラウンドを締め切る</strong></td>
+<td>最後のチームの後：競技は終わり、各チームは、ほかのチームが自分たちについて書いたことを見られます</td>
+</tr>
+</tbody>
+</table>
+<figure id="g70"><img src="guide_ja/g-70.jpg" alt="4日目のトレーナーのスコアのビュー：順番、時計、表（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) トレーナー用のスコア · (2) チーム：クリックすると発表中に指名し、もう一度クリックすると終了します · (3) 順番を抽選する、ラウンドを締め切る · (4) 無作為に抽選した順番。発表を終えたチームには ✓ · (5) 時計：段階、残り時間、一時停止、次の段階、リセット · (6) 表：パスごとに1列、75点満点の合計、シート間のばらつき。</figcaption></figure>
+<p><strong>シート（2026年12月2日）。</strong> シートは、届いた時点で集計に入ります。確認の手順はありません。スコアのビューの表では、チームごとに1行があり、そのチームについてのシートの数、除外した数、要確認の数を示します。チームをクリックすると、<strong>そのチームについて送られたシート</strong> が、送ったチームごとに1枚ずつ開きます。各パスの合計がその色（価値は金、脅威は赤、セキュリティは青、検証はオレンジ、まとめはインク）で、その下に3つの基準、75点満点のシートの合計、そして理由と発見事項が並びます。トレーナーは、どんな理由でも <strong>このシートを除外</strong> できます。除外されたシートは、どこでも集計されません。スコアボード、4日目ボード、この表、トップ・プロテクター賞とその同点の判定、そして評価されたチームが最後に読む内容のいずれにも入りません。<strong>再び集計に含める</strong> で除外を取り消します。除外の後にチームが送り直したシートは、それまで除外されたままです。ページは、すべての点が0、すべてが5、すべての点が同じ、点が欠けている、理由が書かれていない、のいずれかのとき、理由を添えてシートに <strong>要確認</strong> の印を付けます。印だけでは何も除外されません。4日目のレビューとスコアのビューには、アイコンのパネルもキャンバスの手順の行も出ません。描くものがないからです。</p>
+<figure id="g71"><img src="guide_ja/g-71.jpg" alt="トレーナーのスコアのビュー：1つのチームについてのシートを開いたところ（番号付き）" loading="lazy" width="1600" height="1111"><figcaption>(1) 表のチームをクリックすると、そのチームについて送られたシートが開きます。行はその数を示します · (2) 送ったチームごとに1枚：各パスの合計がその色で、その下に3つの基準、そしてシートの合計 · (3) 理由と発見事項 · (4) このシートを除外 · (5) 除外されたシート（薄い表示）：集計されません。「再び集計に含める」で除外を取り消します · (6) 要確認と、その理由：印だけでは何も除外されません。</figcaption></figure>
+<p><strong>評価するチームがすること。</strong> <strong>レビュー</strong> で、3つのステップを行います。1 · 発表するチームを開く（そのプロジェクトとBIA。読み取り専用）。2 · その5つのパスを追い、発表に合わせて各パスを採点し、理由を書く。3 · まとめのパスで、リードマシンからシートを送信する。<strong>相手チームの発表と私たちのシートを開く</strong> は、<em>相手の</em> 保存されたプロジェクトのBIAを、読み取り専用で開きます。各パスの事実の下に <strong>Our sheet</strong> があります。3つの基準をそれぞれ0から5で採点し、そのパスの<strong>理由</strong>を書く欄があります。</p>
+<table>
+<thead>
+<tr>
+<th>基準</th>
+<th>問うこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正確さ</td>
+<td>誤りの数。USMのルールを満たしているか。価値のパスでは、ツールがそのキャンバスで見つけたルール違反の数を示します</td>
+</tr>
+<tr>
+<td>根拠</td>
+<td>「何を」に加えて「なぜ」を説明できるか</td>
+</tr>
+<tr>
+<td>網羅性</td>
+<td>パスごとに：プロセスが依存するすべての要素がキャンバスにあるか。起こり得る脅威はすべて特定されたか。それぞれに対応がなされたか。各セキュリティ行為は検証されたか。すべての行に決定があるか</td>
+</tr>
+</tbody>
+</table>
+<p>5つのパス × 3つの基準 × 5 = 75点です。手を付けていない行は採点されず、15行すべてを採点するまでシートは送信できません。まとめのパスで、チームは発見事項を1つ書いて送信します。<strong>シートは評価するチームごとに1枚で、そのリードマシンで入力します。</strong> ほかのメンバーには読み取り専用で見えます。シートは、トレーナーがそのチームの発表を終了するまで変更できます。</p>
+<figure id="g72"><img src="guide_ja/g-72.jpg" alt="ほかのチームの発表を追っているところ。パスの事実の下に私たちのシート（番号付き）" loading="lazy" width="1600" height="1389"><figcaption>(1) 発表中のチームのプロセス。発表のとおりに表示されます。上のバーが、誰を追っているかを示します · (2) そのパス：キャンバスと事実。読み取り専用 · (3) 私たちのシート：正確さ、根拠、網羅性を0から5で。このパスの理由 · (4) 採点した行の数と、75点満点の合計。まとめのパスでは：発見事項を1つ書き、シートを送信。</figcaption></figure>
+<p><strong>フィードバック。</strong> ラウンドが締め切られるまで、レビューには <em>他のチームがあなたのチームの発表について書いた内容は、競技の終わりにトレーナーがラウンドを締め切るとここに表示されます。</em> と表示されます。締め切りの後、各チームは自分たちの発表について、シートの数、75点満点の平均、各パスの15点満点の平均、ほかのチームが書いた理由と発見事項を見られます。<strong>名前もチームも表示されません。</strong> トレーナーが除外したシートは、このすべてから除かれます。</p>
+<figure id="g73"><img src="guide_ja/g-73.jpg" alt="ラウンドが締め切られた後：ほかのチームが私たちの発表について書いたこと（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) シートの数と、75点満点の平均 · (2) 各パス：15点満点の平均と、書かれた理由 · (3) 発見事項。</figcaption></figure>
+<p><strong>1位が同点の場合：決定戦。</strong> 同点は欠陥ではありません。ラウンドが締め切られ、2つ以上のチームが1位で並んだとき、トレーナーのビューに <em>1位が同点</em> と <strong>決定戦を開始</strong> が出ます。同点の各チームに、時計で5分が与えられます。その後、ほかのすべてのチームが、リードマシンで最も良かったチームを選びます：<em>どのチームが最も良かったですか？</em> 同点のチームは投票しません。トレーナーは票が入るのを見て、<strong>投票を締め切ります</strong>。勝者がトップ・プロテクター賞を受けます。票も同数の場合は、トレーナーが決めます。</p>
+<figure id="g74"><img src="guide_ja/g-74.jpg" alt="トレーナーのビューでの決定戦：2つのチーム、票、投票の締め切り（番号付き）" loading="lazy" width="1600" height="1111"><figcaption>(1) 決定戦：1位で並んだチーム · (2) 票と、ほかのチームのうち投票を終えた数 · (3) 投票を締め切る、または決定戦を取り消す。</figcaption></figure>
+<p>その後、スコアボードがトップ・プロテクター賞を表示します。最優秀プレイヤー（MVP）とベストゲームチーム · 1–3日目は、1日目から3日目によるもので、4日目の影響は受けません。</p>
+<h3 id="team-canvas">チームキャンバス</h3>
+<p><strong>チームキャンバス</strong> は、トレーニングの中でビルドのキャンバスを開きます。審査員と共有されます。 ビルドレース（E1〜E3）の間は、キャンバスの上にレースバーが出ます。</p>
+<figure id="g75"><img src="guide_ja/g-75.jpg" alt="チームキャンバス（番号付きの吹き出し）" loading="lazy" width="1600" height="956"><figcaption>(1) トレーニング › チームキャンバス · (2) 私たちのキャンバス、審査ボード、4日目にはレビュー（トレーナーにはスコアも） · (3) ステップ：1 · ラウンドのモデルを読み込む · 2 · 答えを組み立てる · 3 · モデルを凍結する · 4 · 審査員が採点する。済んだステップには印が付きます · (4) チームを選びます。それ以降、モデルは審査員のために保存されます · (5) 終わったら、モデルを凍結します。チームキャンバスはコンポーズのキャンバスであり、チームのプロジェクトではありません。</figcaption></figure>
+<h3 id="judge-board">審査ボード</h3>
+<p>ビルドレースの間は、審査ボードの上部に <strong>レース表示</strong> が出ます（<em>ビルドレース：E1、E2、E3</em> を参照）。</p>
+<figure id="g76"><img src="guide_ja/g-76.jpg" alt="審査ボード（番号付きの吹き出し）" loading="lazy" width="1600" height="778"><figcaption>サンプルのチーム：(1) 審査ボードは、すべてのチームをライブで表示します · (2) 完全なPAE、またはまだ開いているチェックの数 · (3) チームが凍結済み · (4) チームをクリックすると、その全体のビューが開きます。</figcaption></figure>
+<figure id="g77"><img src="guide_ja/g-77.jpg" alt="あるチームの読み取り専用のビュー（番号付きの吹き出し）" loading="lazy" width="1600" height="1111"><figcaption>(1) 全チームに戻る · (2) そのチームのモデル。ライブで更新されます · (3) そのチームのチェックと読み。質問の材料になります。</figcaption></figure>
+<h2 id="workbench">ワークベンチ</h2>
+<p>ワークベンチは、コースのためのチームの作業が、すべて1つのモードの中に置かれる場所です。レンズ、4日間で組み立てるプロジェクト、ノートブック、保護計画。チーム自体はヘッダーで選びます（<em>チーム、役割、トレーナー</em> を参照）。役割の決まった3つの列があります。<strong>左に自分の作業</strong>（レンズ、次に <em>あなたの作業</em> の下に、プロジェクト、ノートブック、保護計画）、<strong>中央に表</strong>（作業中のノートブック、保護計画、またはプロジェクト）、<strong>右に出典</strong>（固定。レンズを通して表現を見るビューと、その下の読書パネル）。ビルドと同じ形です。左にパレット、中央にキャンバス、右にインスペクター。</p>
+<h3 id="getting-started">はじめに</h3>
+<p>ツールが順序を求める場所ではどこでも、番号の付いたステップとして、1つの口調でそう伝えます。ステップは、あなたがどこにいるかを知っています。済んだステップにはグレーの印が付き、次のステップには黒いピルが付きます。ワークベンチの最初のページ：<strong>1 · 自分のチーム</strong>（ヘッダーで選び、名前を付け、業種を選ぶ） · <strong>2 · レンズを設定する</strong> · <strong>3 · ノートブックを開始</strong> · <strong>4 · プロジェクト</strong>。空のノートブック：1 · レンズを設定する · 2 · 出典からピン留めする · 3 · レンズに質問する · 4 · ノートを書く · 5 · エクスポートまたは投稿する。空のキャンバス：1 · 業種を選ぶ · 2 · アイコンをドラッグする · 3 · 次のアイコンを、その上か横に置く · 4 · 右のパネルを読む · 5 · ワークベンチに投稿する。保護計画：1 · 名前を付ける · 2 · PAEを入れる · 3 · 各PAEに印を付ける · 4 · マトリクスで開く。チームのポップオーバー：1 · 私たちのチーム · 2 · チーム名 · 3 · 私たちの業種。</p>
+<figure id="g78"><img src="guide_ja/g-78.jpg" alt="4つのステップを表示した空のワークベンチ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ステップ。済んだものには印、次のものが示されます · (2) レンズの枠 · (3) あなたの作業：プロジェクト、ノートブック、保護計画。最初のノートブックができるまでは、説明の1行が付きます：プロジェクトは提出するもの、ノートブックは考える場所、保護計画は1つの目標をめぐるセキュリティ行為のサンドボックスです。</figcaption></figure>
+<h3 id="the-left-panel-lens-project-notebooks-protection-plans">左のパネル：レンズ、プロジェクト、ノートブック、保護計画</h3>
+<p>パネルは、設定、次に作業、と読めます。<strong>レンズ</strong> は、業種と、スコープ内のフレームワークです。見出しの <em>レンズとは？</em> が説明を開きます。<em>業種は、ビルドのアイコンに名前を与え、フレームワークを選びます。PAEがレンズに入るのは、そのフレームワークのステートメントの1つが、一覧にあるフレームワークから来ているときです。すべての件数、一覧、答え、保護計画のギャップの一覧は、レンズを通して読まれます。業種はコースの間は固定で、フレームワークは絞ったり広げたりできます。</em> 閉じた状態では、枠は2つの行と件数を示します（<em>Industry · Retail bank · payments ›</em>、<em>対象フレームワーク · 14 ›</em>、<em>2,481 of 3,092 PAEs in the lens</em>）。どの行からも開けます。虫眼鏡の印は、レンズの名前が出るすべての場所（見出し、パネルの最上行、パンくず、出典の見出し、ブロックの見出し）に付きます。その下が <strong>あなたの作業</strong> です。<strong>プロジェクト</strong>（作業時間。日ごとの済んだチェックが付きます。クリックするとプロジェクトが開きます）、<strong>ノートブック</strong>（いくつでも作れます。クリックで切り替え、+ new で新しく始めます）、そして同じ形の <strong>保護計画</strong>。どの枠も見出しまで折りたためます。折りたたむと、ノートブックと保護計画は、開いているものだけを示します。この選択はこのブラウザーに保存され、パネル全体は、ノートパソコンの画面にスクロールなしで収まります。</p>
+<figure id="g79"><img src="guide_ja/g-79.jpg" alt="ワークベンチの左のパネル（番号付き）" loading="lazy" width="1600" height="789"><figcaption>(1) 閉じたレンズ：業種とスコープ内のフレームワーク。各行がボタンです。見出しに what is the lens? · (2) あなたの作業 · (3) プロジェクト。日ごとの済んだチェック付き · (4) ノートブック。+ new · (5) 保護計画。</figcaption></figure>
+<h3 id="the-right-panel-the-sources-and-the-reading">右のパネル：出典と読書パネル</h3>
+<figure id="g80"><img src="guide_ja/g-80.jpg" alt="右のパネル：レンズを通して表現を見るビューと、その下の読書パネル（番号付き）" loading="lazy" width="1600" height="789"><figcaption>(1) レンズを通して表現を見る：対象、脅威、セキュリティ行為、義務（フレームワーク自身のステートメント）、セキュリティドメイン。それぞれUSMの色で、件数が付きます · (2) 絞り込み欄 · (3) 行をクリックして読みます。＋ でノートブックにピン留めします · (4) 出典のすぐ下の読書パネル：クリックした行についてのレジストリの読み、または質問の行で尋ねた問いへの答え。＋ ノートに追加 で表に置きます。表とパネルの間のバーをドラッグして、幅を変えられます。</figcaption></figure>
+<h3 id="intersections-narrow-one-tab-by-another">交差：あるタブを別のタブで絞る</h3>
+<figure id="g81"><img src="guide_ja/g-81.jpg" alt="対象と脅威を選び、その交差にあるセキュリティ行為を表示（番号付き）" loading="lazy" width="1600" height="789"><figcaption>(1) 右のパネルの上部に、∩ でつないだ選択：ここでは対象と脅威。選択の × で外すと、集合は再び広がります · (2) 交差にあるPAEの数。Pin は1つの一覧としてノートブックに入れ、Ask は質問の行に書き込み、Plan は保護計画に追加し、Clear はすべての選択を外します · (3) タブ · (4) その対象とその脅威に対するセキュリティ行為。</figcaption></figure>
+<p>どのタブでも、行をクリックすると、それを読むと同時に選択します。すると、ほかのすべてのタブは、交差にあるものだけを件数とともに示します。対象を選ぶと、脅威のタブは、それに届く脅威クラスだけを示します。脅威を選ぶと、セキュリティ行為のタブは、その組み合わせに対する行為だけを示します。義務のタブはその背後にあるフレームワークのステートメントだけを、セキュリティドメインのタブはそれらが属するセキュリティドメインだけを一覧にします。順序は問いません。セキュリティ行為やフレームワークのステートメントから始めて、それが何を、何から保護するのかへさかのぼることもできます。選択した行をもう一度クリックすると、選択が外れます。</p>
+<p><strong>0 · n</strong> と表示されたグレーの行はギャップです。レジストリにはそこにn件のPAEがありますが、スコープ内のフレームワークがそれについて何も述べていないため、あなたのレンズを通るものがありません。義務とセキュリティドメインは、交差のPAEを少なくとも1つ述べている、または含んでいるステートメントとセキュリティドメインに絞られます。</p>
+<h3 id="the-table-and-the-reading">表と読書パネル</h3>
+<figure id="g82"><img src="guide_ja/g-82.jpg" alt="ブロックのあるノートブックと読書パネル（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ノートブックのタイトル。+ Note と + Heading でブロックを追加します。Export は、すべてのPAEのIDと引用を付けて、ノートブックをMarkdownでダウンロードします。Delete で削除します。Expand で、表と出典がウィンドウいっぱいになります · (2) 質問の行とその案内。バーの下がノートブックです · (3) ピン留めした一覧。見出しまで折りたたまれています：種類、タイトル、件数、読んだときのレンズ。山形の印で開きます · (4) 4色のPAEカード。開いた状態 · (5) 自分の言葉で書いたノート。ブロックは ↑ ↓ で動かし、✕ で消します · (6) 右の出典の下の読書パネル：手元の項目についてレジストリが知っていること。表現、グラフ、脅威レジストリ、そのステージ、ビルドで開くリンクが付きます · (7) ＋ ノートに追加 は、表示されているものを、選択したブロックの後に、表へ置きます。</figcaption></figure>
+<p><strong>ブロックは折りたためます（2026年11月6日）。</strong> データのブロック（ピン留めしたPAE、一覧、質問への答え、ビルド、フレームワークのステートメント）にはすべて<strong>見出し</strong>があります。山形の印、小さな大文字で書いた種類（PAE · List · Ask · Build · Statement）、タイトル、そしてグレーの文脈です（<em>22 PAEs · lens Retail bank · payments</em>。質問なら、問いとその範囲。ビルドなら、アイコンとリンクの数と、元になった例。ステートメントなら、それに答えるPAEの数）。山形の印で、ブロックを見出しまで閉じ、また開きます。この状態はノートブックとともに保たれます。見出しのブロックとノートには、この見出しはありません。</p>
+<p><strong>拡大（2026年11月5日）。</strong> ノートブック、保護計画、プロジェクトのツールバーには <strong>拡大</strong> があります。メインの領域がウィンドウいっぱいになり、左のパネルとヘッダーは隠れます。ノートブックをスクロールしても、質問の行は固定されたままです。拡大した状態では、ツールバーに <strong>Hide sources / Show sources</strong>（幅の広いノートブックを中央に）と <strong>全画面を終了</strong> が出ます。Esc でも終了します。プロジェクトでは、ページ全体が拡大されます（日のタブ、チェック、ノート、キャンバス、サイド列）。キャンバス自身の ⤢ は、キャンバスだけを拡大するために残っています。</p>
+<p>一覧または答えの <strong>Find in these … PAEs</strong> の欄に入力すると、該当するPAEだけが残り、件数の横に2つのリンクが現れます。<strong>Pin n</strong> は、該当するものを独立した一覧としてノートブックに残します（一覧とあなたの言葉からタイトルが付きます。例：<em>Information Lifecycle · &quot;rest&quot;</em>）。<strong>質問</strong> は、一覧とあなたの言葉を質問の行に書き込み、レンズまたはノートブックに尋ねられる状態にします。</p>
+<p>表のPAEカードはすべて、<strong>開く</strong> で終わります。表現（PAEページ）、グラフ（PAEと、それがつながるすべてのもの）、脅威レジストリ（その対象 × 脅威のセル）、そのステージ、ビルド（キャンバス上のPAE）。対象、脅威、セキュリティドメインについてピン留めした一覧にも、脅威レジストリ、表現、グラフへの同じ行があります。ヘッダーの戻る矢印で、ノートブックに戻ります。</p>
+<h3 id="project-the-work-period">プロジェクト：作業時間</h3>
+<p>研修の各日の終わりに、チームは自分たちの1つのプロジェクトに取り組みます。対象を組み立て、リスク管理の優先順位を当てはめ、脅威を見つけ、そして保護し、証明します。<strong>プロジェクト</strong> の枠がそれを開きます。3日間で組み立て、コースのために保存される、チームのキャンバスです。上に日の帯、今日の課題、ノートがあり、周りにビルドの道具があります。これはワークベンチの1ページです。ワークベンチのアイコンは点灯したままで、パンくずの <strong>ワークベンチ</strong> でノートブックに戻れます。そのため、プロジェクトが、ゲームや、ページからの「このPAEをビルド」で上書きされることはありません。ナビゲーターは、最後に使っていた場所で再び開きます。モード、キャンバスのズーム、スクロール位置は、ブラウザーごとに記憶されます。</p>
+<figure id="g83"><img src="guide_ja/g-83.jpg" alt="業種、日の帯、課題を表示したプロジェクトのページ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 作業時間のバー。左から：アイコンと課題を隠す（左のパネル。アイコンと課題を表示 で戻ります）、プロジェクトのピル、2日目からのBIAのアイコンと3日目からのコンプライアンスのアイコン（それぞれ独立したボタン）、チェックのピル（Check · Day 1 · 3 of 8。その日の色で、その日が済むと緑）、課題のピル · (2) 右に離して置かれたチーム：全チームのプロジェクト（作業時間の審査ボード）と、チームを表示 · (3) 1 · 業種。一度だけ選びます。チーム名と一緒に設定したものなので、キャンバスに最初のアイコンが置かれるとグレーになります（トレーナーは変更できます） · (4) 2 · 今日：日の帯。1日目 価値、2日目 脅威とリスク、3日目 保護と保証、4日目 発表。それぞれ進み具合が付きます · (5) 3 · 今日の課題。最初の言葉まで折りたたまれています（more ▾ で開きます）。そして 4 · 下のキャンバスで組み立てる。今日のチェックが付きます · (6) 5 · 今日のノートを書く。自分の言葉で。チェックに数えられます · (7) 道具の行：テキストとしてコピー、ワークベンチに投稿、<strong>ファイル ▾</strong>（保存したプロジェクトを読み込む（新しい日や新しいノートパソコンのため）、バックアップとしてのダウンロードとファイルの読み込み、キャンバスをクリア）、そして 拡大。Hide brief で、キャンバスに場所を譲ります。元に戻すとやり直しはヘッダーにあります。</figcaption></figure>
+<p><strong>チェックのビューは日に従います。</strong> プロジェクトでは、チェックのビューは日から始まります。その日の色の <em>4日間の1日目</em> のチップ（金、赤、青、オレンジ。その日のチェックが済むと緑）、その日のタイトルと目標、<em>この作業時間の終わりまでに 8 項目中 n 項目</em>。次に今日のチェック、次に <em>PAE 全体 · 後日の分</em>（3日目までは薄く表示）です。こうして、1日目のチームが、脅威、セキュリティ、保証を求められることはありません。どの行も、キャンバス上のそのアイコンを指します。</p>
+<p><strong>1日目が求めるのは、最小限ではなく、価値モデルの形です。</strong> ルートに1つのデジタルシステムがあり、すべての価値プロセスがその中に構成されていること。価値プロセスが2つ以上あること（数が表示されます）。<em>分離された</em> プロセスにはサブプロセスが2つ以上あること（<em>2 of 2</em>）。価値プロセスは、その人間と資産を名指しできるところで、分離せずに止めてもかまいません。すべての最下層のプロセスを価値資産が支えていること（1.1、<em>6 of 7</em>）。すべての価値資産に3つのコンポーネント（価値コード1つ、価値データ1つ、価値ハードウェア1つ）があること（<em>5 of 6</em>）。すべての最下層のプロセスを人間が運用していること（1.2）。すべてのコード、データ、ハードウェアを人間がコントロールしていること（1.3）。そして、人間は運用するかコントロールするかのどちらかで、両方ではないこと。チェックは8つで、レースE1と同じ8つです（2026年11月28日の裁定）。業種はチェックではありません。ステップ <em>1 · 業種</em> がすでに印を持っています。満たされていない行をクリックすると、キャンバスは、まだ満たしていないプロセスや資産を正確に輪で囲みます。<strong>課題</strong>のピルは、同じ場所を、それぞれ何をすべきかとともに一覧にします（ビルドの <em>課題</em> を参照）。2026年12月4日から、プロジェクトではこれらのチェックのルールを一覧に当てはめるので、コンポーネントのない資産、デジタルシステムのないキャンバス、2つ目のデジタルシステムも、それぞれ対処とともに一覧に載ります。読み上げの <strong>キャンバス上の要素</strong> と <strong>価値モデルの構造</strong> が、照らし合わせるための目録です。要素の種類ごとの数、次に DS → 価値プロセス → サブプロセスと、誰が運用し、何が支え、誰がコントロールするか。2日目は、この目録から最も重要な対象を選びます。</p>
+<figure id="g84"><img src="guide_ja/g-84.jpg" alt="1日目のプロジェクトのチェックのビュー：日のチップ、目標、今日のチェック（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) Day 1 of 4、金。8つすべてが済むと緑 · (2) 目標 · (3) n of 8 by the end of this work period · (4) 今日のチェック：✓ は緑、✗ は赤。それぞれクリックできます · (5) The whole PAE · later days。薄く表示。</figcaption></figure>
+<p><strong>2日目</strong>は、対象への脅威、最も重要な対象とその理由、脅威のステートメント（脅威がXを行う → 対象Yに → リスクZを生む）、そして残余リスクを誰が受容するかを求めます。<strong>3日目</strong>は、ポリシー、セキュリティプロセスと資産、検証者と報告者、つまりエンドツーエンドのPAEを求めます。3日目のチェックには、<em>BIA：最も重要なプロセスが緊急から出て…</em> と <em>コンプライアンス：プロジェクトを2つの規制に射影し、それぞれを選んでマッピングする · 2 中 n</em> が含まれます（<em>コンプライアンス</em> を参照）。3日目のチェックは9つです。2026年11月17日から、保護計画は4日間のプロジェクトの一部ではなくなりました。保護計画を求めていた2つのチェックと、ステップ <em>6 · この対象のためのプログラム</em> はなくなり、計画はワークベンチの中の独立したサンドボックスになりました（<em>保護計画</em> を参照）。<strong>4日目</strong>は発表です。プロジェクトは、チームが5つのパスで発表するものです（トレーニングの <em>4日目 · チャンピオンシップ</em> を参照）。</p>
+<p><strong>プロジェクトとBIA。</strong> 2日目から、プロジェクトのページの上部のバーに <strong>BIAのアイコン</strong> が出ます。プロジェクトのピルの横の独立したボタンで、このプロジェクトのビジネスインパクト分析を開きます。プロジェクトのピルで戻ります。3日目からは、その横に <strong>コンプライアンスのアイコン</strong> が並びます（<em>コンプライアンス</em> を参照）。ヘッダーにBIAのアイコンはありません。チェックがBIAを取り込みます。2日目：<em>最も重要なプロセスの最下層プロセスすべてに、それ自体またはその下のものに脅威が付いている</em> と <em>BIA：最も重要なプロセスを採点し、マップに置いた</em>。3日目：<em>BIA：最も重要なプロセスが緊急から出て、その脅威すべてにキャンバス上でセキュリティと検証がある、各行に決定がある</em>。バーの選択欄 <strong>プロジェクトの例</strong> は、3つの完成したプロジェクト（リテール銀行、病院、化学プラント）のいずれかを、学習用に開きます。開いている間、あなたのチームのためには何も保存されません。キャンバスでは、インスペクターの <strong>この下のすべて · n</strong> が、アイコンとその下にあるすべてを点灯します。<strong>外部デジタルシステム</strong>（グレー、ブラックボックス）は第三者を表します。これらはすべて、この章の次の <em>BIA</em> の章で説明します。</p>
+<h3 id="protection-plans">保護計画</h3>
+<figure id="g85"><img src="guide_ja/g-85.jpg" alt="ワークベンチの保護計画（番号付き）" loading="lazy" width="1600" height="1067"><figcaption>(1) 左のパネルの、ノートブックの下にある保護計画。矢印で完全な一覧が開き、+ new で新しく始めます · (2) 名前、マトリクスで開く、CSVをエクスポート、削除、拡大 · (3) 保護計画とは何かを示す1行、続いて所有者、ルール、ノート · (4) 含まれるPAEの数。実施中、計画済み、未計画、ルールによるもの、手で追加したもの、除外したものの数 · (5) セキュリティドメイン別にまとめた各PAE。各グループは1行に折りたためます。状態は 実施中 · 計画済み · 未計画。× で外します。保護計画を開いている間も、出典は右に残ります。</figcaption></figure>
+<p>保護計画は、1つの目標（たとえば1つの脅威クラス）のためのサンドボックスです。それに答えるセキュリティ行為を集め、それぞれに計画済みまたは実施中の印を付けます。その中のものは何も採点されず、プロジェクト、そのBIA、コンプライアンスのビューには一切影響しません。ページの最初の行がそう述べています。保護計画はPAEの集合で、作業のしかたに合わせて作ります。ルールで、手で、またはその両方です。<strong>ルール</strong>は、質問機能と同じ書き方の問いで、PAEを取り込み、レジストリが大きくなっても生きたままです。<strong>計画に追加</strong> は、どこからでもPAEを手で追加します。PAEページ、マトリクスで読むPAE、読書パネル（＋ 計画に追加 は ＋ ノートに追加 の隣にあり、PAE、対象、脅威クラス、セキュリティドメイン、義務、答えの中のグループに使えます）。ピン留めと質問の隣の <strong>計画</strong> は、絞り込んだ一覧や交差のPAEを追加します。× でPAEを外します（ルールが取り込んだものは、ページの下部で戻すまで外れたままです）。各PAEは、<strong>実施中</strong>（いま動いている）、<strong>計画済み</strong>（将来のため）、<strong>未計画</strong>（計画のスコープにあるが、まだ決めていない）のいずれかです。ルールが取り込んだPAEも、手で追加したPAEも、<strong>未計画</strong>から始まります。<em>all: active · planned · unplanned</em> でセキュリティドメイン全体を一度に設定でき、マトリクスでは、読んでいるPAEに同じ切り替えと <em>削除</em> が付きます。保護計画を削除すると、一覧の次の計画が開きます。トーストの <em>Undo</em> で復元できます。</p>
+<p><strong>脅威レジストリからの入り口（2026年11月17日）。</strong> 脅威クラス、または対象 × 脅威のビューには、見出しの下に <strong>この脅威の保護計画を開く</strong> があります。その脅威のための計画を1つ開きます。名前は、脅威クラス（対象を選んでいるときは対象も）に <em>· 保護計画</em> を付けたもので、その脅威に対するレンズのセキュリティ行為が入っており、最初はすべて未計画です。もう一度クリックすると同じ計画が再び開き、別の計画は作られません。これが主な入り口です。脅威から始め、そのセキュリティ行為のうち、どれが実施中で、どれが計画済みかを決めます。</p>
+<figure id="g86"><img src="guide_ja/g-86.jpg" alt="脅威レジストリの「この脅威の保護計画を開く」（番号付き）" loading="lazy" width="1600" height="689"><figcaption>(1) 選んだ脅威クラス · (2) この脅威の保護計画を開く · (3) 計画に入るセキュリティ行為：この脅威クラスに対するレンズのセキュリティ行為。</figcaption></figure>
+<p><strong>4日間のプロジェクトの外へ（2026年11月17日）。</strong> v602までは、プロジェクトから「プログラム」を作ることができ、3日目のチェックに数えられていました。いまは違います。プロジェクトのページにそのためのステップはなく、3日目のチェックは9つです。その日より前にプロジェクトから作った計画は残り、ほかの計画と一緒に一覧に出ます。</p>
+<figure id="g87"><img src="guide_ja/g-87.jpg" alt="マトリクスに表示した保護計画（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 実施中は青、計画済みは緑、未計画は黒、計画の外のPAEはグレー · (2) セキュリティドメインの全PAEに対する、実施中、+ 計画済み、+ 未計画。</figcaption></figure>
+<p>レンズとノートブックに並ぶ3つ目の選択肢 <strong>Ask the plan</strong> は、計画のPAEだけに問いを投げます：<em>where are my gaps</em>、<em>which threats</em>、<em>which frameworks</em>。<strong>CSVをエクスポート</strong> は、計画のPAEを、セキュリティドメイン、ステージ、ステップ、状態、由来（ルールまたは追加）、4つの概念、それを述べるフレームワークとともにダウンロードします。</p>
+<h3 id="ask-the-lens-or-this-notebook">レンズに、またはこのノートブックに質問する</h3>
+<figure id="g88"><img src="guide_ja/g-88.jpg" alt="表の上に開いた答えのシート（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 言葉による質問：how many …、what / which assets · threats · security acts · frameworks · security domains · stages · levels · evidence · kinds …、または where are my gaps …。and、or、not でつなげます · (2) 答えのシートが表の上に開きます：質問がどう読まれたか、件数、件数を棒で示したグループ、または3つのギャップの報告（レンズ内のどのフレームワークも述べていない保証、あなたのフレームワークが何も述べていない対象 × 脅威のセル、何も述べていないスコープ内のフレームワーク）。行をクリックするとそのグループが開きます（← Back to the answer で戻ります） · (3) ＋ ノートに追加 は答えをブロックとして残し、シートを閉じます。✕、Esc、または外側のクリックで閉じます · (4) 同じ答えは、右の読書パネルに残ります · (5) 質問の切り替え：レンズ、ノートブック、計画。</figcaption></figure>
+<p>用語には、対象、脅威クラス、セキュリティドメイン、フレームワーク、レベル（L1–L3、data、code、hardware、process、people、asset、system）、V* または S* のサイド、行為の種類（preventive、detective、corrective、policy）、明示または推定の保証、悪意または善意、<em>via controller</em>（コントロールのリンク 1.3 または 3.5 を持つPAE）、ATT&amp;CKのID、または任意の言葉が使えます。<em>controls</em> は、いまもセキュリティ行為を指す言葉として理解されます。質問が対象と脅威を名指しし、そのセルが空の場合、答えは、レジストリにそこに何もないのか、あなたのレンズにだけないのかを示し、答えを持つ隣のセルを一覧にします。ワークベンチが読めない質問には、理解できる4つの形が返されます：<em>which … for …</em>、<em>how many … for …</em>、<em>gaps for …</em>、and / or でつないだ言葉。</p>
+<p>質問の前の切り替えは、何に尋ねるかを示します。<strong>レンズ</strong>（業種とフレームワークが通すすべてのPAE）、<strong>このノートブック</strong>（ノートブックが持つPAEだけ：PAEカード、ピン留めした一覧、フレームワークの引用、レンズの答え）、または<strong>計画</strong>です。ノートブックへの質問は、自分の作業集合についての質問です。ここにセキュリティ行為がいくつあるか、どの脅威に答えているか、どれに明示された保証がないか。網羅性のギャップは、レンズへの質問のままです。ノートに追加したノートブックの答えは、答えたときのまま保たれます。レンズの答えは、レンズが変わると再実行されます。</p>
+<p>グループ分けする答え（どの対象、どの脅威、どのセキュリティ行為、どのフレームワーク …）は、数えているもののUSMの色で棒を描きます。対象は金、脅威は赤、セキュリティ行為は青、フレームワークと保証はオレンジ。保証についての質問は、すべての棒をオレンジで描きます。棒をクリックすると、読書パネルにそのPAEだけが表示され、＋ ノートに追加 で一覧として残せます。<strong>← 回答に戻る</strong>、またはヘッダーの戻る矢印で、1歩ずつ戻れます。</p>
+<p>ノートブックと保護計画は、ブラウザーに、そしてチームを選んだ後はコースの共有ストレージに保存されます。Export が、手元に残す写しです。</p>
+<h3 id="teams-roles-and-the-trainer">チーム、役割、トレーナー</h3>
+<p>ナビゲーターは、コース全体のための1つのページです。8つのチーム、そのTA、そしてトレーナーが使います。<strong>チームのポップオーバー</strong>は、ヘッダー右上の、ステータスを表示する<strong>チーム</strong>のボタンから開きます（<em>チーム | チームを選択 ⌄</em>、その後は <em>チーム | Team 3 · リード · 共有済み ✓ ⌄</em>）。<strong>1 · 私たちのチーム</strong>は一度だけ選び（Team 1 … Team 8）、チームは自分たちに <strong>2 · チーム名</strong> を付け、<strong>3 · 私たちの業種</strong>、つまりコースで集中する業種を選びます。業種は、チーム全体のワークベンチのレンズとプロジェクトのコンテキストを決め、一度選ぶと<strong>コース期間中は固定</strong>されます（<em>· コース期間中は固定</em> という1行になり、プロジェクト自身の業種の選択欄は、キャンバスにアイコンが置かれるとすぐにグレーになります）。変更できるのはトレーナーだけです。スコープ内のフレームワークは自由なままです。業種の固定は、ワークベンチ（レンズとプロジェクト）にだけ及びます。ビルドのコンポーズ、表現、脅威レジストリ、グラフでは、チームはどの業種でも探索できます。それ以降、チームのプロジェクト、ノートブック、保護計画は、そのチームの名義でコースの共有ストレージに保存されるので、ノートパソコンが変わってもチームに付いていき、ブラウザーを消去しても残ります。同じ選択が審査ボードにも使われます。2026年11月20日から、選択はブラウザーで固定されなくなりました。トレーナーが各アカウントをチームに固定し（下の <em>アカウントと色</em> を参照）、それまではチームが変更できます。チームは自分たちの作業を見て、審査ボード以外で、ほかのチームのプロジェクトを見ることはありません。</p>
+<p><strong>役割（2026年11月9日）。</strong> チームごとに1台の機器がチームのプロジェクトを持ち、ほかの機器はその横で作業します。</p>
+<table>
+<thead>
+<tr>
+<th>役割</th>
+<th>決まり方</th>
+<th>書き込むもの</th>
+<th>見えるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>リード</strong></td>
+<td>チームに最初に参加した機器。または、トレーナーが解除した後の <em>リードを引き受ける</em></td>
+<td>チームのプロジェクト、チームのノートブックと保護計画</td>
+<td>メンバーからの <em>提案</em>。チームのポップオーバーの <em>From members</em></td>
+</tr>
+<tr>
+<td><strong>メンバー</strong></td>
+<td>同じチームに後から参加したノートパソコン</td>
+<td>自分のサンドボックス。チームのためにバックアップされ、チームのものを上書きすることはありません</td>
+<td>自分のサンドボックス。<em>私たちのプロジェクト · 読み取り専用</em>。自分の提案に対するリードの判断</td>
+</tr>
+<tr>
+<td><strong>TA</strong></td>
+<td>トレーナーがそのマシンの行で <strong>TA</strong> を選びます。または、チームのポップオーバーで、トレーナーコード + チーム → <em>TAビュー</em></td>
+<td>何も書き込みません</td>
+<td>1つのチームのプロジェクト、ノートブック、保護計画（読み取り専用）。全チームのプロジェクト</td>
+</tr>
+<tr>
+<td><strong>トレーナー</strong></td>
+<td>ページの所有者</td>
+<td>自分のプロジェクト。<em>Work as</em> でそのチームとして作業するときは、そのチームのもの</td>
+<td>すべて：各チームのワークベンチ、チームのポップオーバーの審査員・チーム・アカウントの一覧、スコアボード、ダッシュボード</td>
+</tr>
+<tr>
+<td><strong>審査員</strong></td>
+<td>トレーナーがアカウントの行で <strong>審査員</strong> を選びます（2026年11月30日）。または、チームのポップオーバーで、トレーナーコード → <em>審査員ビュー</em></td>
+<td>何も書き込みません</td>
+<td>そのアカウントのすべてのマシンで、全チームのプロジェクト。4日目ボードの付いたスコアボード。どのチームにも入りません</td>
+</tr>
+</tbody>
+</table>
+<p>ステータス行が、あなたがどれであるかを示します。<em>Team 3 · リード · 共有済み ✓</em>、<em>Team 3 · メンバー · サンドボックス</em>、<em>TA · Team 3 · 読み取り専用</em>、<em>トレーナー · 共有済み ✓</em>。トレーナーがリードを解除し、まだどの機器も引き受けていないときは <em>Team 3 · リードなし ⚠</em> です。審査員のアカウントのマシンでは <em>審査員 · 全チーム</em> です。</p>
+<p><strong>アカウントと色（2026年11月20日）。</strong> ブラウザーによる固定はなくなりました。誰がどこにいるかは、トレーナーが自分のページのチームのポップオーバーから管理します。 2026年11月30日から、このポップオーバーは <strong>1つの一覧</strong> です。審査員、8つのチーム、そしてチームのないアカウントが並びます。チームは、開くまでは1行（マシンの数、リードまたは <em>✗ リードなし</em>、最後に見えた時刻）で、開くと、そのリード、アカウント、マシンが同じ列に並びます。<strong>すべて開く</strong> と <strong>すべて閉じる</strong> はすべてのグループに働き、開いているグループはこのブラウザーで記憶され、<strong>チーム、マシン、名前を検索…</strong> は閉じたグループの中も探します。一覧の上には <strong>審査員</strong> を示す行と、マシンのあるチーム、マシン、TA、リードの数を数え、マシンがあるのにリードのいないチームを名指しする帯があります。</p>
+<ul>
+<li><strong>アカウント。</strong> 各チームは、自分たちのアカウントで、最大9台のマシン（TA 1名とメンバー8名）からサインインします。アカウントがナビゲーターを開くと、すぐに一覧に、4文字の印（そのアカウント自身のチームのポップオーバーにも <em>アカウント #XXXX</em> として同じ印が表示されます）、そのマシンで入力された名前、開いた時刻とともに表示されます。トレーナーがその行でチームを選ぶまでは <strong>未割り当て</strong> の下に（アカウントが自分でチームを選んだときは <em>未割り当て · 選択済み：Team 1</em>）、選んだ後はそのチームの下に並びます。割り当てたアカウントでサインインしたすべてのマシンは、どのブラウザーでもそのチームになり、変更できなくなります。トレーナーが割り当てていないアカウントは、自分でチームを選び、変更もできます。同じ選択欄で <strong>審査員</strong> も選べます（下の <em>審査員</em> を参照）。トレーナーはアカウントに <strong>ラベル</strong>（たとえばサインインに使うアドレス）を付けて、誰のアカウントかを分かるようにできます。</li>
+<li><strong>あなたは何色ですか？</strong> 各メンバーは、チームのポップオーバーで一度だけこれに答えます。<strong>ゴールド</strong>、<strong>レッド</strong>、<strong>ブルー</strong>、<strong>オレンジ</strong> のいずれかを選び、名前を入れます。色はメンバーの役割です。ゴールドは価値、レッドは脅威、ブルーはセキュリティ、オレンジは保証です。それ以降、その機器のページには<strong>その色の枠</strong>が付き、チームのボタンにも同じ色の輪が付き、ワークベンチの一覧はその系統（対象、脅威、セキュリティ行為、義務）で開きます。各色を2名のメンバーが担当します。9名のチームでは、1つの色を3名が担当します。 <strong>名前は必須です</strong>（2026年11月27日）：欄には <em>ここにお名前を入力してください</em> と表示され、入力するまで点滅します。チームを選んで名前のない機器では、チームのポップオーバーが自動的に開き、名前を入力するまで閉じられません。トレーナー、TAビュー、チームのない機器は対象外です。</li>
+<li><strong>マシン。</strong> 開いたチームには、マシンが1行ずつ並びます。マシンの名前（<em>マシン 2-1</em>、色を選ぶと <em>ゴールド 2-1</em>）、リードのマシンには <strong>LEAD</strong>、そのマシンで入力された名前、マシンのコード、アカウントの印、ナビゲーターを最後に開いた時刻、そして選択欄（<em>未選択</em>、金、赤、青、オレンジ、<strong>TA</strong>）です。トレーナーが設定したものが、メンバー自身の答えより優先されます。<strong>TA</strong> にすると、そのマシンはコードを入れずに自分のチームの読み取り専用のTAビューになります。元に戻せるのはトレーナーだけで、色か <em>未選択</em> を選びます。リードでないマシンの行にある <strong>リードにする</strong> は、そのマシンをチームのリードにします（2026年11月30日）。コースのルールでは、リードは金のメンバーです。<strong>削除</strong> はマシンの行を取り除き、TAの設定も一緒に消します。作業は何も消えず、使用中のマシンは自分で戻ってきます。ラベルは、そのマシンのUSMの色の文字だけで、ピルはありません。</li>
+</ul>
+<p><strong>名前の付いたマシン（2026年11月25日）。</strong> トレーナーのチームポップオーバーでは、どのマシンにも、色、チームの番号、その色の中での番号（参加した順）からなる名前が付きます：<em>ゴールド 8-1</em>、<em>レッド 8-2</em>、色を選ぶまでは <em>マシン 8-3</em>、<em>TA 8</em>。最後にナビゲーターを開いた日付と時刻も付きます。<strong>削除</strong> は一覧からマシンを1台取り除きます。<em>名前も色もない n 台のマシンを削除</em> は、テストのセッションや閉じたウィンドウを、2回のクリックでまとめて取り除きます。チームのリードは削除されず、使用中のマシンは自動的に戻ります。上部の <strong>チーム、マシン、名前を検索…</strong> は、入力したすべての語を含むものだけを残します。ポップオーバーの左端または下端をドラッグすると、幅や高さを変えられます。<strong>使い方</strong> で説明が開きます。 <strong>同じ人 · 古いマシンを置き換える</strong>（2026年11月27日）は、同じチームの古いマシン（最後に見えたのが2分以上前）と同じアカウント、同じ入力名を持つマシンに表示されます。1回のクリックで、色またはTAの設定と、古いマシンがリードを持っていた場合はリードが新しいマシンに移り、古いマシンは一覧から消えます。別のブラウザーで戻ってきたメンバーは、こうして自分の場所を保ちます。名前の大文字と小文字、空白の違いは区別しません。</p>
+<figure id="g89"><img src="guide_ja/g-89.jpg" alt="トレーナーのチームのポップオーバー：審査員、チーム、アカウントの1つの一覧（番号付き）" loading="lazy" width="1600" height="1111"><figcaption>(1) トレーナーのページのチームのボタン · (2) 審査員と、帯：マシンのあるチーム、マシン、TA、リード · (3) すべて開く · すべて閉じる。検索は上部にあります · (4) 開いたチーム：リードの行と解除 · (5) マシン：名前と LEAD、入力された名前、マシンのコード、アカウントの印、最後に見えた時刻、色またはTA · (6) リードでないマシンの「リードにする」と「削除」 · (7) 審査員のグループ：審査員に設定したアカウント。</figcaption></figure>
+<p><strong>審査員（2026年11月30日）。</strong> トレーナーは、アカウントの行で <strong>審査員</strong> を選びます。それ以降、そのアカウントでサインインしたすべてのマシンは、コードなしで審査員ビューになります。すべてのチームのプロジェクトを読み取り専用で見られ、どのチームにも入りません（入っていたチームからは外れます）。そのチームのボタンは <em>審査員 · 全チーム</em> と表示され、そのマシン自身のポップオーバーには <em>トレーナーが設定</em> と出ます。審査員は、トレーナーの一覧の最初に、印とナビゲーターを最後に開いた時刻とともに並びます。審査員は、4日目ボードの付いたスコアボードも見られます。4日目のスコアのビューはトレーナーだけのものです。トレーナーがアカウントを設定していないマシンでは、これまでどおりトレーナーコードで審査員ビューを開けます。</p>
+<p><strong>リードの交代（2026年11月30日）。</strong> チームのプロジェクトを書き込むのは1台だけです。別のマシンがリードになるとき（トレーナーの <strong>リードにする</strong>、解除の後の <strong>リードを引き受ける</strong>、リード自身のポップオーバーからの <strong>リードを引き継ぐ</strong>）、そのマシンはまず、共有ストレージからチームのプロジェクト、ゲームのキャンバス、ノートブックを読み込み、それが済むまで何も書き込みません。リードが交代しても、チームの作業が新しいマシンにあったもので置き換えられることはありません。そのマシンで描いていたものは、<em>提案</em> の下に、そのマシン自身のサンドボックスとして残ります。リードのいないチームはサンドボックスだけに書き込み、空のキャンバスが保存済みのプロジェクトを置き換えることはありません。</p>
+<p><strong>提案。</strong> メンバーは <em>自分のサンドボックス</em> で作業します。変更のたびにバックアップされます。<strong>チームのプロジェクトから始める</strong> は、リードのキャンバスをそこにコピーします。作業がまとまったら、<strong>チームに提案</strong>（名前と1行のメモ）でリードに送ります。リードの帯には <em>提案（新着 1）</em> と出ます。メンバーの帯は <em>（時刻）に提案 · リードの確認待ち</em>、その後 <em>リードが確認済み</em> または <em>✓ リードが採用</em> と変わります。<em>取り下げる</em> で取り下げます。リードは <strong>提案</strong> の一覧を開きます（各サンドボックスに、サムネイル、日ごとの進み具合、メモが付きます）。1つを開いて、そのチェック、構造、読みを確かめ、<strong>チームのプロジェクトとして採用する</strong>（2回クリック。チームのキャンバスが置き換わり、元に戻すと以前のものが戻ります）か、<strong>確認済みにします</strong>。メンバーのノートブックと保護計画は、リードのチームのポップオーバーの <strong>From members</strong> に出て、それぞれに <em>Copy to team notebooks / protection plans</em> が付きます。</p>
+<figure id="g90"><img src="guide_ja/g-90.jpg" alt="プロジェクトでのメンバーの帯：メンバーのサンドボックス、チームに提案（番号付き）" loading="lazy" width="1600" height="689"><figcaption>(1) ステータス行：member · sandbox · (2) メンバーのサンドボックス：チームのプロジェクトはリードの機器にあります。ここでのあなたの作業はあなたのもので、チームのためにバックアップされます · (3) あなたの名前と1行のメモ · (4) Propose to team · (5) My sandbox と Our project · read-only。</figcaption></figure>
+<figure id="g91"><img src="guide_ja/g-91.jpg" alt="リードの提案の一覧（番号付き）" loading="lazy" width="1600" height="689"><figcaption>(1) リード · この機器がチームのプロジェクトを持っています · Proposals (1 new) · (2) 提案：誰の、状態、日ごとの進み具合、サムネイル、メモ · (3) 開いたところ：そのチェック、構造、読み · (4) チームのプロジェクトとして採用、確認済みにする。</figcaption></figure>
+<figure id="g92"><img src="guide_ja/g-92.jpg" alt="チーム用とトレーナー用の、チームのポップオーバー（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ステータスを表示するチームのボタン。作業が共有ストレージに届いているときは Team 3 · lead · shared ✓。届いていないときは Choose your team、または赤の Team 3 · not shared ⚠（ポインターを置くと理由が出ます）。ページに共有ストレージがないときは This browser only · (2) チーム用のポップオーバー：1 · 私たちのチーム · 2 · チーム名 · 3 · 私たちの業種（固定）。<em>For TAs and judges only · needs the trainer code</em>（TAと審査員のみ · トレーナーコードが必要）：審査員ビュー（すべてのチームのプロジェクト）、またはTAビュー（1つのチーム、読み取り専用） · (3) あなたは何色ですか？ ゴールド、レッド、ブルー、オレンジのいずれかと、あなたの名前 · (4) ページ全体を囲む、あなたの色の枠。トレーナー用のポップオーバーは、2つ先の図です。</figcaption></figure>
+<p>トレーナー（ページの所有者）は、ポップオーバーの上部で各チームのタイルを見ます。1つをクリックすると、そのチームのワークベンチが読み取り専用で開きます（<em>チーム 3 を表示中</em>。編集も追加もできません）。<strong>← back to my own Workbench</strong> で、別に保管されているトレーナー自身のノートブックに戻ります。表示している間、<strong>そのチームの業種</strong> でチームの固定された業種を変更でき（チームのノートパソコンは直ちに従います）、作業時間のチームのビューでは、<strong>チーム 3 として作業</strong> でチームのプロジェクトをその場で編集し、<strong>相手のプロジェクトを消去</strong> で、古い、または誤った保存を空にします。各チームの <strong>リード</strong> の行は、チームのプロジェクトをどのマシンが持っているかを、アカウントの印とともに示し、予備機や故障したマシンのための <strong>解除</strong> が付きます（押してから、6秒以内にもう一度押して確定します）。次に <strong>リードを引き受ける</strong> を押したマシンがリードになります。まだどのマシンも参加していないチームでは、<strong>保留</strong> にすると、最初のマシンがひとりでにリードになることはありません。<strong>選ぶまで誰もリードにしない · 全チーム</strong> は、これをすべてのチームに行います。リードは、意図して引き受けるものになります。ポップオーバーの下部の <strong>設定 · チーム名とトレーナーコード</strong> には、各チームの仮の名前と <strong>トレーナーコード</strong> があります。トレーナーが設定していないノートパソコンでは、このコードで、<strong>審査員ビュー</strong> がすべてのチームのプロジェクトを表示し、<strong>TAビュー</strong> が1つのチームを読み取り専用で追います。チームの名前は、チームが名指しされるすべての場所に出ます。コースの運営方法（座席、リハーサルのテスト、代替手段）は、運用報告書（<code>Navigator_deployment_8_teams_2026-11-02.md</code>）と役割の引き継ぎ文書（<code>Navigator_handoff_roles_lead_member_TA_2026-11-09.md</code>）にあります。</p>
+<p><strong>バックアップ · 全チームの作業（2026年12月1日）。</strong> トレーナーのポップオーバーの下部にあります。<strong>全チームのバックアップをダウンロード</strong> は、トレーナーのコンピューターに1つのファイル <em>USM_course_backup_(日付)_(時刻).json</em> を保存します。その時点の、すべてのチームのプロジェクト、ゲームのキャンバス、ノートブック、サンドボックス、リード、スコアが入ります。共有ストレージは何も変わりません。<strong>バックアップファイルからチームを復元</strong> は、そのファイルを受け取り、日付を表示し、トレーナーがチームを1つ選べるようにします。一覧には、ファイルが各チームについて何を持っているかが出ます。2回目のクリックで確定すると、そのチームのプロジェクト、ゲームのキャンバス、ノートブックがファイルのもので置き換えられ、チームのリードのマシンがそれをひとりでに読み込みます。ファイルにはトレーナーコードとメンバーが入力した名前が入っているので、トレーナーのコンピューターから出さないでください。</p>
+<h2 id="bia">BIA</h2>
+<p>チームのプロジェクトのビジネスインパクト分析を、ツールの中で行います。これはワークベンチの作業時間に属し、<strong>ヘッダーにBIAのアイコンはありません。</strong> プロジェクトのページでは、<strong>2日目</strong>から、上部のバーに <strong>BIAのアイコン</strong>（4象限のマップ）が出ます。プロジェクトのピルの横の独立したボタンで、クリックするとそのプロジェクトのBIAが開きます。1日目には出ません。1日目の対象こそ、BIAが分析するものだからです。BIAでは、プロジェクトのピルで戻れ、上部のパスはクリックできます：<strong>ワークベンチ › 作業時間 · 私たちのプロジェクト › BIA</strong>。<strong>テキストとしてコピー</strong> と <strong>ワークベンチに投稿</strong> で、分析をノートブックに入れます。</p>
+<figure id="g93"><img src="guide_ja/g-93.jpg" alt="2日目のプロジェクトのページ。バーにBIAのアイコン（番号付き）" loading="lazy" width="1600" height="1000"><figcaption>(1) バー：プロジェクトのピルと、2日目から出るBIAのアイコン · (2) 日の帯：BIAは2日目に始まります · (3) その日のチェック。そのうち2つはBIAによるものです。</figcaption></figure>
+<p>BIAは、プロジェクトのキャンバスだけを読みます。デジタルシステム、その価値プロセス、それらが依存するもの、脅威、セキュリティ、検証です。プロセス、資産、脅威を追加または変更するには、プロジェクトで変更します。BIAはそれに従います。2つの段階で進みます。<strong>A1</strong> はすべての価値プロセスを評価し、作業の順を決めます。次に <strong>A2、A3、B、C</strong> が、最も重要なものから、1つずつプロセスを分析します。<strong>P</strong> は4日目に結果を発表します。</p>
+<p>左のパネルは、各ステップで何をすべきかを示し、評価のための尺度をその横に示し、4象限のマップを常に表示します。象限はBIAのスライドの色を持ちます。緊急は赤、維持は青、受容はグレー、最適化はオレンジです。ページ上部のパネル <strong>キャンバス</strong> は、プロジェクト全体を描きます。組み立てに使うキャンバスと同じように動きます。<strong>− ＋</strong> と <strong>全体表示</strong>、<strong>Ctrl + ホイール</strong>でポインターの位置を中心にズーム、<strong>ドラッグ</strong>で移動。アイコンをクリックすると、それにつながるすべてのものと一緒に選択され、残りは薄くなります。上に名前と種類が出て、<strong>ここを拡大</strong>、<strong>キャンバスで開く</strong>（実際のキャンバスを、そのアイコンの位置で開きます）、<strong>選択を解除</strong> が付きます。<strong>⤢</strong> でパネルが全画面になり、ウィンドウ全体を使います。ズームと位置は、ステップが変わっても保たれます。パネルは折りたためます。</p>
+<figure id="g94"><img src="guide_ja/g-94.jpg" alt="BIAのキャンバスのパネル：選択したアイコンとズームの操作（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) − ＋ 全体表示 と ⤢ 全画面 · (2) 選択したアイコンと、それにつながるもの。残りは薄くなります · (3) その名前、ここを拡大、キャンバスで開く、選択を解除 · (4) パス：ワークベンチ › 作業時間 › BIA。各部分がボタンです。</figcaption></figure>
+<h3 id="a1-rate-the-processes-and-order-the-work">A1：プロセスを評価し、作業の順を決める</h3>
+<p>A1は、プロジェクトから読んだ、デジタルシステムの価値プロセスを一覧にします。それぞれについて：何を作り、保存し、動かすか。その<strong>重要度</strong>（最下層のプロセスで評価：それが止まると何が止まるか）。その<strong>機微度</strong>（資産またはデータで評価：漏れたら誰が傷つくか）。<strong>依存度</strong>は評価しません。計算されます。要素は、自分が支えるプロセスの重要度を受け継ぎ、人間を含め、いくつのものがそれに依存しているかを数えます。</p>
+<p><strong>作業の順</strong> は、この評価から決まります。まず重要度、次に機微度です。2つのプロセスが同等の場合、チームが ▲ ▼ で一方を先にし、その理由を書きます。この順序は後で動きません。4日目に、チームは、最も重要なプロセスがなぜそれなのかを説明します。チーム自身が、ここでそう決めたからです。</p>
+<figure id="g95"><img src="guide_ja/g-95.jpg" alt="作業の順とプロセスの表を表示したA1（番号付き）" loading="lazy" width="1600" height="1167"><figcaption>(1) 6つのステップ。済むと印が付きます · (2) 分析の元になるキャンバス。小さく表示 · (3) 作業の順：重要度、次に機微度。同等のものはチームが順序を決め、理由を述べます · (4) プロセスと、その価値、重要度、機微度、計算された依存度、脅威 · (5) 左のパネル：すべきことと、マップ。</figcaption></figure>
+<h3 id="one-process-at-a-time">一度に1つのプロセス</h3>
+<p>A2以降、<strong>あなたの評価の順</strong> の帯が、プロセスを1からnまで並べます。まだ済んでいない最初のプロセスにフォーカスが当たります。その行は開いており、ほかのプロセスはそれぞれ <strong>開く</strong> の付いた薄い1行になり、キャンバスは、それに属さないものをすべて薄くします。<strong>キャンバスで表示</strong> は、そのプロセスと、それに属するすべてのもの（サブプロセス、資産、コンポーネント、人間、脅威、セキュリティ、検証）を点灯した状態で、プロジェクトを開きます。</p>
+<p>プロセスは、緊急から出て（かつ最適化になく）、その脅威のそれぞれがキャンバス上でセキュリティを確保され検証され、各行に決定があるときに、緑の ✓ を得ます。すると次のプロセスが開きます。フォーカスの当たったプロセス以外は、採点する必要はありません。3日目が求めるのは1つです。マップは、これまでに分析したプロセスを示し、デジタルシステムの行は、すべてが済むまで <em>the average of the Value Processes analysed so far · k of n</em> と表示されます。</p>
+<h3 id="a2-inherent-risk">A2：固有リスク</h3>
+<p>影響度は、価値プロセスで1回だけ採点します。その行の下の <strong>この価値プロセスが事業に与える影響度</strong> の行に、5つの区分があります。業務、財務、地理、評判、法令・規制です。「–」のままの区分は、BIAに含まれません。ツールは、採点した区分を平均してIIとします。キャンバス上のすべての脅威ベクトルは、それが当たる要素の上で、1行になります。A2は、その発生可能性（IL）を採点します。ツールは掛け合わせます。IR = IL × その価値プロセスのII、1から25です。プロセスは、その下の行の単純平均です。親は、子の平均です。</p>
+<h3 id="a3-protection-and-robustness">A3：保護と堅牢性</h3>
+<p>A3は、各行について、いま備わっている <strong>セキュリティ (S)</strong> とその <strong>検証 (V)</strong> を、それぞれ1から5で採点し、何が備わっているかを記録します。この2つの言葉は、どの画面でも、文字を添えて省略せずに書かれます。保護レベル = セキュリティ × 検証。検証はセキュリティと同じだけ重要です。ないものは検証できないので、検証のスコアは、セキュリティのスコアを入れた後にだけ入力できます。<strong>キャンバス上</strong> の列は、プロジェクトが示していることを伝えます。<em>セキュリティあり</em>（セキュリティプロセスがその要素のセキュリティを確保している）、<em>検知あり</em>（それが脅威を検知している）、またはその両方、そして <em>検証あり</em>（そのセキュリティプロセスに検証が付いている）です。</p>
+<p>検証が証明するものは<strong>堅牢性</strong>です。各行の下で、チームは、自分たちの証明が6つの属性のうちどれを示しているかに印を付けます。ツールはそれを数え、レベルを名指しします。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>それを裏づける証明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>侵害に耐える</td>
+<td>セキュリティ自体に対するペネトレーションテストまたはレッドチームの報告書。堅牢化のレビュー</td>
+</tr>
+<tr>
+<td>操作に耐える</td>
+<td>その構成とログの完全性チェック。承認された変更記録。改ざんの跡が残る保管</td>
+</tr>
+<tr>
+<td>回避に耐える</td>
+<td>迂回テスト、別の経路の試行。回り道がないことを示す網羅性のレビュー</td>
+</tr>
+<tr>
+<td>信頼できる</td>
+<td>長期にわたる運用記録：稼働率、故障率、エラー率</td>
+</tr>
+<tr>
+<td>再現できる</td>
+<td>同じテストを複数回、または別の人が実行して、同じ結果が出ること。文書化された手順</td>
+</tr>
+<tr>
+<td>フェイルセーフ</td>
+<td>故障テスト：セキュリティを止める、または壊して、結果を観察する</td>
+</tr>
+</tbody>
+</table>
+<p>レベル：0 <em>未提示</em> · 1–2 <em>弱い</em> · 3–4 <em>部分的</em> · 5 <em>強い</em> · 6 <em>完全</em>。ツールはレベルを名指しするだけです。与えた検証のスコアに対してレベルが低くても、警告はしません。チームが採点したものはチームの判断であり、チームは4日目にそれを説明します。</p>
+<figure id="g96"><img src="guide_ja/g-96.jpg" alt="セキュリティ (S) と検証 (V) のスコア、堅牢性の行、尺度を表示したA3（番号付き）" loading="lazy" width="1600" height="1167"><figcaption>(1) 帯：フォーカスの当たったプロセス。ほかは薄く表示 · (2) 要素の上の脅威ごとに、セキュリティ (S)、次に 検証 (V) · (3) 堅牢性：6つの印、数、レベル · (4) キャンバス上：セキュリティあり、または検知あり、検証あり · (5) 尺度と、各属性を裏づける証明。</figcaption></figure>
+<h3 id="b-the-map">B：マップ</h3>
+<p>Bは、分析した各プロセスをマップに置きます。固有リスクに応じて上へ、保護レベルに応じて横へ。境界線は13にあります。<strong>緊急</strong>：リスクが高く、保護が低い。最初に対処します。<strong>維持</strong>：リスクが高く、保護は十分。<strong>受容</strong>：リスクが低く、保護も低い。<strong>最適化</strong>：リスクが低く、保護が高い。資源を解放します。マップの上の数は、現在、計画済み、達成を示します。それぞれの点は白い円で、プロセスの番号がその点のある象限の色で書かれます。破線は計画です。A2以降は、対象のプロセス（<strong>あなたの評価の順</strong> で選ばれているもの）の点がマップ上で点滅します。</p>
+<figure id="g97"><img src="guide_ja/g-97.jpg" alt="B：順に並べた一覧と、左のパネルの色付きのマップ（番号付き）" loading="lazy" width="1600" height="1167"><figcaption>(1) 左のパネルのマップ：それぞれの色の4つの象限、プロセスごとに1つの点、以前の位置から現在の位置への線 · (2) 現在、計画済み、達成 · (3) 順に並べたプロセスとその行。その下にデジタルシステム：これまでに分析したプロセスの平均。</figcaption></figure>
+<h3 id="c-recommend-residual-risk-decide">C：推奨、残余リスク、決定</h3>
+<p>Cは、フォーカスの当たったプロセスを扱います。各脅威の行には、独立した行の推奨、セキュリティ (S) と検証 (V) の再採点（計画）、そして3つの結果があります。現在と計画の<strong>保護</strong>、3日目に<strong>キャンバス</strong>が示すもの、そして<strong>残余リスク</strong>（固有リスクを保護で減らしたもの）です。計画したスコアが達成と数えられるのは、キャンバスがそれを示すときだけです。より高いセキュリティのスコアにはキャンバス上のセキュリティが、より高い検証のスコアにはその検証が必要です。その後、各行に<strong>決定</strong>を付けます。低減または受容です。</p>
+<figure id="g98"><img src="guide_ja/g-98.jpg" alt="C：フォーカスの当たったプロセスと、その推奨、再採点、残余リスク、決定（番号付き）" loading="lazy" width="1600" height="1050"><figcaption>(1) フォーカスの当たったプロセス。その下に独立した推奨 · (2) セキュリティ (S) → と 検証 (V) →：計画 · (3) キャンバスが示すもの。保護と残余リスクの間 · (4) 決定 · (5) ほかのプロセス。薄く表示され、開く が付きます。</figcaption></figure>
+<h3 id="p-present">P：発表</h3>
+<p>Pは、チームが4日目に発表するものです。読み取り専用で、5つのパスからなります。各パスは、その色のメンバーが発表し、まとめはチームのリードが発表します。各パスは、それが答える問い、フォーカスの当たったプロセスを中心に描いたキャンバス（色が順に点灯します）、そのパスの事実を示します。<strong>⤢</strong> で全画面になり、パスが変わっても全画面のままです。</p>
+<table>
+<thead>
+<tr>
+<th>パス</th>
+<th>答える問い</th>
+<th>示すもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 価値（金）</td>
+<td>何が重要で、どのプロセスが最も重要か</td>
+<td>作業の順とそれぞれの理由。プロセスが作るもの。それが依存するもの</td>
+</tr>
+<tr>
+<td>2 脅威（赤）</td>
+<td>何が、どこで起こり得て、どれほど悪いか</td>
+<td>要素の上の各脅威と、IL、II、IR</td>
+</tr>
+<tr>
+<td>3 セキュリティ（青）</td>
+<td>何がそれを止める、または検知するか</td>
+<td>セキュリティのスコア、備わっているもの、キャンバス上でのセキュリティあり・検知あり</td>
+</tr>
+<tr>
+<td>4 検証（オレンジ）</td>
+<td>セキュリティが機能していることを、どうやって知るか</td>
+<td>検証のスコア、堅牢性とそのレベル、キャンバス上での検証あり</td>
+</tr>
+<tr>
+<td>5 まとめ</td>
+<td>残るものについて、何をするか</td>
+<td>以前と現在の象限、残余リスク、決定、推奨、マップ。そして <em>Projection · regulation</em>：チームが選んだ規制の中で、プロジェクトが対応しているもの</td>
+</tr>
+</tbody>
+</table>
+<figure id="g99"><img src="guide_ja/g-99.jpg" alt="P：セキュリティのパス。キャンバスが金、赤、青で点灯（番号付き）" loading="lazy" width="1600" height="1050"><figcaption>(1) 発表するプロセス · (2) 5つのパス · (3) そのパスの問い · (4) キャンバス：このプロセスが、パスの色まで点灯します。残りは薄く表示 · (5) そのパスの事実 · (6) 全画面。</figcaption></figure>
+<h3 id="the-bia-and-the-days-of-the-project">BIAとプロジェクトの各日</h3>
+<p>BIAは、2日目から作業時間に現れ、1日目がすべて緑であることが必要です。作業時間のチェックがBIAを取り込みます。<strong>2日目</strong>：<em>最も重要なプロセスの最下層プロセスすべてに、それ自体またはその下のものに脅威が付いている</em> と <em>BIA：最も重要なプロセスを採点し、マップに置いた</em>。<strong>3日目</strong>：<em>BIA：最も重要なプロセスが緊急から出て、その脅威すべてにキャンバス上でセキュリティと検証がある、各行に決定がある</em> と <em>Compliance: the project is projected into two regulations, each chosen and mapped</em>。</p>
+<h3 id="third-parties-the-external-digital-system">第三者：外部デジタルシステム</h3>
+<p>組織の外のプロバイダーへの依存は、<strong>外部デジタルシステム</strong>として表します。ブラックボックスで、グレーで描かれ、<em>外部の価値</em> または <em>外部のセキュリティ</em> のタグとプロバイダーの名前が付きます。パレット（デジタルシステムのアイコンの横の数、<em>＋ 外部のデジタルシステム</em>）から追加するか、デジタルシステムの <em>External</em> に印を付けます。その中は何もモデル化しません。つながり方は3つだけです。プロセスを支える、あなたの側の人間がそれに責任を持つ、脅威がそれに当たる。BIAでは、この接続は独立した1行 <strong>第三者との接続</strong> になり、脅威の行と同じように採点されます。キャンバス上の列には <em>ブラックボックス</em> と出ます。third party、vendor、supplier、partner、outsourced を含む名前は、外部デジタルシステムにだけ示されます。</p>
+<h3 id="example-projects">プロジェクトの例</h3>
+<p>バーの選択欄 <strong>プロジェクトの例</strong> は、別のチームが組み立てたかのような、3つの完成したプロジェクトのいずれかを開きます。リテール銀行、病院、化学プラントです。それぞれ6つの価値プロセスを持ち、最も重要なものを深く作り込んであるので、3日目は 9 of 9 と表示されます。それぞれ、すでに2つの規制に射影されています（リテール銀行：EBA ICT と PCI DSS · 病院：CIS v8 と NIST CSF 2.0 · 化学プラント：NIST 800-53 と ISO 27001）。この3つは、ユースケースのモードでもステップごとにたどれます（ユースケース8から10）。バーの <strong>表示</strong> は、<em>1 日目時点</em>、<em>2 日目時点</em>、<em>完成 · 3 日目</em> を切り替えます。3日目より前の状態で表示した例は、まだないものを示します。例が開いている間、ページはそう示します。パスは <em>作業時間 · 例のプロジェクト · リテール銀行</em>、ピルは <strong>プロジェクトの例</strong>、業種の行は例自身の業種（Retail bank · payments、Hospital · clinical systems、Manufacturing plant · OT）になり、アイコンはその名前を持ちます。日本語では、例の中の名前はキャンバス上でもBIAの中でも日本語で表示されます。例が開いている間、あなたのチームのためには何も保存されません。<strong>私たちのプロジェクトに戻る</strong> で、あなたのプロジェクトが、その業種とともに戻ります。 2026年11月28日から、例はその日のルールに従います。すべての資産に、その資産の名前を付けた3つのコンポーネントがあります（<em>勘定系元帳 · コード</em>、<em>· データ</em>、<em>· ハードウェア</em>）。セキュリティ側では、1人が運用し、もう1人（<em>セキュリティ基盤の管理者</em>）がコンポーネントをコントロールします。どの例も1日目は 8 of 8 と表示されます。</p>
+<figure id="g100"><img src="guide_ja/g-100.jpg" alt="BIAで開いたプロジェクトの例と、そのバー（番号付き）" loading="lazy" width="1600" height="844"><figcaption>(1) プロジェクトの例、その名前と状態 · (2) Show it：1日目時点、2日目時点、完成 · 3日目 · (3) 別の例 · (4) 私たちのプロジェクトに戻る。</figcaption></figure>
+<h2 id="compliance">コンプライアンス</h2>
+<p>コンプライアンスは、チームのプロジェクトを、規制またはフレームワークへ、求めに応じて<strong>射影</strong>したものです。同じプロジェクトを、レジストリの20のフレームワークのどれに対しても読めます。BIAと同じく、モードではなく、ワークベンチの中のプロジェクトのビューです。<strong>3日目</strong>から、プロジェクトのページのバーに、BIAのアイコンの横に<strong>コンプライアンスのアイコン</strong>が出ます。同じことを2度入力することはありません。<strong>セキュリティ (S)</strong> と <strong>検証 (V)</strong> はBIAから来ます。</p>
+<figure id="g101"><img src="guide_ja/g-101.jpg" alt="フォーカスのコンプライアンスのビュー：規制の中でプロジェクトが対応しているもの（番号付き）" loading="lazy" width="1600" height="1376"><figcaption>(1) バー：プロジェクトのピル、BIAのアイコン、コンプライアンスのアイコン · (2) 規制：20のうち1つを選び、マッピングします（プロジェクトを変更した後は、再びマッピング） · (3) テキストとしてコピー、ワークベンチに投稿、監査人向けのダウンロード · (4) 結果：この規制のステートメントのうち、プロジェクトが対応しているもの。そのうち証跡のある割合 · (5) 状態と、その数 · (6) BIAとの突き合わせ · (7) フォーカス：対応済み、または規制全体。次に、状態ごとに1つのピル · (8) ステートメント：クリックすると2つの面に開きます。左に規制、右にPAEの証跡。</figcaption></figure>
+<p><strong>5つのステップ。</strong> 1 規制を選ぶ。2 マッピングする：各ステートメント、そのPAE、各PAEがプロジェクトにあるかどうか。3 プロジェクトがその中で何に、どの程度対応しているかを読む：導き出されるもので、入力はしません。4 プロジェクトでさらに対応し、再びマッピングする。5 報告する：ワークベンチに投稿、または監査人向けにダウンロード。</p>
+<p><strong>このプロジェクトはどの規制に触れているか？</strong> 結果の上で、プロジェクトを20の規制すべてに照らして一度に読みます。<strong>線の図</strong>は、左にプロジェクトのキャンバス上でセキュリティが確保されたPAE、右に規制を示します。赤い線は、PAEと、そのPAEが対応するステートメントを1件以上もつ規制を結び、ステートメントが多いほど太くなります。プロジェクトが触れていない規制は薄く表示されます。名前にカーソルを合わせると、その線だけが表示されます。図の下の<strong>表</strong>は、すべての規制を対応済みの多い順に並べ、<strong>対応済み</strong>、<strong>証跡あり</strong>、<strong>次に求められるもの</strong>（プロジェクトの対象に関するもので、まだPAEがないもの）、および合計のステートメント数を示します。図でも表でも、規制をクリックするとその規制が選ばれ、下でマッピングされます。見出しをクリックすると、このブロックは折りたたまれます。キャンバスにセキュリティが置かれるまでは、何も対応済みになりません。1日目・2日目時点のプロジェクトでは、表はすべて0で、図は表示されず、その理由が示されます。</p>
+<figure id="g102"><img src="guide_ja/g-102.jpg" alt="このプロジェクトはどの規制に触れているか：線の図、チャンピオンシップのルール、表（番号付き）" loading="lazy" width="1600" height="1664"><figcaption>(1) 見出し。触れている規制の数と、対応済みのステートメントの合計。クリックするとブロックが折りたたまれます · (2) このプロジェクトでセキュリティが確保されたPAE。それぞれが対応するステートメントの数が付きます · (3) 規制。対応済みの多い順で、それぞれ対応済みのステートメントの数が付きます。クリックするとその規制が選ばれ、マッピングされます · (4) チャンピオンシップのルール · (5) 表：すべての規制について、対応済み、証跡あり、次に求められるもの、ステートメント。</figcaption></figure>
+<p><strong>チャンピオンシップでは。</strong> 各チームは<strong>2つの規制</strong>を弁明します。1つは、このブロックから読み取れる、プロジェクトが最も多く対応している規制。もう1つは、チームが自ら選んだ規制で、その理由を述べます。どちらも<strong>証跡のある</strong>ステートメントに基づいて弁明し、審査員は最後に「次に何のセキュリティを確保しますか」と尋ねます。その答えは <strong>次に求められるもの</strong> の列から得られます。審査員は、1つの規制をいくつのPAEが支えているかを尋ねることもあります。図の中の1本の太い線は、1つのPAEがその大部分を担っていることを表します。</p>
+<p><strong>射影であって、罰ではありません。</strong> 1つの規制には、1つのプロジェクトが触れられるよりはるかに多くのステートメントがあります。プロジェクトは、対応しているステートメントで評価され、残りでは評価されません。大きな数字は <em>n statements of this regulation addressed by the project, of N</em> で、割合はそのn件に対して取ります。プロジェクトが規制全体に対して測られることはなく、ステートメントの最低数も求められません。</p>
+<table>
+<thead>
+<tr>
+<th>状態</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>✓ 証跡あり</strong></td>
+<td>対応済み：セキュリティが備わっており、BIAに検証 (V) のスコアがある（どのスコアでも）。スコアは、どの程度証明されているかを示します</td>
+</tr>
+<tr>
+<td><strong>○ 主張のみ</strong></td>
+<td>対応済み：セキュリティは備わっているが、検証 (V) のスコアがまだない。表明です</td>
+</tr>
+<tr>
+<td><strong>未対応</strong></td>
+<td>このプロジェクトの対象についてのものだが、まだPAEが備わっていない：規制が次に求めること。数えません</td>
+</tr>
+<tr>
+<td><strong>対象外</strong></td>
+<td>チームが、理由を入力して、対象外としたもの</td>
+</tr>
+<tr>
+<td><strong>このプロジェクトの外</strong></td>
+<td>このデジタルシステムにはない対象についてのもの</td>
+</tr>
+<tr>
+<td><strong>組織レベル</strong></td>
+<td>取締役会、ポリシー、役割：レベル1。プロジェクトの外です</td>
+</tr>
+</tbody>
+</table>
+<p>ステートメントは、そのPAEの1つがプロジェクトに備わった時点で<strong>対応済み</strong>になります。<em>in part</em> は、ほかのPAEが備わっていないことを示します。<strong>コンプライアンスと保護は食い違うことがあります。</strong> 件数の下の小さな表が、状態とBIAの象限を突き合わせます。<em>証跡あり、なお暴露されている</em> は、準拠しているが緊急。<em>未対応、緊急</em> は、次に対応すべきものです。</p>
+<figure id="g103"><img src="guide_ja/g-103.jpg" alt="規制全体。規制自身の順序で、節ごとに（番号付き）" loading="lazy" width="1600" height="1376"><figcaption>(1) 規制全体：すべてのステートメントを規制自身の順序で。プロジェクトが対応しているものが目立ち、残りは薄く表示 · (2) すべて折りたたむ、すべて展開 · (3) 節とその数：N件のうちn件に対応。対応がない節は折りたたまれた状態で始まり、見出しをクリックすると開きます。</figcaption></figure>
+<p>どのステートメントも、クリックすると、フォーカスのときと同じく2つの面に開きます。<strong>規制</strong>と、その隣の<strong>プロジェクト内の証跡</strong>で、各PAE、BIAの行、グラフへのリンクが付きます。</p>
+<p><strong>節は、フレームワーク自身の名前を持ちます。</strong> レジストリが見出しを持っている場合（EBA ICT、MAS TRMG、CRI Profile、ECB CROE、FFIEC CAT）は、書かれたとおりに使います。それ以外では、ファミリーのコードの後に名前が続きます。NIST 800-53 の <em>AC · Access Control</em>、ISO 27001 の <em>5 · Organizational</em>、CIS v8 の <em>3 · データ保護</em>、NIST CSF 2.0 の <em>PR · Protect</em>、PCI DSS の12の要件、NIST 800-171 のファミリー、PCI KMO の統制目標。短い5つのフレームワーク（SEC、NYDFS 500、JFSA、FFIEC AIO と BCM）は、1つの一覧として読みます。</p>
+<p><strong>対象外。</strong> 未対応のステートメントについて、チームは、なぜ当てはまらないかを入力できます。ステートメントは理由とともに <em>対象外</em> に移り、<strong>Back in scope</strong> で戻ります。<strong>監査人向けにダウンロード</strong> は、ステートメントごとに1行の表を、状態、PAE、BIAのスコアとともに書き出します。<strong>テキストとしてコピー</strong> と <strong>ワークベンチに投稿</strong> は、要約をノートブックに入れます。</p>
+<p><strong>プロジェクトの各日の中で。</strong> 3日目には、チェック <em>コンプライアンス：プロジェクトを2つの規制に射影し、それぞれを選んでマッピングする · 2 中 n</em> があります。同じプロジェクトを2つの異なる規制にマッピングすること、それがオンデマンド射影の意味です。最初のマッピングの後、メッセージが2つ目を求めます。4日目には、<strong>P</strong> のまとめのパスが、最後にマッピングした規制について <em>Projection · regulation</em> を示します。3つのプロジェクトの例は、それぞれすでに2つの規制に射影されているので、チームが自分たちのものをマッピングする前に、このビューを学べます。追加のゲーム <strong>X4 · オンデマンド射影</strong> は、これを時計に合わせて練習します（<em>各ゲームが示すもの</em> を参照）。</p>
+<h2 id="theory">理論</h2>
+<p>理論のモードは、USMの4本のホワイトペーパー（2026年11月15日のシリーズ）の読書室です。<strong>USM 1</strong> <em>The Unified Security Model</em>（第3版） · <strong>USM 2</strong> <em>Security Domains</em>（第2版） · <strong>USM 3</strong> <em>Normalization of Security Frameworks</em> · <strong>USM 4</strong> <em>From Framework Fragments to Security Domains and PAEs</em>。各論文の節、図、表は、左のパネルに一覧されます。論文は理論だけを扱い、ツールも、件数も、フレームワークも名指ししません。ナビゲーターは、論文の用語 <em>セキュリティドメイン</em> を使います。セキュリティドメインは原則的なセキュリティチェーンであり、ドメインはそのプログラムの名前、チェーンはその形です（USM 2 §2）。<em>PAEチェーン</em> は、いまも4つの輪のアイコンの名前です。日本語では、4本の論文は日本語版で表示されます（2026年11月17日）。</p>
+<figure id="g104"><img src="guide_ja/g-104.jpg" alt="目次ツリーとホワイトペーパーを表示した理論のモード（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 理論のアイコン · (2) ホワイトペーパー：クリックして開きます。開いている論文の見出し（▾）をクリックすると目次が折りたたまれ、もう一度クリックすると開きます · (3) その節：クリックするとそこへ移ります · (4) その図と表 · (5) ほかの3本の論文 · (6) PDF版、全画面（目次ツリーは本文の横に移ります。Esc で終了）、元の場所に戻る · (7) 目次の横の、論文そのもの。</figcaption></figure>
+<figure id="g105"><img src="guide_ja/g-105.jpg" alt="目次ツリーで選んだ図（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 目次ツリーで図または表をクリックします · (2) 論文がその位置で開きます。ここでは図3、人間、プロセス、資産のレベル（L2）のPAE。</figcaption></figure>
+<p><strong>研修モジュール。</strong> 左のパネルの2つ目のタブ <strong>トレーニングモジュール</strong> は、コースの15のスライド資料を、教えるとおりに、スライドごとに、フル解像度で収めています。1日目（Introduction &amp; Program · Teams, Games, Awards &amp; Tools · Cybersecurity Notions · Fiduciary Care · The USM &amp; its PAEs · Data Security Example）、2日目（Risk Management · Threat Registry · Business Impact Analysis）、3日目（Security Delivery · Security Validation · Compliance）、ツール（Games · Navigator Tool Training · Use Cases）。各モジュールには、スライドの数と日付が示されます。モジュールをクリックし、次にスライドのタイトルをクリックすると、スライドが読書領域に開きます。全画面は論文と同じように使えます。発表者ノートはトレーナーのもので、表示されません。日本語では、15のモジュールすべてが日本語版のスライドで表示されます（2026年11月17日）。パネル上部の<strong>検索</strong>は、論文とモジュールをまとめて調べ、その言葉を含む節とスライドを一覧にします（検索インデックスは英語です）。</p>
+<figure id="g106"><img src="guide_ja/g-106.jpg" alt="モジュールを開いた、理論のモードの研修モジュールのタブ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) 2つのタブ：ホワイトペーパーと研修モジュール · (2) 日ごとのモジュール。それぞれスライドの数が付きます · (3) 開いているモジュールのスライド：1つクリックします · (4) フル解像度のスライド。</figcaption></figure>
+<h2 id="manual">マニュアル</h2>
+<p>ページのアイコンは、このユーザーガイドをナビゲーターの中で開くので、ツールの横で読めます。目次の上部の <strong>ガイドを検索…</strong> は、入力した言葉をすべての節（見出しと本文）と照らし合わせ、それを含む節を、最もよく当てはまるものから順に、件数と抜粋とともに一覧にします。1つクリックすると、該当箇所がすべて金色で強調され、最初の箇所までスクロールした状態で開きます。欄を空にすると、目次が戻ります。</p>
+<figure id="g107"><img src="guide_ja/g-107.jpg" alt="ガイドの目次とガイドを表示したマニュアルのモード（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) マニュアルのアイコン · (2) ガイドを検索する欄と、ガイドの目次：節をクリックするとそこへ移ります。選んだ節には印が残ります · (3) PDF版、全画面（目次は本文の横に移ります。Esc で終了）、元の場所に戻る · (4) ガイドそのもの。</figcaption></figure>
+<h2 id="use-cases">ユースケース</h2>
+<p>ユースケースのモードには、2つのグループに分かれた10のユースケースがあります。<strong>7つの約束：レジストリの上で</strong>：USM<sup>AI</sup>の修了者向け1枚資料（「あなたの仕事がスプレッドシートの中にあるなら、何が変わるか」）の約束を、現状のレジストリの上で示します。要求事項は1つ。フレームワークごとに1行ではありません。一度の評価で、多くに答える。新しいフレームワークは照合するもので、やり直すものではない。セキュリティ行為の一覧からではなく、脅威から始める。ギャップが見えるようになる。すべての答えをたどれる。同僚との共通の言語。<strong>ビジネスインパクト分析</strong>：リテール銀行、病院、化学プラントという3つのプロジェクトの例のBIAを、それぞれ図から発表までたどります。各ユースケースは、誰かがツールに持ち込む問い、それに答えるビューのウォークスルー、そしてワークベンチに残る成果（ノートブック、保護計画、または印刷するページ）からなります。各ページの数値は、ページを開いたときに、レジストリまたはプロジェクトの例から数えるので、それらが変わってもユースケースは正しいままです。</p>
+<figure id="g108"><img src="guide_ja/g-108.jpg" alt="一覧とユースケースのページを表示したユースケースのモード（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ユースケースのアイコン · (2) 2つのグループの10のユースケース。1つクリックします · (3) 1枚資料の言葉による約束 · (4) レジストリが示すこと：約束の背後にある事実。ライブで数えます · (5) ウォークスルー：各ステップが、何を見て、なぜかを示します。Show で、ナビゲーターがそのステップの位置で開きます。</figcaption></figure>
+<figure id="g109"><img src="guide_ja/g-109.jpg" alt="ユースケースのページの成果の行（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) Start the walk-through は、ステップを順に実行します。Copy to my Workbench は、成果を自分の一覧に入れます（ノートブックと、ユースケースが保護計画で終わる場合は保護計画。どちらもユースケースの名前が付きます。写しは自由に変更でき、もう一度コピーしても何も起こりません）。ユースケース7では、Print the brief が、ページを取締役会向けの概要として印刷します。</figcaption></figure>
+<figure id="g110"><img src="guide_ja/g-110.jpg" alt="ナビゲーターの上のウォークスルーのバー（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ウォークスルーのバー。どちらの背景でも、濃いインクの白いカードで、ステップが進む間、ウィンドウの下部に残ります。ユースケースとステップ、その説明、移動のための ◀ ▶、終了の ✕。最後のステップでは ▶ が Done になり、ユースケースのページに戻ります · (2) 各ステップは、必要なモードを開きます。そのため、バーの背後のビューは、ナビゲーターの画像ではなく、ナビゲーターそのものです。表現、脅威レジストリ、グラフ、ワークベンチ、理論のモードが、そのステップの選択を済ませた状態で開きます。</figcaption></figure>
+<p>7つの約束と、それぞれの行き先：</p>
+<table>
+<thead>
+<tr>
+<th>ユースケース</th>
+<th>約束</th>
+<th>ウォークスルーの行き先</th>
+<th>成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · 要求事項は1つ。フレームワークごとに1行ではありません</strong></td>
+<td>1つのPAEが、それを求めるすべてのフレームワークにつながり、各フレームワークの文言は一字一句そのまま保たれます</td>
+<td>PAEページ、その「各フレームワークの文言」、ISO 27001 5.18 と、それに答える4つのPAEを引用したノートブック、その4つをマトリクス上の保護計画として</td>
+<td>ノートブックと保護計画</td>
+</tr>
+<tr>
+<td><strong>2 · 一度の評価で、多くに答える</strong></td>
+<td>PAEに付けた証跡が、それを指すすべてのフレームワークに答えます</td>
+<td>保証の行為と証跡を持つPAE（採用時の意識向上研修）、それを指す14のフレームワーク、同じものをグラフで、証跡とそれが答えるフレームワークを収めたノートブック</td>
+<td>ノートブックと保護計画</td>
+</tr>
+<tr>
+<td><strong>3 · 新しいフレームワークは照合するだけ。やり直しではありません</strong></td>
+<td>新しいフレームワークの要求事項を、すでにあるものと比べ、新しいものだけを追加します</td>
+<td>フレームワーク → セキュリティドメインのフロー、JFSA Comprehensive Guidelines の一覧とそれが追加するもの、JFSAがほかの12の出典と共有するPAE、その規制を保護計画として。事実には NIST SP 800-171 も数えます</td>
+<td>ノートブックと保護計画</td>
+</tr>
+<tr>
+<td><strong>4 · セキュリティ行為の一覧からではなく、脅威から始める</strong></td>
+<td>各セキュリティ行為が何を、どの脅威から保護し、その効果をどう検証するか</td>
+<td>脅威クラス Malware &amp; ransomware、脅威マップのセル、その場で読むPAE、ランサムウェアのすべてのPAEを保護計画として</td>
+<td>ノートブックと保護計画</td>
+</tr>
+<tr>
+<td><strong>5 · ギャップが見えるようになる</strong></td>
+<td>あなたの業種について、保護のない脅威、明示された保証のないセキュリティ行為、ある主題について沈黙しているフレームワーク</td>
+<td>レンズを Retail bank · payments にしたワークベンチ、次に質問：「where are my gaps for ransomware」</td>
+<td>質問のブロックがレンズに対して自動的に再実行されるノートブック</td>
+</tr>
+<tr>
+<td><strong>6 · すべての答えをたどることができる</strong></td>
+<td>各PAEは、それを要求する出典のステートメントへさかのぼれます</td>
+<td>PAEの「各フレームワークの文言」、グラフでのPAEとその「要求事項へのトレース」、1つの要求事項をさかのぼる（NIST 800-53 CP-9）、それを引用したノートブック</td>
+<td>ノートブック</td>
+</tr>
+<tr>
+<td><strong>7 · 同僚と共通のひとつの言語</strong></td>
+<td>4つの概念が、ナビゲーターがすべてを示す方法です</td>
+<td>取締役会自身のPAE（リスク許容度を承認する）、その接続マップ、最初のホワイトペーパーの図1、そしてページそのもの</td>
+<td>印刷できるページと、ノートブック</td>
+</tr>
+</tbody>
+</table>
+<p><strong>BIAの3つのユースケース（8、9、10）。</strong> <em>すべてを一度に保護することはできず、スコアは答えではありません。</em> それぞれが、その組織について同じ問いを立てます。私たちが運営しているすべてのうち、何を最初に保護するのか。各リスクについて何をするのか。それが機能していることを、どうやって知るのか。ページは、例が示すことを、現状の例から計算して示します。採点された価値プロセスと脅威の数、最も重要なプロセスとその固有リスク、その保護、現在の象限と推奨を達成したときの象限、象限ごとのプロセスの数。ウォークスルーは、どれも同じ8つのステップなので、方法を3回見ることになります。</p>
+<table>
+<thead>
+<tr>
+<th>ステップ</th>
+<th>行き先</th>
+<th>示すもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>例のキャンバス</td>
+<td>分析が読むプロジェクト。BIAは図に何も加えません</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A1</td>
+<td>対象と、理由の付いた作業の順</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A2</td>
+<td>最も重要なプロセスの各脅威の固有リスク</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A3</td>
+<td>セキュリティ (S)、次に検証 (V)、そして堅牢性</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>マップ：プロセスがいまどこにあり、計画がそれをどこへ動かすか</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C</td>
+<td>すべての行の推奨、残余リスク、決定</td>
+</tr>
+<tr>
+<td>7</td>
+<td>P、パス1 · 価値</td>
+<td>発表。脅威、セキュリティ、検証へと続きます</td>
+</tr>
+<tr>
+<td>8</td>
+<td>P、パス5 · まとめ</td>
+<td>残るものについて何をするか：4日目の発表</td>
+</tr>
+</tbody>
+</table>
+<p>成果は、そのBIAをテキストにしたノートブックです。ウォークスルーは、作業時間の中で例を開きます。そこの <strong>私たちのプロジェクトに戻る</strong> で、自分のプロジェクトに戻ります。</p>
+<figure id="g111"><img src="guide_ja/g-111.jpg" alt="BIAのユースケース：問い、例が示すこと、8つのステップ（番号付き）" loading="lazy" width="1600" height="956"><figcaption>(1) ビジネスインパクト分析のグループ：ユースケース8、9、10 · (2) 問い · (3) 例が示すこと。プロジェクトの例から計算します · (4) ウォークスルー：8つのステップ。それぞれに Show。</figcaption></figure>
+<p>ワークベンチに行き着くステップは、レンズを設定することがあります（ユースケース5は Retail bank · payments に、ほかはすべての業種に設定します）。マトリクスで保護計画を開くステップは、その計画をあなたの保護計画の一覧に入れるので、すぐにそのPAEに実施中または計画済みの印を付けられます。アドレス <code>#case-uc6</code> はユースケース6を開き、<code>#case-uc6-2</code> は、その2つ目のステップで開きます。</p>
+<h2 id="links-you-can-share">共有できるリンク</h2>
+<p>ナビゲーターのアドレスの末尾に、次のものを加えます。<code>#PAE-IA-0008</code> はPAEを開き、<code>#g-V.attack</code> はATT&amp;CKの網羅性を開き（グラフのどのノードも、マップの下に自分のリンクを示します）、<code>#game-E8</code> はゲームを開き、<code>#game-E8?preset=slide</code> はスライドの最終状態を読み込んだ状態で開き、<code>#game-E11?pae=PAE-FP-0014</code> はその要求事項でE11を開き、<code>#build</code> はビルドを開き、<code>#case-uc3</code> はユースケースを開き、<code>#case-uc3-2</code> はそのウォークスルーをステップ2から始めます。</p>
+<h2 id="access-and-sharing">アクセスと共有</h2>
+<ul>
+<li>ナビゲーターは、所有者が <strong>Share</strong> メニューから共有するまで、非公開です。</li>
+<li><strong>受講者</strong>には、チームキャンバスが審査ボードに保存されるよう、<strong>Contributor</strong> のアクセスが必要です。</li>
+<li><strong>TAと審査員</strong>：コース用のコピーでは、参加するすべてのアカウントが <strong>Contributor</strong> です。トレーナーは、チームのポップオーバーから、TAのマシンを自分のチームを読み取り専用で追う設定（TAビュー）にし、アカウントを <strong>審査員</strong> に設定します（2026年11月30日）。審査員のアカウントは、コードなしで、そのすべてのマシンですべてのチームのプロジェクトを表示し、どのチームにも入りません。トレーナーが設定していないマシンでは、これまでどおりトレーナーコードでTAビューや審査員ビューを開けます。</li>
+<li>チームの<strong>プロジェクト</strong>、ノートブック、保護計画は、チームを選んだ後、チームの名義でコースの共有ストレージに保存されます（<em>チーム、役割、トレーナー</em> を参照）。チームの機器が<strong>リード</strong>で、唯一の書き手です。メンバーのノートパソコンは、提案を行う<strong>サンドボックス</strong>です。トレーナーはすべてのチームのものを見ます。右上のステータス行が、あなたが誰で、書き込みが届いているかどうかを示します。</li>
+<li><strong>ブラウザー。</strong> コンピューターでは <strong>Chrome</strong> か <strong>Microsoft Edge</strong> を使い、コースの間ずっと同じものを使います。Safari、Brave、iPhone、iPad は使いません。ナビゲーターは、あなたがどのマシンであるかを、名前、色、サンドボックスのブラウザー側のコピーとともにブラウザーに保存します。Safari と Brave は、それを次に開くときまで保たないので、毎回新しいマシンとして入ることになります（2026年12月3日に判明）。ナビゲーターはブックマークから開きます。メールやチャットのリンクは、別のブラウザーで開くことがあります。コースの間は、ブラウザーのデータを消去しないでください。</li>
+<li>8つのチーム、それぞれ1台のリードマシン、予備のノートパソコン、チームごとのTA、そしてトレーナー：2026年11月2日の運用報告書と、2026年11月9日の役割の引き継ぎ文書を参照してください。</li>
+<li>ナビゲーターは日本語（日本語）で表示でき、ホワイトペーパーと研修モジュールも日本語版で表示されます（<em>表記の約束</em> を参照）。このガイドは、その日本語版です。</li>
+</ul>
+</article></body></html>

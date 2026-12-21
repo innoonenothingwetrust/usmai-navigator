@@ -1,0 +1,76 @@
+"""t_seats.py (19 Nov 2026): a trainer and three team seats on one shared store (see seats.py)."""
+import sys,re; sys.path.insert(0,'/home/claude/tests')
+from seats import *
+OKS=[]
+def ok(n,c,i=''): OKS.append(bool(c)); print('PASS' if c else 'FAIL',n,'' if c else '-> '+str(i)[:600]); sys.stdout.flush()
+st=lambda pg: pg.evaluate("document.getElementById('tmhud').innerText").replace('\n',' ').replace(' ⌄','')
+def pop(pg):
+    if not pg.evaluate("!!document.getElementById('tmpop')"): pg.evaluate("document.getElementById('tmhud').click()"); pg.wait_for_timeout(600)
+    return pg.evaluate("document.getElementById('tmpop').innerText")
+def unpop(pg): pg.evaluate("document.querySelector('[data-tmpop-x]')?.click()"); pg.wait_for_timeout(200)
+main=lambda pg: pg.evaluate("document.querySelector('main').innerText")
+with sync_playwright() as p:
+    R=Room(p); tr=R.seat('trainer',owner=True); a=R.seat('A'); b=R.seat('B'); c=R.seat('C')
+    def pick(pg,t): pop(pg); pg.select_option('#wb-team',t); pg.wait_for_timeout(900); R.sync(); R.sync(); unpop(pg)
+    ok('trainer: status says Trainer, shared', st(tr)=='Trainer · shared ✓', st(tr)); ok('a new seat is asked to choose its team', st(a)=='Choose your team', st(a))
+    pick(a,'T1'); pick(b,'T1'); pick(c,'T2')
+    ok('first machine of Team 1 is lead and shared', st(a)=='Team 1 · lead · shared ✓', st(a)); ok('second machine of Team 1 is a member with a sandbox', st(b).startswith('Team 1 · member'), st(b)); ok('first machine of Team 2 is lead', st(c)=='Team 2 · lead · shared ✓', st(c))
+    t=pop(tr); ok('trainer panel lists the two teams that joined', re.search(r'Team 1\s+\d+ nb',t) and re.search(r'Team 2\s+\d+ nb',t) and re.search(r'Team 3\s+—',t), t[:300])
+    tr.evaluate("document.querySelectorAll('#tmpop details').forEach(d=>d.open=true)"); tr.wait_for_timeout(300)
+    ok('trainer can assign the lead among the machines that joined Team 1', tr.evaluate("(()=>{const s=document.querySelector('[data-tm-assign=\"T1\"]'); return s?s.options.length:0})()")>=2, tr.evaluate("document.querySelector('[data-tm-assign=\"T1\"]')?.innerText"))
+    # reload keeps the team
+    R.reload(a); ok('after a reload the seat is still Team 1, lead', st(a)=='Team 1 · lead · shared ✓', st(a))
+    # hold all, then take the lead
+    pop(tr); tr.evaluate("document.querySelector('.tm-leads').open=true"); tr.wait_for_timeout(200)
+    for _ in range(2): tr.evaluate("document.querySelector('[data-tm-holdall]').click()"); tr.wait_for_timeout(500)
+    R.sync(); R.sync(); sa,sb=st(a),st(b); print('   after hold all: A:',sa,'| B:',sb,'| C:',st(c))
+    ok('"Nobody is lead until chosen": no seat is lead any more', 'lead ·' not in sa.replace('no lead','') and 'lead ·' not in st(c).replace('no lead',''), (sa,sb,st(c)))
+    tb=pop(b); print('   B panel:',[l for l in tb.split('\n') if 'lead' in l.lower()][:4])
+    unpop(b); b.evaluate("document.getElementById('m-work').click()"); b.wait_for_timeout(700); b.evaluate("document.querySelector('[data-wb-act=\"project\"]')?.click()"); b.wait_for_timeout(1200)
+    took=b.evaluate("(()=>{const x=document.querySelector('[data-bd-act=\"takelead\"]'); if(!x) return false; x.click(); return true})()"); b.wait_for_timeout(900); R.sync(); R.sync(); tl=[]
+    for _ in range(8): tl.append(st(b)); b.wait_for_timeout(700); R.sync(ms=100)
+    print('   B status after Take the lead, every 0.7 s:',tl)
+    ok('a seat can press "Take the lead" and becomes lead', took and st(b)=='Team 1 · lead · shared ✓', (took,st(b))); ok('the other machine of the team is then a member', st(a).startswith('Team 1 · member'), st(a))
+    # trainer assigns the lead back to A's machine
+    pop(tr); tr.evaluate("document.querySelector('.tm-leads').open=true"); opts=tr.evaluate("[...document.querySelector('[data-tm-assign=\"T1\"]').options].map(o=>[o.value,o.textContent])"); print('   assign options',opts)
+    devA=a.evaluate("(()=>{try{return localStorage.getItem('usm-dev')||''}catch(e){return ''}})()"); cand=[v for v,t in opts if v and (v==devA or devA and devA in v)] or [v for v,t in opts if v and 'lead' not in t][:1]
+    if cand: tr.select_option('[data-tm-assign="T1"]',cand[0]); tr.wait_for_timeout(700); R.sync(); R.sync()
+    print('   after assign: A:',st(a),'| B:',st(b)); ok('trainer assigns the lead to another machine: exactly one lead in Team 1', sorted([st(a).split(' · ')[1],st(b).split(' · ')[1]])==['lead','member'], (st(a),st(b)))
+    lead,mem=(a,b) if ' lead' in st(a) else (b,a); w0=len(R.writes)
+    # lead works: a protection plan from a threat class
+    lead.evaluate("location.hash='#threats--MW'"); lead.wait_for_timeout(1200)
+    okp=lead.evaluate("(()=>{const x=[...document.querySelectorAll('main button')].find(e=>/Open a protection plan for this threat/.test(e.textContent)); if(!x) return false; x.click(); return true})()"); lead.wait_for_timeout(1500); R.sync(); R.sync()
+    t=pop(tr); m=re.search(r'Team 1\s+(\d+) nb · (\d+) pg',t); print('   trainer sees Team 1:',m and m.group(0).replace('\n',' '),'| store',sorted(R.store.keys()))
+    ok('the lead opens a protection plan; the trainer panel counts it', okp and m and int(m.group(2))>=2, (okp,m and m.groups()))
+    tr.evaluate("document.querySelector('[data-tm-view=\"T1\"]').click()"); tr.wait_for_timeout(900); tr.evaluate("document.getElementById('m-work').click()"); tr.wait_for_timeout(900); tv=tr.evaluate("document.body.innerText")
+    ok('trainer views Team 1: its Workbench is shown read-only, with its two protection plans', re.search(r'Viewing Team 1’s Workbench, read-only',tv) and re.search(r'PROTECTION PLANS\s+2',tv) and 'Viewing Team 1' in pop(tr), [l for l in tv.split('\n') if 'PLAN' in l or 'Viewing' in l][:5])
+    tr.evaluate("document.querySelector('[data-tm-view=\"\"]')?.click()"); tr.wait_for_timeout(700); ok('trainer goes back to his own Workbench; the panel says so at once', 'Viewing Team 1' not in pop(tr), pop(tr)[:200]); unpop(tr)
+    mem.evaluate("document.getElementById('m-work').click()"); mem.wait_for_timeout(900); R.sync(); tm=mem.evaluate("document.body.innerText")
+    mem.evaluate("document.querySelector('[data-wb-act=\"project\"]')?.click()"); mem.wait_for_timeout(1200); tm=mem.evaluate("document.body.innerText")
+    ok('the member works in a sandbox of its own and can propose to the team', 'Member sandbox' in tm and 'Propose to team' in tm, [l for l in tm.split('\n') if 'andbox' in l][:3])
+    for i in range(3): mem.evaluate("i=>document.querySelectorAll('[data-bd-add]')[i]?.click()",i); mem.wait_for_timeout(350)
+    mem.fill('#pr-me','Aiko'); mem.fill('#pr-note','three icons to start'); mem.evaluate("document.querySelector('[data-bd-act=\"propose\"]').click()"); mem.wait_for_timeout(1800); R.sync(); R.sync()
+    lead.evaluate("document.getElementById('m-work').click()"); lead.wait_for_timeout(600); lead.evaluate("document.querySelector('[data-wb-act=\"project\"]')?.click()"); lead.wait_for_timeout(1200); tl=lead.evaluate("document.body.innerText")
+    ok('the member proposes; the lead sees one new proposal', re.search(r'Proposals \(1 new\)',tl) and 'waiting for the lead' in mem.evaluate("document.body.innerText"), ([l for l in tl.split('\n') if 'roposal' in l][:3], sorted(R.store.keys())))
+    tc=c.evaluate("(document.getElementById('m-work').click(), 1)"); c.wait_for_timeout(900); ok('Team 2 does not see Team 1\'s plan', not re.search(r'Malware & ransomware',c.evaluate("document.querySelector('main').innerText")), '')
+    # the lead's project canvas reaches the trainer's board
+    lead.evaluate("document.getElementById('m-work').click()"); lead.wait_for_timeout(700); lead.evaluate("document.querySelector('[data-wb-act=\"project\"]')?.click()"); lead.wait_for_timeout(1200)
+    n0=lead.evaluate("document.querySelectorAll('[data-bd-n]').length")
+    for i in range(4): lead.evaluate("i=>document.querySelectorAll('[data-bd-add]')[i]?.click()",i); lead.wait_for_timeout(350)
+    n1=lead.evaluate("document.querySelectorAll('[data-bd-n]').length"); lead.wait_for_timeout(1800); R.sync(); R.sync()
+    keys=sorted(R.store.keys()); proj=[k for k in keys if k.endswith('/T1') and isinstance(R.store[k],dict) and R.store[k].get('nodes')]; print('   project docs',proj,[len(R.store[k]['nodes']) for k in proj],'| nodes on the lead canvas',n0,'->',n1)
+    ok('the lead places icons on the project canvas; the project is saved to the shared store', n1>n0 and proj and len(R.store[proj[0]]['nodes'])==n1, (n0,n1,keys))
+    wr=[w for w in R.writes[w0:] if w[0]==mem.name and (w[1].startswith('work/') or w[1].startswith('wb/'))]; ok('a member never writes the team\'s project or Workbench', not wr, wr[:4])
+    # Day 4
+    tr.evaluate("location.hash='#game-D4-P'"); tr.wait_for_timeout(1200); tr.evaluate("document.querySelector('[data-gm-act=\"canvas\"]').click()"); tr.wait_for_timeout(1200); tr.evaluate("document.querySelector('[data-bd-view=\"dash\"]').click()"); tr.wait_for_timeout(1200)
+    td=main(tr); ok('trainer Scores board lists the teams', 'Team 1' in td and 'Team 2' in td, td[:200])
+    tr.evaluate("document.querySelector('[data-bd-rv=\"draw\"]').click()"); tr.wait_for_timeout(700); tr.evaluate("document.querySelector('[data-bd-rv=\"perf\"][data-team=\"T1\"]').click()"); tr.wait_for_timeout(900); R.sync(); R.sync()
+    c.evaluate("location.hash='#game-D4-P'"); c.wait_for_timeout(1500); c.evaluate("document.querySelector('[data-gm-act=\"canvas\"]')?.click()"); c.wait_for_timeout(1300); c.evaluate("document.querySelector('[data-bd-view=\"review\"]')?.click()"); c.wait_for_timeout(1000); R.sync(); tcd=c.evaluate("document.body.innerText"); print('   Team 2 seat, Day 4 page:',[l for l in tcd.split('\n') if re.search(r'perform|Team 1|clock|Value',l,re.I)][:6])
+    ok('Day 4: a team seat sees which team is performing, the drawn order and the clock (Review)', 'Performing now: Team 1' in tcd and 'ORDER, DRAWN AT RANDOM' in tcd and 'CLOCK' in tcd, '')
+    # change team needs the code
+    pop(tr); tr.evaluate("document.querySelectorAll('#tmpop details').forEach(d=>d.open=true)"); tr.fill('[data-tm-pin]','4321'); tr.keyboard.press('Enter'); tr.wait_for_timeout(700); tr.evaluate("document.querySelector('[data-tm-pin]').blur()"); tr.wait_for_timeout(500); R.sync(); R.sync(); unpop(tr)
+    print('   code stored:', (R.store.get('wb/_names') or {}).get('_pin'))
+    pop(c); dis=c.evaluate("document.getElementById('wb-team').disabled"); has=c.evaluate("!!document.getElementById('tm-code')"); b0=st(c); c.select_option('#wb-team','T5'); c.wait_for_timeout(900); R.sync(); R.sync(); b1=st(c)
+    ok('v651: a browser is not locked to its first team: no code box, and the team changes freely', (not dis) and (not has) and b1.startswith('Team 5') and not b0.startswith('Team 5'), (dis,has,b0,b1))
+    ok('no page error on any seat', not any(s.errs for s in R.seats), [(s.name,s.errs[:2]) for s in R.seats if s.errs]); R.close()
+print('SUMMARY',sum(OKS),'of',len(OKS))

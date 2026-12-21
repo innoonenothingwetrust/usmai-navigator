@@ -1,0 +1,11 @@
+   [['FFIEC CAT', 3, 3, 75, 494], ['MAS TRMG', 3, 3, 64, 258], ['EBA ICT', 3, 3, 25, 97], ['NIST 800-53', 2, 2, 118, 545], ['FFIEC BCM', 2, 2, 16, 81], ['CRI Profile', 1, 1, 57, 318]]
+PASS overview: twenty regulations, sorted by statements addressed 
+PASS overview: the finished bank example touches several regulations 
+PASS overview: evidenced never above addressed, addressed + next never above the statements 
+PASS a click on a row chooses the regulation and maps it; the result agrees with the row 
+PASS the picked row is marked, the overview stays 
+PASS as of Day 1: nothing addressed anywhere, and the page says why 
+PASS Japanese: the overview is in Japanese 
+PASS no page error 
+SUMMARY 8 of 8
+exit 0
